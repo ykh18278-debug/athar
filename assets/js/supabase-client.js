@@ -81,8 +81,17 @@
   async function getMyRole() {
     if (!client) return { role: 'anon', permissions: {} };
     const { data, error } = await client.rpc('get_my_role');
-    if (error || !data) return { role: 'user', permissions: {} };
-    return data;
+    if (!error && data) return data;
+
+    // Fallback to backend is_admin() RPC if rbac_security.sql hasn't been run yet
+    const { data: isAdm, error: admErr } = await client.rpc('is_admin');
+    if (!admErr && isAdm === true) {
+      return {
+        role: 'owner',
+        permissions: { orders: true, services: true, settings: true, audit: false, manage_admins: false }
+      };
+    }
+    return { role: 'user', permissions: {} };
   }
 
   async function logSecurityEvent(action, target = '', details = {}) {
