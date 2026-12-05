@@ -8,9 +8,9 @@
   --surface: rgba(28, 17, 11, 0.80);
   --surface-solid: #1E120B;
   --surface-hover: rgba(42, 26, 16, 0.90);
-  --text: #F5E6D3;
-  --text-muted: #C7B299;
-  --text-soft: #E5D3BD;
+  --text: #F7EBDC;
+  --text-muted: #DECAB1;
+  --text-soft: #EFE0CC;
   --primary: #8C531E;
   --blue-glow: #D97706;
   --blue-bright: #F5C451;
@@ -1390,27 +1390,69 @@ html.low-power-device .device-cluster {
   }
 }
 
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(30, 18, 11, 0.9);
+  color: var(--text) !important;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.social-btn:hover {
+  border-color: var(--accent);
+  background: rgba(140, 83, 30, 0.35);
+  transform: translateY(-1px);
+}
+
+.social-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
 @media (max-width: 768px) {
   .nav-toggle {
-    display: inline-flex;
-  }
-
-  .nav-links {
-    position: absolute;
-    top: 70px;
-    right: 0;
-    left: 0;
-    background: rgba(20, 12, 7, 0.98);
-    border-bottom: 1px solid var(--border);
-    flex-direction: column;
-    align-items: stretch;
-    padding: 1rem 1.25rem;
-    gap: 0.6rem;
     display: none;
   }
 
-  .nav-links.open {
-    display: flex;
+  .navbar-inner {
+    flex-wrap: wrap;
+    padding-block: 0.55rem;
+    gap: 0.5rem;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    position: static;
+    display: flex !important;
+    flex-direction: row;
+    align-items: center;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    background: rgba(22, 14, 9, 0.92);
+    border-top: 1px solid var(--border);
+    border-bottom: none;
+    padding: 0.45rem 0.25rem 0.15rem;
+    gap: 0.35rem;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-links a {
+    font-size: 0.82rem;
+    padding: 0.32rem 0.6rem;
   }
 
   .hero {

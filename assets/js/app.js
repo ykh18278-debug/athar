@@ -390,6 +390,9 @@
       navAnchors.forEach((a) => {
         const isMatch = a.getAttribute('href') === `#${currentId}`;
         a.classList.toggle('active', isMatch);
+        if (isMatch && window.innerWidth <= 768) {
+          a.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
       });
     }
 
@@ -1004,6 +1007,22 @@
       document.getElementById('testimonialForm').reset();
       showToast('تم نشر تقييمك بنجاح!', 'success');
       await loadTestimonials();
+    }
+  });
+
+  document.getElementById('shareSiteBtn')?.addEventListener('click', async () => {
+    const shareData = {
+      title: 'أثر (Athar) | موقعك اللي بيسيب علامة',
+      text: 'بنصمم مواقع سريعة وشيك على الموبايل والتابلت والكمبيوتر',
+      url: 'https://ykh18278-debug.github.io/athar/'
+    };
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+      } catch (_) {}
+    } else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(shareData.url);
+      showToast('تم نسخ رابط الموقع للمشاركة ✓', 'success');
     }
   });
 
