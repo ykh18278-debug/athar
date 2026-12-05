@@ -1,0 +1,278 @@
+/**
+ * Athar (أثر) - Admin Panel Logic (Protected by Supabase RLS + Verified Email)
+ */
+(function () {
+  'use strict';
+
+  const { client, isConfigured, signInWithGoogle, signOut, getSession, isAdminUser, escapeHtml } =
+    window.AtharBackend;
+
+  const adminGate = document.getElementById('adminGate');
+  const adminDashboard = document.getElementById('adminDashboard');
+  const adminGateMessage = document.getElementById('adminGateMessage');
+  const adminAuthArea = document.getElementById('adminAuthArea');
+  const statusFilter = document.getElementById('statusFilter');
+
+  let allOrders = [];
+
+  function showMsg(el, text, type) {
+    if (!el) return;
+    el.className = `alert alert-${type}`;
+    el.textContent = text;
+    el.hidden = false;
+  }
+
+  function renderOrders() {
+    const list = document.getElementById('adminOrdersList');
+    if (!list) return;
+    const filter = statusFilter ? statusFilter.value : 'all';
+    const filtered = filter === 'all' ? allOrders : allOrders.filter((o) => o.status === filter);
+
+    if (filtered.length === 0) {
+      list.innerHTML = `<p style="color:var(--text-muted);">لا توجد طلبات مطابقة.</p>`;
+      return;
+    }
+
+    list.innerHTML = filtered
+      .map((o) => {
+        const created = new Date(o.created_at).toLocaleString('ar-EG');
+        return `
+          <article class="order-item" data-order-id="${escapeHtml(o.id)}">
+            <div style="flex:1;min-width:260px;">
+              <div style="display:flex;gap:0.65rem;flex-wrap:wrap;align-items:center;margin-bottom:0.4rem;">
+                <strong>${escapeHtml(o.client_name)}</strong>
+                <span class="section-badge" style="margin:0;">${escapeHtml(o.website_type)}</span>
+                <span style="font-size:0.85rem;color:var(--text-muted);">${escapeHtml(o.user_email)}</span>
+              </div>
+              <p style="margin:0 0 0.4rem;">${escapeHtml(o.description)}</p>
+              <div style="font-size:0.85rem;color:var(--text-muted);display:flex;gap:1rem;flex-wrap:wrap;">
+                <span>واتساب: <strong dir="ltr">${escapeHtml(o.whatsapp_number)}</strong></span>
+                <span>الألوان: ${escapeHtml(o.preferred_colors || 'غير محدد')}</span>
+                <span>الموعد: ${escapeHtml(o.deadline || 'مرن')}</span>
+                <span>تاريخ الإنشاء: ${escapeHtml(created)}</span>
+              </div>
+              ${o.logo_path ? `<div style="margin-top:0.5rem;"><button type="button" class="btn btn-outline btn-sm" data-view-file="${escapeHtml(o.logo_path)}">عرض الملف المرفق</button></div>` : ''}
+            </div>
+            <div style="min-width:250px;display:flex;flex-direction:column;gap:0.5rem;">
+              <select class="form-control" data-order-status="${escapeHtml(o.id)}">
+                <option value="جديد" ${o.status === 'جديد' ? 'selected' : ''}>جديد</option>
+                <option value="قيد التنفيذ" ${o.status === 'قيد التنفيذ' ? 'selected' : ''}>قيد التنفيذ</option>
+                <option value="تم التسليم" ${o.status === 'تم التسليم' ? 'selected' : ''}>تم التسليم</option>
+              </select>
+              <input type="text" class="form-control" placeholder="ملاحظة للعميل..." value="${escapeHtml(o.admin_notes || '')}" data-order-notes="${escapeHtml(o.id)}">
+              <button type="button" class="btn btn-primary btn-sm" data-save-order="${escapeHtml(o.id)}">حفظ التحديث</button>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+
+    list.querySelectorAll('[data-save-order]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.dataset.saveOrder;
+        const newStatus = list.querySelector(`[data-order-status="${id}"]`).value;
+        const newNotes = list.querySelector(`[data-order-notes="${id}"]`).value.trim();
+        btn.disabled = true;
+        const { error } = await client
+          .from('orders')
+          .update({ status: newStatus, admin_notes: newNotes })
+          .eq('id', id);
+        btn.disabled = false;
+        if (error) {
+          alert('خطأ في التحديث: ' + error.message);
+        } else {
+          await loadAdminData();
+        }
+      });
+    });
+
+    list.querySelectorAll('[data-view-file]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const path = btn.dataset.viewFile;
+        const { data, error } = await client.storage.from('order-files').createSignedUrl(path, 120);
+        if (error || !data?.signedUrl) {
+          alert('تعذر فتح الملف: ' + (error?.message || 'غير متاح'));
+          return;
+        }
+        window.open(data.signedUrl, '_blank', 'noopener,noreferrer');
+      });
+    });
+  }
+
+  function renderServicesEditor(services) {
+    const container = document.getElementById('adminServicesList');
+    if (!container) return;
+
+    container.innerHTML = services
+      .map((s) => `
+        <form class="panel" data-service-form="${escapeHtml(s.slug)}">
+          <h3 style="margin-top:0;color:var(--primary);">${escapeHtml(s.slug)}</h3>
+          <div class="form-group" style="margin-bottom:0.75rem;">
+            <label>العنوان</label>
+            <input type="text" name="title" class="form-control" value="${escapeHtml(s.title)}" required>
+          </div>
+          <div class="form-group" style="margin-bottom:0.75rem;">
+            <label>الوصف المختصر</label>
+            <input type="text" name="subtitle" class="form-control" value="${escapeHtml(s.subtitle)}" required>
+          </div>
+          <div class="form-group" style="margin-bottom:0.75rem;">
+            <label>السعر</label>
+            <input type="text" name="price_label" class="form-control" value="${escapeHtml(s.price_label)}" required>
+          </div>
+          <div class="form-group" style="margin-bottom:0.75rem;">
+            <label>رابط الصورة</label>
+            <input type="text" name="image_url" class="form-control" value="${escapeHtml(s.image_url)}" required>
+          </div>
+          <div class="form-group" style="margin-bottom:0.75rem;">
+            <label>لون الباقة (Hex)</label>
+            <input type="text" name="theme_color" class="form-control" value="${escapeHtml(s.theme_color)}" pattern="^#[0-9A-Fa-f]{6}$" required>
+          </div>
+          <div class="form-group" style="margin-bottom:0.75rem;">
+            <label>المميزات (ميزة في كل سطر)</label>
+            <textarea name="features" class="form-control" rows="4">${escapeHtml((s.features || []).join('\n'))}</textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">حفظ الخدمة</button>
+        </form>
+      `)
+      .join('');
+
+    container.querySelectorAll('[data-service-form]').forEach((form) => {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const slug = form.dataset.serviceForm;
+        const fd = new FormData(form);
+        const features = String(fd.get('features') || '')
+          .split('\n')
+          .map((x) => x.trim())
+          .filter(Boolean);
+
+        const { error } = await client
+          .from('services')
+          .update({
+            title: String(fd.get('title')).trim(),
+            subtitle: String(fd.get('subtitle')).trim(),
+            price_label: String(fd.get('price_label')).trim(),
+            image_url: String(fd.get('image_url')).trim(),
+            theme_color: String(fd.get('theme_color')).trim(),
+            features
+          })
+          .eq('slug', slug);
+
+        if (error) {
+          alert('خطأ في حفظ الخدمة: ' + error.message);
+        } else {
+          alert('تم حفظ الخدمة بنجاح.');
+        }
+      });
+    });
+  }
+
+  async function loadAdminData() {
+    if (!client) return;
+    const [{ data: orders, error: oErr }, { data: services }, { data: settingsRow }] = await Promise.all([
+      client.from('orders').select('*').order('created_at', { ascending: false }),
+      client.from('services').select('*').order('sort_order', { ascending: true }),
+      client.from('site_settings').select('value').eq('key', 'general').maybeSingle()
+    ]);
+
+    if (oErr) {
+      document.getElementById('adminOrdersList').innerHTML =
+        `<div class="alert alert-error">رفضت قاعدة البيانات الوصول (RLS): ${escapeHtml(oErr.message)}</div>`;
+    } else {
+      allOrders = orders || [];
+      renderOrders();
+    }
+
+    if (Array.isArray(services)) {
+      renderServicesEditor(services);
+    }
+
+    if (settingsRow && settingsRow.value) {
+      const v = settingsRow.value;
+      document.getElementById('setHeroHeadline').value = v.hero_headline || '';
+      document.getElementById('setHeroSubtitle').value = v.hero_subtitle || '';
+      document.getElementById('setHeroCta').value = v.hero_cta || '';
+      document.getElementById('setPrimaryColor').value = v.primary_color || '#14315C';
+      document.getElementById('setAccentColor').value = v.accent_color || '#D9A566';
+      document.getElementById('setWhatsapp').value = v.contact_whatsapp || '';
+      document.getElementById('setEmail').value = v.contact_email || '';
+    }
+  }
+
+  function handleSession(session) {
+    const user = session ? session.user : null;
+
+    if (!isConfigured()) {
+      showMsg(adminGateMessage, 'يرجى إعداد مفاتيح Supabase في assets/js/config.js أولاً.', 'error');
+      return;
+    }
+
+    if (!user) {
+      adminGate.hidden = false;
+      adminDashboard.hidden = true;
+      adminAuthArea.innerHTML = `<a href="../" class="btn btn-outline btn-sm">العودة للموقع</a>`;
+      return;
+    }
+
+    adminAuthArea.innerHTML = `
+      <span class="user-pill"><span>${escapeHtml(user.email)}</span></span>
+      <button type="button" class="btn btn-outline btn-sm" id="adminSignOutBtn">تسجيل الخروج</button>
+      <a href="../" class="btn btn-outline btn-sm">الموقع</a>
+    `;
+    document.getElementById('adminSignOutBtn')?.addEventListener('click', () => signOut());
+
+    if (!isAdminUser(user)) {
+      adminGate.hidden = false;
+      adminDashboard.hidden = true;
+      showMsg(adminGateMessage, 'هذا الحساب غير مصرح له بالدخول إلى لوحة الإدارة.', 'error');
+      return;
+    }
+
+    adminGate.hidden = true;
+    adminDashboard.hidden = false;
+    loadAdminData();
+  }
+
+  document.getElementById('adminLoginBtn')?.addEventListener('click', async () => {
+    try {
+      await signInWithGoogle();
+    } catch (err) {
+      showMsg(adminGateMessage, err.message, 'error');
+    }
+  });
+
+  document.getElementById('refreshAdminBtn')?.addEventListener('click', loadAdminData);
+  statusFilter?.addEventListener('change', renderOrders);
+
+  document.getElementById('siteSettingsForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msgEl = document.getElementById('settingsMsg');
+    const payload = {
+      hero_headline: document.getElementById('setHeroHeadline').value.trim(),
+      hero_subtitle: document.getElementById('setHeroSubtitle').value.trim(),
+      hero_cta: document.getElementById('setHeroCta').value.trim(),
+      primary_color: document.getElementById('setPrimaryColor').value.trim(),
+      accent_color: document.getElementById('setAccentColor').value.trim(),
+      contact_whatsapp: document.getElementById('setWhatsapp').value.trim(),
+      contact_email: document.getElementById('setEmail').value.trim()
+    };
+
+    const { error } = await client
+      .from('site_settings')
+      .upsert({ key: 'general', value: payload });
+
+    if (error) {
+      showMsg(msgEl, 'تعذر حفظ الإعدادات: ' + error.message, 'error');
+    } else {
+      showMsg(msgEl, 'تم حفظ الإعدادات العامة بنجاح.', 'success');
+    }
+  });
+
+  (async function init() {
+    const session = await getSession();
+    handleSession(session);
+    if (client) {
+      client.auth.onAuthStateChange((_event, s) => handleSession(s));
+    }
+  })();
+})();

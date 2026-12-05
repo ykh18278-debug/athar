@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أثر | تصميم مواقع سريعة وشيك للمطاعم، البورتفوليو، والمدرسين</title>
+  <meta name="description" content="أثر (Athar) خدمة متخصصة في تصميم مواقع سريعة واحترافية للمطاعم والكافيهات، البورتفوليو الشخصي، والمدرسين والسناتر التعليمية، متوافقة مع الموبايل والتابلت والكمبيوتر.">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:title" content="أثر.. موقعك اللي بيسيب علامة">
+  <meta property="og:description" content="بنصمم مواقع سريعة وشيك، تشتغل على الموبايل والتابلت والكمبيوتر. اطلب موقعك الآن وتابع التنفيذ بسهولة.">
+  <meta property="og:image" content="./assets/images/og-preview.webp">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="أثر.. موقعك اللي بيسيب علامة">
+  <meta name="twitter:description" content="بنصمم مواقع سريعة وشيك، تشتغل على الموبايل والتابلت والكمبيوتر.">
+  <meta name="twitter:image" content="./assets/images/og-preview.webp">
+
+  <!-- Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body data-site-type="restaurant">
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#home" class="brand" aria-label="الرئيسية - أثر">
+        <span class="brand-mark" aria-hidden="true">أ</span>
+        <span>أثر <small style="font-weight:600;color:var(--text-muted);font-size:0.8rem;">Athar</small></span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">الرئيسية</a></li>
+        <li><a href="#services">الخدمات</a></li>
+        <li><a href="#work">أعمالنا</a></li>
+        <li><a href="#how-it-works">كيف نعمل</a></li>
+        <li><a href="#order">اطلب موقعك</a></li>
+        <li><a href="#my-orders">طلباتي</a></li>
+        <li><a href="#about">من نحن</a></li>
+        <li><a href="#faq">الأسئلة الشائعة</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+      </ul>
+
+      <div class="nav-actions" id="navAuthArea">
+        <button type="button" class="btn btn-primary btn-sm" data-google-login>دخول بـ Google</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Home / Hero -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="section-badge">تصميم مواقع احترافية</span>
+          <h1 class="hero-title" id="heroHeadline">أثر.. موقعك اللي بيسيب علامة</h1>
+          <p class="hero-subtitle" id="heroSubtitle">بنصمم مواقع سريعة وشيك، تشتغل على الموبايل والتابلت والكمبيوتر</p>
+          <div class="hero-cta-group">
+            <a href="#order" class="btn btn-primary" id="heroCta">اطلب موقعك</a>
+            <a href="#work" class="btn btn-outline">شاهد النماذج التجريبية</a>
+          </div>
+          <div class="hero-trust">
+            <span>✓ متجاوب مع كل الشاشات</span>
+            <span>✓ سرعة تحميل عالية</span>
+            <span>✓ متابعة طلبك لحظة بلحظة</span>
+          </div>
+        </div>
+
+        <!-- 3D Device Showcase (static fallback on low-power devices) -->
+        <div class="device-stage" id="deviceStage" aria-label="عرض ثلاثي الأبعاد للمواقع على اللابتوب والتابلت والموبايل">
+          <div class="device-cluster" id="deviceCluster">
+            <div class="device-laptop">
+              <div class="device-laptop-screen">
+                <img src="./assets/images/hero-devices.webp" alt="تصميم موقع إلكتروني احترافي على شاشة اللابتوب" width="900" height="560">
+                <div class="device-screen-overlay">تجربة مستخدم سلسة على الكمبيوتر</div>
+              </div>
+            </div>
+            <div class="device-tablet" aria-hidden="true">
+              <img src="./assets/images/service-portfolio.webp" alt="عرض الموقع على التابلت" width="420" height="315">
+            </div>
+            <div class="device-phone" aria-hidden="true">
+              <img src="./assets/images/service-restaurant.webp" alt="عرض الموقع على الموبايل" width="240" height="420">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Services -->
+    <section id="services" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">خدماتنا</span>
+          <h2 class="section-title">اختَر نوع الموقع المناسب لمشروعك</h2>
+          <p class="section-subtitle">اضغط على أي نوع وشاهد تفاعل ألوان الموقع وتفاصيل الباقة</p>
+        </div>
+
+        <div class="type-switcher" role="group" aria-label="تبديل نوع الموقع">
+          <button type="button" class="type-chip active" data-type="restaurant">مواقع المطاعم والكافيهات</button>
+          <button type="button" class="type-chip" data-type="portfolio">مواقع البورتفوليو الشخصية</button>
+          <button type="button" class="type-chip" data-type="teacher">مواقع المدرسين والسناتر</button>
+        </div>
+
+        <div class="cards-grid" id="servicesGrid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Our Work -->
+    <section id="work" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">أعمالنا</span>
+          <h2 class="section-title">نماذج تجريبية لكل تخصص</h2>
+          <p class="section-subtitle">أمثلة توضيحية لشكل الموقع وسرعته وتجربة المستخدم قبل ما تبدأ طلبك</p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-media">
+              <span class="demo-badge">نموذج تجريبي</span>
+              <img src="./assets/images/work-restaurant.webp" alt="نموذج تجريبي لموقع مطعم وكافيه" loading="lazy" width="600" height="375">
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">مطعم وكافيه لقمة هنية</h3>
+              <p class="card-text">منيو تفاعلي بالأسعار والصور مع إرسال الطلب مباشرة على واتساب وخريطة الموقع.</p>
+              <div class="card-footer">
+                <span class="price-tag">مطاعم</span>
+                <button type="button" class="btn btn-outline btn-sm" data-preview-work="restaurant">معاينة النموذج</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media">
+              <span class="demo-badge">نموذج تجريبي</span>
+              <img src="./assets/images/work-portfolio.webp" alt="نموذج تجريبي لموقع بورتفوليو شخصي" loading="lazy" width="600" height="375">
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">بورتفوليو المصور والمصمم كريم</h3>
+              <p class="card-text">معرض أعمال منسّق، نبذة تعريفية، وسهولة تواصل مباشرة مع العملاء الجدد.</p>
+              <div class="card-footer">
+                <span class="price-tag">بورتفوليو</span>
+                <button type="button" class="btn btn-outline btn-sm" data-preview-work="portfolio">معاينة النموذج</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media">
+              <span class="demo-badge">نموذج تجريبي</span>
+              <img src="./assets/images/work-teacher.webp" alt="نموذج تجريبي لموقع مدرس وسنتر تعليمي" loading="lazy" width="600" height="375">
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">منصة أ. محمود للفيزياء والسنتر</h3>
+              <p class="card-text">جداول الحصص، حجز المجموعات، وتحميل مذكرات المراجعة للطلاب بضغطة زر.</p>
+              <div class="card-footer">
+                <span class="price-tag">مدرسين وسناتر</span>
+                <button type="button" class="btn btn-outline btn-sm" data-preview-work="teacher">معاينة النموذج</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. How It Works -->
+    <section id="how-it-works" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">خطوات العمل</span>
+          <h2 class="section-title">إزاي بننفذ موقعك في 4 خطوات بسيطة</h2>
+          <p class="section-subtitle">من أول ما تبعت فكرتك لحد ما تستلم موقعك جاهز على الإنترنت</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>إرسال الطلب</h3>
+            <p>سجّل دخولك بـ Google واملا نموذج الطلب بنوع الموقع والتفاصيل والألوان المفضلة.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>الاتفاق على التفاصيل والسعر</h3>
+            <p>بنتواصل معاك على الواتساب نراجع المتطلبات ونتفق على السعر النهائي وموعد التسليم.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>التصميم والمراجعة</h3>
+            <p>بنبني الموقع بأحدث شكل وسرعة ونبعتلك رابط المعاينة تراجعه على الموبايل والكمبيوتر.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <h3>التعديلات والتسليم</h3>
+            <p>بننفذ تعديلاتك المطلوبة ونسلّمك الموقع شغال بالكامل مع شرح طريقة استخدامه.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Order Form -->
+    <section id="order" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">ابدأ الآن</span>
+          <h2 class="section-title">اطلب موقعك</h2>
+          <p class="section-subtitle">املأ البيانات التالية وسنتواصل معك لتأكيد التفاصيل وبدء التنفيذ</p>
+        </div>
+
+        <div class="order-wrapper">
+          <div class="panel">
+            <div id="orderAuthGate" class="auth-gate">
+              <p style="margin:0 0 0.75rem;font-weight:700;">لأمان بياناتك ومتابعة طلبك، يجب تسجيل الدخول بحساب Google أولاً.</p>
+              <button type="button" class="btn btn-primary" data-google-login>تسجيل الدخول بـ Google</button>
+            </div>
+
+            <form id="orderForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="clientName">الاسم بالكامل *</label>
+                  <input type="text" id="clientName" class="form-control" required minlength="2" maxlength="100" placeholder="مثال: أحمد محمد">
+                </div>
+
+                <div class="form-group">
+                  <label for="whatsapp">رقم الواتساب *</label>
+                  <input type="tel" id="whatsapp" class="form-control" required placeholder="مثال: +201012345678" dir="ltr" style="text-align:right;">
+                </div>
+
+                <div class="form-group">
+                  <label for="websiteType">نوع الموقع *</label>
+                  <select id="websiteType" class="form-control" required>
+                    <option value="restaurant">موقع مطعم أو كافيه</option>
+                    <option value="portfolio">موقع بورتفوليو شخصي</option>
+                    <option value="teacher">موقع مدرس أو سنتر تعليمي</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="preferredColors">الألوان المفضلة</label>
+                  <input type="text" id="preferredColors" class="form-control" maxlength="120" placeholder="مثال: كحلي وذهبي، أو ألوان هادئة">
+                </div>
+
+                <div class="form-group">
+                  <label for="deadline">الموعد النهائي المطلوب</label>
+                  <input type="date" id="deadline" class="form-control">
+                </div>
+
+                <div class="form-group">
+                  <label for="logoFile">رفع اللوجو أو صورة (اختياري - بحد أقصى 2MB)</label>
+                  <input type="file" id="logoFile" class="form-control" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+                </div>
+
+                <div class="form-group full">
+                  <label for="description">وصف الموقع والصفحات المطلوبة *</label>
+                  <textarea id="description" class="form-control" rows="4" required minlength="10" maxlength="2000" placeholder="اشرح لنا فكرة مشروعك، الأقسام التي تحتاجها، وأي روابط أو أمثلة تعجبك..."></textarea>
+                </div>
+
+                <div class="form-group full">
+                  <button type="submit" id="submitOrderBtn" class="btn btn-primary">إرسال الطلب</button>
+                </div>
+              </div>
+              <div id="orderFormMessage" hidden></div>
+            </form>
+          </div>
+
+          <aside class="panel">
+            <h3 style="margin-top:0;color:var(--active-theme);">لماذا تطلب موقعك من أثر؟</h3>
+            <ul class="feature-list">
+              <li>تصميم مخصص يناسب مجال عملك بالضبط</li>
+              <li>سرعة تحميل فائقة وصور خفيفة بصيغة WebP</li>
+              <li>توافق كامل مع الموبايل والآيباد والكمبيوتر</li>
+              <li>حماية وخصوصية تامة لبياناتك وملفاتك</li>
+              <li>متابعة حالة الطلب مباشرة من صفحة طلباتي</li>
+            </ul>
+            <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0;">
+              ملحوظة: لضمان جودة الخدمة ومنع الإرسال العشوائي، الحد الأقصى هو 3 طلبات في الساعة لكل حساب.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. My Orders -->
+    <section id="my-orders" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">متابعة التنفيذ</span>
+          <h2 class="section-title">طلباتي</h2>
+          <p class="section-subtitle">تابع حالة كل طلب أرسلته (جديد، قيد التنفيذ، تم التسليم)</p>
+        </div>
+
+        <div id="myOrdersList" class="orders-list">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7a. About -->
+    <section id="about" class="section">
+      <div class="container about-grid">
+        <div class="about-image">
+          <img src="./assets/images/about-team.webp" alt="فريق أثر لتصميم وتطوير المواقع الإلكترونية" loading="lazy" width="800" height="533">
+        </div>
+        <div>
+          <span class="section-badge">من نحن</span>
+          <h2 class="section-title">أثر.. شريكك لبناء حضور رقمي قوي</h2>
+          <p style="color:var(--text-muted);">
+            نحن في <strong>أثر (Athar)</strong> نؤمن إن الموقع الإلكتروني مش مجرد صفحة على الإنترنت، لكنه واجهتك قدام عملائك وطلابك. علشان كده بنركز على السرعة، البساطة، والوضوح على كل الأجهزة.
+          </p>
+          <p style="color:var(--text-muted);">
+            سواء عندك مطعم وعايز منيو سريع بالواتساب، أو مبدع وعايز تعرض أعمالك، أو مدرس محتاج تنظم جدولك ومذكراتك؛ بنجهزلك موقع عملي جاهز للانطلاق بدون تعقيد.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7b. FAQ -->
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">الأسئلة الشائعة</span>
+          <h2 class="section-title">إجابات لأهم الأسئلة</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>كم يستغرق تنفيذ الموقع؟</summary>
+            <p>غالباً ما بين 3 إلى 7 أيام عمل حسب حجم الموقع وتجهيز المحتوى والصور.</p>
+          </details>
+          <details class="faq-item">
+            <summary>هل الموقع يعمل على الموبايل والتابلت بشكل سليم؟</summary>
+            <p>نعم، كل موقع نصممه يتم اختباره على الموبايل والآيباد وشاشات الكمبيوتر لضمان أفضل تجربة.</p>
+          </details>
+          <details class="faq-item">
+            <summary>لماذا أحتاج تسجيل الدخول بحساب Google؟</summary>
+            <p>لتأمين طلباتك وملفاتك بحيث لا يستطيع أحد غيرك الاطلاع عليها، ولتتمكن من متابعة حالة طلبك بسهولة.</p>
+          </details>
+          <details class="faq-item">
+            <summary>هل يمكنني طلب تعديلات بعد المعاينة؟</summary>
+            <p>بالتأكيد، نراجع معك النسخة التجريبية وننفذ التعديلات المتفق عليها قبل التسليم النهائي.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7c. Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">تواصل معنا</span>
+          <h2 class="section-title">يسعدنا الرد على استفساراتك</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="panel">
+            <h3 style="margin-top:0;color:var(--active-theme);">واتساب مباشر</h3>
+            <p style="color:var(--text-muted);">للاستفسارات السريعة ومناقشة تفاصيل موقعك:</p>
+            <a id="contactWhatsapp" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">+201000000000</a>
+          </div>
+          <div class="panel">
+            <h3 style="margin-top:0;color:var(--active-theme);">البريد الإلكتروني</h3>
+            <p style="color:var(--text-muted);">للمراسلات الرسمية وإرسال الملفات:</p>
+            <a id="contactEmail" href="mailto:hello@athar-web.example" class="btn btn-outline btn-sm">hello@athar-web.example</a>
+          </div>
+          <div class="panel">
+            <h3 style="margin-top:0;color:var(--active-theme);">ساعات العمل</h3>
+            <p style="color:var(--text-muted);margin-bottom:0;">يومياً من الساعة 10 صباحاً حتى 10 مساءً (بتوقيت القاهرة).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7d. Privacy Policy -->
+    <section id="privacy" class="section section-alt">
+      <div class="container">
+        <div class="privacy-box">
+          <h2 class="section-title" style="font-size:1.6rem;">سياسة الخصوصية وحماية البيانات</h2>
+          <p style="color:var(--text-muted);">
+            نحن في <strong>أثر</strong> نحترم خصوصيتك ونلتزم بحماية بياناتك الشخصية:
+          </p>
+          <ul class="feature-list">
+            <li>نستخدم تسجيل الدخول عبر Google (Supabase Auth) للتحقق من هويتك فقط دون الوصول إلى كلمات مرورك.</li>
+            <li>بيانات طلبك وملفاتك (مثل اللوجو) محمية بقواعد أمان على مستوى قاعدة البيانات (RLS)، ولا يراها إلا أنت وإدارة الموقع.</li>
+            <li>لا نشارك رقم الواتساب أو البريد الإلكتروني مع أي طرف ثالث أو لأغراض إعلانية.</li>
+            <li>يمكنك طلب حذف بياناتك أو ملفاتك في أي وقت عبر التواصل معنا.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Demo Preview Modal -->
+  <div class="modal-backdrop" id="workModal" role="dialog" aria-modal="true" aria-label="معاينة النموذج التجريبي">
+    <div class="modal-card">
+      <div id="workModalBody"></div>
+      <div style="margin-top:1rem;text-align:left;">
+        <button type="button" class="btn btn-outline btn-sm" id="closeWorkModal">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>أثر (Athar)</strong> — موقعك اللي بيسيب علامة
+      </div>
+      <div style="display:flex;gap:1.25rem;flex-wrap:wrap;">
+        <a href="#services">الخدمات</a>
+        <a href="#order">اطلب موقعك</a>
+        <a href="#privacy">سياسة الخصوصية</a>
+        <a href="./admin/">لوحة الإدارة</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./assets/js/config.js"></script>
+  <script src="./assets/js/supabase-client.js"></script>
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>

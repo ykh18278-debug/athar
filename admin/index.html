@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة الإدارة | أثر (Athar)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../" class="brand">
+        <span class="brand-mark" aria-hidden="true">أ</span>
+        <span>لوحة إدارة أثر</span>
+      </a>
+      <div class="nav-actions" id="adminAuthArea">
+        <a href="../" class="btn btn-outline btn-sm">العودة للموقع</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div id="adminGate" class="panel" style="max-width:540px;margin:2rem auto;text-align:center;">
+        <h1 style="margin-top:0;color:var(--primary);font-size:1.6rem;">دخول الإدارة</h1>
+        <p style="color:var(--text-muted);">هذه الصفحة مخصصة للمسؤول المعتمد فقط (Admin Email Verified + RLS).</p>
+        <button type="button" class="btn btn-primary" id="adminLoginBtn">تسجيل الدخول بحساب Google</button>
+        <div id="adminGateMessage" hidden></div>
+      </div>
+
+      <div id="adminDashboard" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;">
+          <h1 style="margin:0;color:var(--primary);font-size:1.8rem;">إدارة الطلبات والمحتوى</h1>
+          <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" id="refreshAdminBtn">تحديث البيانات</button>
+          </div>
+        </div>
+
+        <!-- 1. Orders Management -->
+        <section class="panel" style="margin-bottom:2rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1rem;">
+            <h2 style="margin:0;color:var(--primary);font-size:1.3rem;">جميع الطلبات</h2>
+            <select id="statusFilter" class="form-control" style="max-width:220px;">
+              <option value="all">كل الحالات</option>
+              <option value="جديد">جديد</option>
+              <option value="قيد التنفيذ">قيد التنفيذ</option>
+              <option value="تم التسليم">تم التسليم</option>
+            </select>
+          </div>
+          <div id="adminOrdersList" class="orders-list"></div>
+        </section>
+
+        <!-- 2. Services Management -->
+        <section class="panel" style="margin-bottom:2rem;">
+          <h2 style="margin-top:0;color:var(--primary);font-size:1.3rem;">تعديل الخدمات والأسعار والصور والألوان</h2>
+          <div id="adminServicesList" class="cards-grid"></div>
+        </section>
+
+        <!-- 3. General Content & Colors -->
+        <section class="panel">
+          <h2 style="margin-top:0;color:var(--primary);font-size:1.3rem;">تعديل النصوص الرئيسية والألوان العامة</h2>
+          <form id="siteSettingsForm" class="form-grid">
+            <div class="form-group">
+              <label for="setHeroHeadline">العنوان الرئيسي</label>
+              <input type="text" id="setHeroHeadline" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="setHeroCta">نص زر الطلب</label>
+              <input type="text" id="setHeroCta" class="form-control" required>
+            </div>
+            <div class="form-group full">
+              <label for="setHeroSubtitle">الوصف الفرعي</label>
+              <input type="text" id="setHeroSubtitle" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="setPrimaryColor">اللون الأساسي (Hex)</label>
+              <input type="text" id="setPrimaryColor" class="form-control" pattern="^#[0-9A-Fa-f]{6}$" required>
+            </div>
+            <div class="form-group">
+              <label for="setAccentColor">اللون المميز (Hex)</label>
+              <input type="text" id="setAccentColor" class="form-control" pattern="^#[0-9A-Fa-f]{6}$" required>
+            </div>
+            <div class="form-group">
+              <label for="setWhatsapp">رقم واتساب التواصل</label>
+              <input type="text" id="setWhatsapp" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="setEmail">بريد التواصل</label>
+              <input type="email" id="setEmail" class="form-control" required>
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary">حفظ الإعدادات العامة</button>
+            </div>
+          </form>
+          <div id="settingsMsg" hidden></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/supabase-client.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

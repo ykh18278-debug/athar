@@ -1,0 +1,19 @@
+# Environment & secrets
+.env
+.env.*
+*.local
+
+# Customer data & database backups (NEVER commit customer data to GitHub)
+backups/
+exports/
+*.csv
+*.xlsx
+*.dump
+*.sql.bak
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
