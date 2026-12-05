@@ -36,48 +36,7 @@
   // 2. Subtle Floating Particles Background (Canvas, skipped on low-power)
   // --------------------------------------------------------------------------
   function initParticles() {
-    if (isLowPower) return;
-    const canvas = document.getElementById('bgParticles');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-    const count = width < 768 ? 22 : 42;
-
-    const particles = Array.from({ length: count }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      r: Math.random() * 1.8 + 0.7,
-      vx: (Math.random() - 0.5) * 0.25,
-      vy: (Math.random() - 0.5) * 0.25,
-      alpha: Math.random() * 0.45 + 0.18
-    }));
-
-    window.addEventListener('resize', () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    });
-
-    function tick() {
-      ctx.clearRect(0, 0, width, height);
-      for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0) p.x = width;
-        if (p.x > width) p.x = 0;
-        if (p.y < 0) p.y = height;
-        if (p.y > height) p.y = 0;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(245, 196, 81, ${p.alpha})`;
-        ctx.fill();
-      }
-      requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
+    // Editorial studio aesthetic: clean static background without floating particles
   }
 
   // Subtle 3D tilt on capable desktop devices

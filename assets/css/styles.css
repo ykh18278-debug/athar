@@ -23,11 +23,11 @@
   --success: #10B981;
   --warning: #F59E0B;
   --danger: #EF4444;
-  --radius: 18px;
-  --radius-sm: 11px;
-  --shadow-sm: 0 4px 20px rgba(5, 3, 2, 0.45);
-  --shadow-md: 0 16px 40px rgba(5, 3, 2, 0.58);
-  --shadow-lg: 0 28px 64px rgba(5, 3, 2, 0.72);
+  --radius: 8px;
+  --radius-sm: 6px;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.48);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -118,62 +118,15 @@ body {
   min-height: 100vh;
 }
 
-/* ==========================================================================
-   Animated Black & Blue SaaS Background (Aurora + Hairline Grid + Particles)
-   ========================================================================== */
-.bg-canvas-layer {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: -2;
-}
-
+/* Editorial Warm Studio Background (No excessive glows or particles) */
+.bg-canvas-layer,
 .bg-grid-overlay {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -3;
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 18%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 18%, #000 35%, transparent 100%);
+  display: none !important;
 }
 
 body::before,
 body::after {
-  content: "";
-  position: fixed;
-  border-radius: 50%;
-  filter: blur(110px);
-  pointer-events: none;
-  z-index: -4;
-  transition: background 0.6s ease;
-  animation: auroraDrift 16s ease-in-out infinite alternate;
-}
-
-body::before {
-  width: 52vw;
-  height: 52vw;
-  min-width: 300px;
-  min-height: 300px;
-  top: -18vh;
-  right: -12vw;
-  background: radial-gradient(circle, var(--active-glow), rgba(20, 49, 92, 0.12) 70%);
-}
-
-body::after {
-  width: 48vw;
-  height: 48vw;
-  min-width: 280px;
-  min-height: 280px;
-  bottom: -18vh;
-  left: -10vw;
-  background: radial-gradient(circle, rgba(140, 83, 30, 0.22), rgba(217, 165, 102, 0.08) 70%);
-  animation-delay: -8s;
+  display: none !important;
 }
 
 @keyframes auroraDrift {
