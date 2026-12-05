@@ -30,6 +30,7 @@
   if (isConfigured() && window.supabase && typeof window.supabase.createClient === 'function') {
     client = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, {
       auth: {
+        flowType: 'implicit',
         persistSession: true,
         autoRefreshToken: true,
         detectSessionInUrl: true
