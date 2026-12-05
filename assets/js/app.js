@@ -254,7 +254,10 @@
             ${features.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}
           </ul>
           <div class="card-footer">
-            <span class="price-tag">${escapeHtml(srv.price_label)}</span>
+            <div>
+              <span class="price-tag">${escapeHtml(srv.price_label)}</span>
+              <div style="font-size:0.78rem;color:var(--text-muted);">سعر استرشادي • التسليم خلال 3–7 أيام عمل</div>
+            </div>
             <button type="button" class="btn btn-primary btn-sm" data-choose-service="${escapeHtml(srv.slug)}">
               اطلب هذه الباقة الآن
             </button>
