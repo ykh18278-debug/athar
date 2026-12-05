@@ -319,8 +319,10 @@
                   <textarea id="description" class="form-control" rows="4" required minlength="10" maxlength="2000" placeholder="اشرح لنا فكرة مشروعك، الأقسام التي تحتاجها، وأي روابط أو أمثلة تعجبك..."></textarea>
                 </div>
 
-                <div class="form-group full">
-                  <button type="submit" id="submitOrderBtn" class="btn btn-primary">تأكيد وإرسال الطلب</button>
+                <div class="form-group full" style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+                  <button type="submit" id="submitOrderBtn" class="btn btn-primary" style="flex:1;min-width:180px;">تأكيد وإرسال الطلب (للموقع)</button>
+                  <button type="button" id="sendOrderWhatsappBtn" class="btn btn-outline btn-sm">إرسال عبر واتساب</button>
+                  <button type="button" id="sendOrderEmailBtn" class="btn btn-outline btn-sm">إرسال عبر Gmail</button>
                 </div>
               </div>
               <div id="orderFormMessage" hidden></div>
@@ -488,6 +490,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./assets/js/config.js?v=8"></script>
   <script src="./assets/js/supabase-client.js?v=8"></script>
-  <script src="./assets/js/app.js?v=8"></script>
+  <script src="./assets/js/app.js?v=9"></script>
 </body>
 </html>

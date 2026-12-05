@@ -861,8 +861,31 @@
         showToast(err.message || 'فشل إرسال الطلب.', 'error');
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'تأكيد وإرسال الطلب';
+        submitBtn.textContent = 'تأكيد وإرسال الطلب (للموقع)';
       }
+    });
+
+    function buildClientOrderMessage() {
+      const name = document.getElementById('clientName').value.trim() || 'عميل جديد';
+      const wa = document.getElementById('whatsapp').value.trim() || 'غير محدد';
+      const type = typeLabel(document.getElementById('websiteType').value);
+      const colors = document.getElementById('preferredColors').value.trim() || 'غير محدد';
+      const dl = document.getElementById('deadline').value || 'مرن';
+      const desc = document.getElementById('description').value.trim() || '';
+      return `طلب موقع جديد من منصة أثر (Athar):\nالاسم: ${name}\nواتساب: ${wa}\nنوع الموقع: ${type}\nالألوان المفضلة: ${colors}\nالموعد المطلوب: ${dl}\nالتفاصيل: ${desc}`;
+    }
+
+    document.getElementById('sendOrderWhatsappBtn')?.addEventListener('click', () => {
+      const text = buildClientOrderMessage();
+      showToast('جاري فتح واتساب لإرسال تفاصيل طلبك...', 'info');
+      window.open(`https://wa.me/201090208564?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    });
+
+    document.getElementById('sendOrderEmailBtn')?.addEventListener('click', () => {
+      const text = buildClientOrderMessage();
+      const subject = 'طلب موقع جديد - منصة أثر (Athar)';
+      showToast('جاري فتح البريد لإرسال تفاصيل طلبك...', 'info');
+      window.location.href = `mailto:ykh18278@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
     });
   }
 
