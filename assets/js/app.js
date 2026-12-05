@@ -1002,6 +1002,21 @@
     await loadTestimonials();
     initInteractions();
 
+    // Auto-cycle live preview carousel every 5s (pauses on user interaction)
+    if (!isLowPower) {
+      const previewTypes = ['restaurant', 'portfolio', 'teacher'];
+      let autoPaused = false;
+      const studio = document.getElementById('previewStudio');
+      studio?.addEventListener('pointerenter', () => { autoPaused = true; });
+      studio?.addEventListener('pointerleave', () => { autoPaused = false; });
+      studio?.addEventListener('click', () => { autoPaused = true; });
+      setInterval(() => {
+        if (autoPaused) return;
+        const next = previewTypes[(previewTypes.indexOf(selectedType) + 1) % previewTypes.length];
+        applyWebsiteTypeTheme(next, true);
+      }, 5000);
+    }
+
     if (!isConfigured()) {
       const msgEl = document.getElementById('orderFormMessage');
       if (msgEl) {
