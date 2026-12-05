@@ -76,7 +76,8 @@
     const actual = user.email.trim().toLowerCase();
     const verified = Boolean(
       user.email_confirmed_at ||
-      (user.user_metadata && user.user_metadata.email_verified)
+      user.confirmed_at ||
+      (user.user_metadata && (user.user_metadata.email_verified === true || user.user_metadata.email_verified === 'true'))
     );
     return Boolean(expected && actual === expected && verified);
   }
