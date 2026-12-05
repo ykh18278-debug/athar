@@ -61,6 +61,10 @@
               </select>
               <input type="text" class="form-control" placeholder="ملاحظة للعميل..." value="${escapeHtml(o.admin_notes || '')}" data-order-notes="${escapeHtml(o.id)}">
               <button type="button" class="btn btn-primary btn-sm" data-save-order="${escapeHtml(o.id)}">حفظ التحديث</button>
+              <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" style="flex:1;" data-notify-wa="${escapeHtml(o.id)}" data-wa-num="${escapeHtml(o.whatsapp_number)}" data-client-name="${escapeHtml(o.client_name)}">إرسال واتساب</button>
+                <button type="button" class="btn btn-outline btn-sm" style="flex:1;" data-notify-mail="${escapeHtml(o.id)}" data-client-email="${escapeHtml(o.user_email)}" data-client-name="${escapeHtml(o.client_name)}">إرسال Gmail</button>
+              </div>
             </div>
           </article>
         `;
@@ -73,16 +77,45 @@
         const newStatus = list.querySelector(`[data-order-status="${id}"]`).value;
         const newNotes = list.querySelector(`[data-order-notes="${id}"]`).value.trim();
         btn.disabled = true;
+        btn.textContent = 'جاري الحفظ...';
         const { error } = await client
           .from('orders')
           .update({ status: newStatus, admin_notes: newNotes })
           .eq('id', id);
         btn.disabled = false;
         if (error) {
+          btn.textContent = 'حفظ التحديث';
           alert('خطأ في التحديث: ' + error.message);
         } else {
-          await loadAdminData();
+          btn.textContent = 'تم الحفظ ✓';
+          setTimeout(() => { btn.textContent = 'حفظ التحديث'; }, 2000);
         }
+      });
+    });
+
+    list.querySelectorAll('[data-notify-wa]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.notifyWa;
+        const rawNum = (btn.dataset.waNum || '').replace(/[^\d]/g, '');
+        const waNum = rawNum.startsWith('0') ? '20' + rawNum.slice(1) : rawNum;
+        const name = btn.dataset.clientName || '';
+        const status = list.querySelector(`[data-order-status="${id}"]`).value;
+        const notes = list.querySelector(`[data-order-notes="${id}"]`).value.trim();
+        const text = `أهلاً ${name}، تحديث بخصوص طلب موقعك في أثر (Athar):\nالحالة الحالية: ${status}${notes ? `\nملاحظة: ${notes}` : ''}\nتابع طلبك من هنا: https://ykh18278-debug.github.io/athar/#my-orders`;
+        window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+      });
+    });
+
+    list.querySelectorAll('[data-notify-mail]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.notifyMail;
+        const email = btn.dataset.clientEmail || '';
+        const name = btn.dataset.clientName || '';
+        const status = list.querySelector(`[data-order-status="${id}"]`).value;
+        const notes = list.querySelector(`[data-order-notes="${id}"]`).value.trim();
+        const subject = `تحديث طلب موقعك في أثر (Athar) - ${status}`;
+        const body = `أهلاً ${name}،\n\nتم تحديث حالة طلبك إلى: ${status}${notes ? `\nملاحظة الإدارة: ${notes}` : ''}\n\nيمكنك متابعة طلبك في أي وقت من صفحة طلباتي:\nhttps://ykh18278-debug.github.io/athar/#my-orders`;
+        window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       });
     });
 
