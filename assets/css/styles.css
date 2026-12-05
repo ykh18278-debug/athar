@@ -3,47 +3,97 @@
    ========================================================================== */
 
 :root {
-  --bg: #030712;
-  --bg-elevated: #070D19;
-  --surface: rgba(11, 20, 38, 0.72);
-  --surface-solid: #0D172A;
-  --surface-hover: rgba(17, 32, 60, 0.85);
-  --text: #F8FAFC;
-  --text-muted: #94A3B8;
-  --text-soft: #CBD5E1;
-  --primary: #14315C;
-  --blue-glow: #3B82F6;
-  --blue-bright: #60A5FA;
-  --accent: #D9A566;
-  --accent-soft: rgba(217, 165, 102, 0.16);
-  --active-theme: #1E3A5F;
-  --active-glow: rgba(59, 130, 246, 0.32);
-  --border: rgba(148, 163, 184, 0.14);
-  --border-strong: rgba(96, 165, 250, 0.35);
+  --bg: #120B07;
+  --bg-elevated: #1A100A;
+  --surface: rgba(28, 17, 11, 0.80);
+  --surface-solid: #1E120B;
+  --surface-hover: rgba(42, 26, 16, 0.90);
+  --text: #F5E6D3;
+  --text-muted: #C7B299;
+  --text-soft: #E5D3BD;
+  --primary: #8C531E;
+  --blue-glow: #D97706;
+  --blue-bright: #F5C451;
+  --accent: #EAB308;
+  --accent-soft: rgba(234, 179, 8, 0.16);
+  --active-theme: #7C4718;
+  --active-glow: rgba(217, 119, 6, 0.34);
+  --border: rgba(214, 193, 168, 0.18);
+  --border-strong: rgba(245, 196, 81, 0.42);
   --success: #10B981;
   --warning: #F59E0B;
   --danger: #EF4444;
   --radius: 18px;
   --radius-sm: 11px;
-  --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.48);
-  --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.65);
+  --shadow-sm: 0 4px 20px rgba(5, 3, 2, 0.45);
+  --shadow-md: 0 16px 40px rgba(5, 3, 2, 0.58);
+  --shadow-lg: 0 28px 64px rgba(5, 3, 2, 0.72);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body[data-site-type="restaurant"] {
-  --active-theme: #1E3A5F;
-  --active-glow: rgba(59, 130, 246, 0.32);
+  --active-theme: #7C4718;
+  --active-glow: rgba(217, 119, 6, 0.36);
 }
 
 body[data-site-type="portfolio"] {
-  --active-theme: #2B2F6B;
-  --active-glow: rgba(99, 102, 241, 0.36);
+  --active-theme: #6B3E26;
+  --active-glow: rgba(234, 179, 8, 0.34);
 }
 
 body[data-site-type="teacher"] {
-  --active-theme: #1F4E79;
-  --active-glow: rgba(14, 165, 233, 0.34);
+  --active-theme: #854D1E;
+  --active-glow: rgba(180, 105, 46, 0.38);
+}
+
+/* Luxury Café Opening Screen */
+.opening-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 1.5rem;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(217, 119, 6, 0.24), transparent 55%),
+    linear-gradient(160deg, #0B0705 0%, #160D08 55%, #23150C 100%);
+  transition: opacity 0.6s var(--ease), visibility 0.6s ease;
+}
+
+.opening-screen.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.opening-inner {
+  max-width: 560px;
+  animation: openingFadeUp 0.9s var(--ease) both;
+}
+
+.opening-brand {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2.8rem, 7vw, 4.5rem);
+  font-weight: 900;
+  font-style: italic;
+  background: linear-gradient(135deg, #F5E6D3 15%, #F5C451 55%, #D97706 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.02em;
+}
+
+.opening-tagline {
+  margin: 0 0 2rem;
+  color: var(--text-soft);
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+  font-style: italic;
+}
+
+@keyframes openingFadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 *, *::before, *::after {

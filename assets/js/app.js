@@ -72,7 +72,7 @@
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(96, 165, 250, ${p.alpha})`;
+        ctx.fillStyle = `rgba(245, 196, 81, ${p.alpha})`;
         ctx.fill();
       }
       requestAnimationFrame(tick);
@@ -940,6 +940,14 @@
   }
 
   (async function init() {
+    const openingScreen = document.getElementById('openingScreen');
+    const getStartedBtn = document.getElementById('getStartedBtn');
+    if (openingScreen && getStartedBtn) {
+      getStartedBtn.addEventListener('click', () => {
+        openingScreen.classList.add('is-hidden');
+      });
+    }
+
     initParticles();
     initScrollSpy();
     applyWebsiteTypeTheme('restaurant', false);
