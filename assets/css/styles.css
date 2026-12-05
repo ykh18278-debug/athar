@@ -282,32 +282,66 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   Hero & 3D Device Showcase
+   Hero & Animated Scene Background + 3D Device Showcase
    ========================================================================== */
 .hero {
-  padding-block: 3.5rem 4rem;
+  position: relative;
+  overflow: hidden;
+  padding-block: 3.25rem 4rem;
   background:
-    radial-gradient(circle at 15% 20%, rgba(217, 165, 102, 0.16), transparent 45%),
-    radial-gradient(circle at 85% 80%, rgba(20, 49, 92, 0.10), transparent 45%);
-  transition: background 0.45s ease;
+    radial-gradient(circle at 15% 20%, rgba(217, 165, 102, 0.22), transparent 48%),
+    radial-gradient(circle at 85% 80%, rgba(20, 49, 92, 0.14), transparent 50%);
+  transition: background 0.5s ease;
 }
 
-body[data-site-type="restaurant"] .hero {
-  background:
-    radial-gradient(circle at 15% 20%, rgba(217, 165, 102, 0.18), transparent 45%),
-    radial-gradient(circle at 85% 80%, rgba(30, 58, 95, 0.14), transparent 50%);
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(55px);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+  animation: floatBlob 10s ease-in-out infinite alternate;
+  transition: background 0.5s ease;
 }
 
-body[data-site-type="portfolio"] .hero {
-  background:
-    radial-gradient(circle at 15% 20%, rgba(217, 165, 102, 0.18), transparent 45%),
-    radial-gradient(circle at 85% 80%, rgba(43, 47, 107, 0.16), transparent 50%);
+.hero::before {
+  width: 320px;
+  height: 320px;
+  top: -80px;
+  right: -80px;
+  background: rgba(217, 165, 102, 0.35);
 }
 
-body[data-site-type="teacher"] .hero {
-  background:
-    radial-gradient(circle at 15% 20%, rgba(217, 165, 102, 0.18), transparent 45%),
-    radial-gradient(circle at 85% 80%, rgba(31, 78, 121, 0.16), transparent 50%);
+.hero::after {
+  width: 360px;
+  height: 360px;
+  bottom: -100px;
+  left: -80px;
+  background: rgba(30, 58, 95, 0.28);
+  animation-delay: -5s;
+}
+
+body[data-site-type="restaurant"] .hero::before { background: rgba(217, 165, 102, 0.40); }
+body[data-site-type="restaurant"] .hero::after  { background: rgba(30, 58, 95, 0.30); }
+
+body[data-site-type="portfolio"] .hero::before  { background: rgba(167, 139, 250, 0.35); }
+body[data-site-type="portfolio"] .hero::after   { background: rgba(43, 47, 107, 0.32); }
+
+body[data-site-type="teacher"] .hero::before    { background: rgba(56, 189, 248, 0.32); }
+body[data-site-type="teacher"] .hero::after     { background: rgba(31, 78, 121, 0.32); }
+
+@keyframes floatBlob {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(-18px, 16px) scale(1.08); }
+  100% { transform: translate(14px, -12px) scale(0.96); }
+}
+
+.hero > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-grid {
@@ -458,35 +492,77 @@ body[data-site-type="teacher"] .hero {
   border-radius: 11px;
 }
 
-/* Interactive tap & hover motion */
-.btn:active:not(:disabled),
-.type-chip:active {
-  transform: scale(0.96);
+/* Interactive tap, ripple & scroll reveal */
+.btn,
+.type-chip,
+.card,
+.step-card,
+.faq-item {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.35s ease, color 0.35s ease;
 }
 
-.card {
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+.btn:active:not(:disabled),
+.type-chip:active,
+.step-card:active {
+  transform: scale(0.95);
 }
 
 .card:active {
-  transform: scale(0.985);
+  transform: scale(0.98);
+}
+
+.tap-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(217, 165, 102, 0.42);
+  transform: scale(0);
+  animation: rippleEffect 0.55s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes rippleEffect {
+  to {
+    transform: scale(3.5);
+    opacity: 0;
+  }
+}
+
+.reveal-item {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Static fallback on weak devices or reduced motion */
 @media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .hero::after,
   .device-cluster,
   .device-tablet,
   .device-phone,
   .card,
-  .btn {
+  .btn,
+  .reveal-item {
+    animation: none !important;
     transform: none !important;
     transition: none !important;
+    opacity: 1 !important;
   }
 }
 
+html.low-power-device .hero::before,
+html.low-power-device .hero::after,
 html.low-power-device .device-cluster,
 html.low-power-device .device-tablet,
 html.low-power-device .device-phone {
+  animation: none !important;
   transform: none !important;
   transition: none !important;
 }
@@ -983,28 +1059,38 @@ html.low-power-device .device-phone {
   }
 
   .hero {
-    padding-block: 2.25rem 3rem;
+    padding-block: 1.75rem 2.5rem;
   }
 
   .device-stage {
-    padding: 0.5rem 0 2rem;
-    margin-top: 0.5rem;
+    padding: 0.25rem 0 0.5rem;
+    margin-top: 0.25rem;
   }
 
-  .device-tablet {
-    width: 34%;
-    max-width: 125px;
-    bottom: -14px;
-    left: 4px;
-    transform: none;
+  .device-cluster {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
   }
 
+  .device-laptop {
+    grid-column: 1 / -1;
+    padding: 8px 8px 12px;
+  }
+
+  .device-tablet,
   .device-phone {
-    width: 22%;
-    max-width: 82px;
-    bottom: -16px;
-    right: 8px;
+    position: static;
+    width: 100%;
+    max-width: none;
     transform: none;
+    padding: 6px;
+  }
+
+  .device-tablet img,
+  .device-phone img {
+    aspect-ratio: 16 / 10;
+    height: auto;
   }
 
   .brand small {

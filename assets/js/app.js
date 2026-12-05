@@ -580,11 +580,60 @@
   }
 
   // --------------------------------------------------------------------------
-  // 8. Initialize App
+  // 8. Tap Ripple, Scroll Reveal & Initialize App
   // --------------------------------------------------------------------------
+  function initInteractions() {
+    if (document.documentElement.classList.contains('low-power-device')) return;
+
+    // Ripple effect on every button, chip, or card tap/click
+    document.addEventListener('pointerdown', (e) => {
+      const target = e.target.closest('.btn, .type-chip, .step-card, .card');
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      const ripple = document.createElement('span');
+      ripple.className = 'tap-ripple';
+      const size = Math.max(rect.width, rect.height) * 0.45;
+      ripple.style.width = ripple.style.height = `${size}px`;
+      ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+      ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+      target.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 600);
+    });
+
+    // Tapping the device showcase cycles through the 3 website scenes
+    if (deviceStage) {
+      const types = ['restaurant', 'portfolio', 'teacher'];
+      deviceStage.addEventListener('click', () => {
+        const next = types[(types.indexOf(selectedType) + 1) % types.length];
+        applyWebsiteTypeTheme(next);
+      });
+    }
+
+    // Smooth scroll-reveal for cards and steps
+    const revealEls = document.querySelectorAll('.card, .step-card, .faq-item, .panel');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      revealEls.forEach((el) => {
+        el.classList.add('reveal-item');
+        io.observe(el);
+      });
+    }
+  }
+
   (async function init() {
     applyWebsiteTypeTheme('restaurant');
     await loadDynamicContent();
+    initInteractions();
 
     if (!isConfigured()) {
       const msgEl = document.getElementById('orderFormMessage');
