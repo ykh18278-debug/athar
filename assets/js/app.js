@@ -961,10 +961,9 @@
         const stars = '★'.repeat(t.rating) + '☆'.repeat(5 - t.rating);
         return `
           <article class="card">
-            <div class="card-body">
-              <div style="color:var(--accent);font-size:1.1rem;margin-bottom:0.4rem;">${stars}</div>
-              <p class="card-text" style="margin-bottom:0.75rem;">"${escapeHtml(t.comment)}"</p>
-              <strong style="color:#FFFFFF;font-size:0.92rem;">— ${escapeHtml(t.author_name)}</strong>
+            <div class="card-body" style="text-align:center;">
+              <div style="color:var(--accent);font-size:1.35rem;margin-bottom:0.4rem;">${stars}</div>
+              <strong style="color:#FFFFFF;font-size:0.95rem;">${escapeHtml(t.author_name)}</strong>
             </div>
           </article>
         `;
@@ -975,12 +974,12 @@
   document.getElementById('testimonialForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!currentUser || !client) {
-      showToast('يجب تسجيل الدخول بحساب Google أولاً لنشر تقييمك.', 'error');
+      showToast('يجب تسجيل الدخول بحساب Google أولاً لإرسال تقييمك.', 'error');
       return;
     }
     const author_name = document.getElementById('reviewAuthor').value.trim();
     const rating = parseInt(document.getElementById('reviewRating').value, 10);
-    const comment = document.getElementById('reviewComment').value.trim();
+    const comment = 'تقييم بالنجوم';
     const btn = document.getElementById('submitReviewBtn');
     btn.disabled = true;
     const { error } = await client.from('testimonials').insert({ author_name, rating, comment });
