@@ -172,7 +172,7 @@ body::after {
   min-height: 280px;
   bottom: -18vh;
   left: -10vw;
-  background: radial-gradient(circle, rgba(29, 78, 216, 0.22), rgba(217, 165, 102, 0.08) 70%);
+  background: radial-gradient(circle, rgba(140, 83, 30, 0.22), rgba(217, 165, 102, 0.08) 70%);
   animation-delay: -8s;
 }
 
@@ -206,7 +206,7 @@ button, input, select, textarea {
 }
 
 .section-alt {
-  background: linear-gradient(180deg, rgba(7, 13, 25, 0.65), rgba(11, 20, 38, 0.45));
+  background: linear-gradient(180deg, rgba(20, 12, 7, 0.65), rgba(28, 17, 11, 0.45));
   border-block: 1px solid var(--border);
 }
 
@@ -223,8 +223,8 @@ button, input, select, textarea {
   gap: 0.45rem;
   padding: 0.32rem 0.95rem;
   border-radius: 999px;
-  background: rgba(59, 130, 246, 0.12);
-  border: 1px solid rgba(96, 165, 250, 0.28);
+  background: rgba(217, 119, 6, 0.12);
+  border: 1px solid rgba(245, 196, 81, 0.28);
   color: var(--blue-bright);
   font-weight: 700;
   font-size: 0.82rem;
@@ -279,19 +279,19 @@ button, input, select, textarea {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--active-theme), #2563EB);
+  background: linear-gradient(135deg, var(--active-theme), #B4692E);
   color: #FFFFFF;
-  border-color: rgba(96, 165, 250, 0.4);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 24px rgba(37, 99, 235, 0.28);
+  border-color: rgba(245, 196, 81, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 24px rgba(180, 105, 46, 0.28);
 }
 
 .btn-primary:hover:not(:disabled) {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 12px 30px rgba(59, 130, 246, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 12px 30px rgba(217, 119, 6, 0.42);
 }
 
 .btn-accent {
   background: linear-gradient(135deg, var(--accent), #E4B77A);
-  color: #070D19;
+  color: #140C07;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 20px rgba(217, 165, 102, 0.22);
 }
 
@@ -302,7 +302,7 @@ button, input, select, textarea {
 }
 
 .btn-outline:hover:not(:disabled) {
-  background: rgba(59, 130, 246, 0.14);
+  background: rgba(217, 119, 6, 0.14);
   border-color: var(--blue-bright);
 }
 
@@ -328,7 +328,7 @@ button, input, select, textarea {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(3, 7, 18, 0.78);
+  background: rgba(11, 7, 5, 0.78);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border);
@@ -355,14 +355,14 @@ button, input, select, textarea {
   width: 38px;
   height: 38px;
   border-radius: 11px;
-  background: linear-gradient(135deg, #1E3A5F, #2563EB);
-  border: 1px solid rgba(96, 165, 250, 0.4);
+  background: linear-gradient(135deg, #5C3317, #B4692E);
+  border: 1px solid rgba(245, 196, 81, 0.4);
   color: var(--accent);
   display: grid;
   place-items: center;
   font-weight: 900;
   font-size: 1.2rem;
-  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 4px 16px rgba(180, 105, 46, 0.3);
 }
 
 .nav-links {
@@ -386,14 +386,14 @@ button, input, select, textarea {
 
 .nav-links a:hover {
   color: #FFFFFF;
-  background: rgba(59, 130, 246, 0.08);
+  background: rgba(217, 119, 6, 0.08);
 }
 
 .nav-links a.active {
   color: #FFFFFF;
-  background: rgba(59, 130, 246, 0.18);
+  background: rgba(217, 119, 6, 0.18);
   border-bottom-color: var(--blue-bright);
-  box-shadow: 0 0 14px rgba(59, 130, 246, 0.22);
+  box-shadow: 0 0 14px rgba(217, 119, 6, 0.22);
 }
 
 .nav-actions {
@@ -408,7 +408,7 @@ button, input, select, textarea {
   gap: 0.45rem;
   padding: 0.32rem 0.72rem;
   border-radius: 999px;
-  background: rgba(15, 23, 42, 0.85);
+  background: rgba(30, 18, 11, 0.85);
   border: 1px solid var(--border);
   font-size: 0.83rem;
   font-weight: 600;
@@ -424,7 +424,7 @@ button, input, select, textarea {
 
 .nav-toggle {
   display: none;
-  background: rgba(15, 23, 42, 0.85);
+  background: rgba(30, 18, 11, 0.85);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 0.42rem 0.65rem;
@@ -453,7 +453,7 @@ button, input, select, textarea {
   font-size: clamp(2.05rem, 4.4vw, 3.25rem);
   font-weight: 900;
   line-height: 1.22;
-  background: linear-gradient(135deg, #FFFFFF 35%, #93C5FD 100%);
+  background: linear-gradient(135deg, #FFFFFF 35%, #F5C451 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -520,7 +520,7 @@ button, input, select, textarea {
   background: linear-gradient(160deg, #111827, #090D16);
   border-radius: 18px;
   padding: 10px 10px 16px;
-  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(96, 165, 250, 0.22);
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(245, 196, 81, 0.22);
   position: relative;
   z-index: 1;
 }
@@ -528,7 +528,7 @@ button, input, select, textarea {
 .device-laptop-screen {
   border-radius: 10px;
   overflow: hidden;
-  background: #070D19;
+  background: #140C07;
   aspect-ratio: 16 / 10;
   position: relative;
 }
@@ -544,7 +544,7 @@ button, input, select, textarea {
   position: absolute;
   inset: auto 0 0 0;
   padding: 0.9rem 1rem;
-  background: linear-gradient(to top, rgba(3, 7, 18, 0.94), transparent);
+  background: linear-gradient(to top, rgba(11, 7, 5, 0.94), transparent);
   color: #FFFFFF;
   font-size: 0.9rem;
   font-weight: 700;
@@ -556,10 +556,10 @@ button, input, select, textarea {
   left: -8px;
   width: 36%;
   max-width: 185px;
-  background: #0F172A;
+  background: #1E120B;
   border-radius: 14px;
   padding: 6px;
-  border: 1px solid rgba(96, 165, 250, 0.3);
+  border: 1px solid rgba(245, 196, 81, 0.3);
   box-shadow: var(--shadow-md);
   transform: translateZ(32px);
   z-index: 2;
@@ -578,7 +578,7 @@ button, input, select, textarea {
   right: 10px;
   width: 22%;
   max-width: 112px;
-  background: #0B1220;
+  background: #160E09;
   border-radius: 16px;
   padding: 5px;
   border: 1.5px solid var(--accent);
@@ -626,10 +626,10 @@ button, input, select, textarea {
 }
 
 .type-chip.active {
-  border-color: rgba(96, 165, 250, 0.55);
-  background: linear-gradient(135deg, var(--active-theme), #2563EB);
+  border-color: rgba(245, 196, 81, 0.55);
+  background: linear-gradient(135deg, var(--active-theme), #B4692E);
   color: #FFFFFF;
-  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 6px 20px rgba(180, 105, 46, 0.3);
 }
 
 .cards-grid {
@@ -677,14 +677,14 @@ button, input, select, textarea {
 
 .card.is-selected {
   border-color: var(--blue-bright);
-  box-shadow: 0 0 0 1px var(--blue-bright), 0 16px 40px rgba(37, 99, 235, 0.22);
+  box-shadow: 0 0 0 1px var(--blue-bright), 0 16px 40px rgba(180, 105, 46, 0.22);
 }
 
 .card-media {
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: #070D19;
+  background: #140C07;
 }
 
 .card-media img {
@@ -702,7 +702,7 @@ button, input, select, textarea {
   position: absolute;
   top: 12px;
   right: 12px;
-  background: rgba(3, 7, 18, 0.85);
+  background: rgba(11, 7, 5, 0.85);
   border: 1px solid rgba(217, 165, 102, 0.45);
   color: var(--accent);
   padding: 0.24rem 0.72rem;
@@ -799,7 +799,7 @@ button, input, select, textarea {
   padding: 0.45rem 0.9rem;
   border-radius: 8px;
   border: 1px solid var(--border);
-  background: rgba(3, 7, 18, 0.55);
+  background: rgba(11, 7, 5, 0.55);
   color: var(--text-muted);
   font-weight: 700;
   font-size: 0.85rem;
@@ -809,7 +809,7 @@ button, input, select, textarea {
 
 .preview-tab.active,
 .viewport-btn.active {
-  background: rgba(37, 99, 235, 0.22);
+  background: rgba(180, 105, 46, 0.22);
   border-color: var(--blue-bright);
   color: #FFFFFF;
 }
@@ -817,7 +817,7 @@ button, input, select, textarea {
 .preview-frame-wrap {
   display: flex;
   justify-content: center;
-  background: radial-gradient(circle at top, rgba(30, 58, 95, 0.28), rgba(3, 7, 18, 0.85));
+  background: radial-gradient(circle at top, rgba(92, 51, 23, 0.28), rgba(11, 7, 5, 0.85));
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 1.25rem;
@@ -827,7 +827,7 @@ button, input, select, textarea {
 .preview-browser {
   width: 100%;
   max-width: 100%;
-  background: #070D19;
+  background: #140C07;
   border: 1px solid rgba(148, 163, 184, 0.22);
   border-radius: 12px;
   overflow: hidden;
@@ -849,7 +849,7 @@ button, input, select, textarea {
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.65rem 1rem;
-  background: #0B1220;
+  background: #160E09;
   border-bottom: 1px solid var(--border);
   font-size: 0.8rem;
   color: var(--text-muted);
@@ -931,7 +931,7 @@ button, input, select, textarea {
   width: 40px;
   height: 40px;
   border-radius: 11px;
-  background: linear-gradient(135deg, var(--active-theme), #2563EB);
+  background: linear-gradient(135deg, var(--active-theme), #B4692E);
   color: #FFFFFF;
   display: grid;
   place-items: center;
@@ -999,7 +999,7 @@ button, input, select, textarea {
   padding: 0.75rem 0.9rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
-  background: rgba(3, 7, 18, 0.72);
+  background: rgba(11, 7, 5, 0.72);
   color: #FFFFFF;
   font-size: 0.95rem;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -1012,14 +1012,14 @@ button, input, select, textarea {
 .form-control:focus {
   outline: none;
   border-color: var(--blue-bright);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.22);
 }
 
 /* Upload Dropzone & Preview */
 .upload-dropzone {
-  border: 1.5px dashed rgba(96, 165, 250, 0.42);
+  border: 1.5px dashed rgba(245, 196, 81, 0.42);
   border-radius: var(--radius-sm);
-  background: rgba(3, 7, 18, 0.55);
+  background: rgba(11, 7, 5, 0.55);
   padding: 1.15rem;
   text-align: center;
   cursor: pointer;
@@ -1029,7 +1029,7 @@ button, input, select, textarea {
 .upload-dropzone:hover,
 .upload-dropzone.is-dragover {
   border-color: var(--blue-bright);
-  background: rgba(37, 99, 235, 0.12);
+  background: rgba(180, 105, 46, 0.12);
 }
 
 .upload-dropzone input[type="file"] {
@@ -1043,7 +1043,7 @@ button, input, select, textarea {
   gap: 0.9rem;
   padding: 0.85rem;
   border-radius: var(--radius-sm);
-  background: rgba(15, 23, 42, 0.9);
+  background: rgba(30, 18, 11, 0.9);
   border: 1px solid var(--border-strong);
 }
 
@@ -1053,7 +1053,7 @@ button, input, select, textarea {
   border-radius: 10px;
   object-fit: cover;
   border: 1px solid var(--border);
-  background: #030712;
+  background: #0B0705;
   flex-shrink: 0;
 }
 
@@ -1089,8 +1089,8 @@ button, input, select, textarea {
 .auth-gate {
   padding: 1.4rem;
   border-radius: var(--radius-sm);
-  border: 1px dashed rgba(96, 165, 250, 0.45);
-  background: rgba(37, 99, 235, 0.10);
+  border: 1px dashed rgba(245, 196, 81, 0.45);
+  background: rgba(180, 105, 46, 0.10);
   text-align: center;
   margin-bottom: 1.25rem;
 }
@@ -1116,9 +1116,9 @@ button, input, select, textarea {
 }
 
 .alert-info {
-  background: rgba(59, 130, 246, 0.16);
-  color: #93C5FD;
-  border: 1px solid rgba(59, 130, 246, 0.4);
+  background: rgba(217, 119, 6, 0.16);
+  color: #F5C451;
+  border: 1px solid rgba(217, 119, 6, 0.4);
 }
 
 /* ==========================================================================
@@ -1152,9 +1152,9 @@ button, input, select, textarea {
 }
 
 .status-new {
-  background: rgba(59, 130, 246, 0.2);
-  color: #93C5FD;
-  border: 1px solid rgba(59, 130, 246, 0.4);
+  background: rgba(217, 119, 6, 0.2);
+  color: #F5C451;
+  border: 1px solid rgba(217, 119, 6, 0.4);
 }
 
 .status-progress {
@@ -1256,7 +1256,7 @@ button, input, select, textarea {
 .toast {
   padding: 0.85rem 1.1rem;
   border-radius: var(--radius-sm);
-  background: rgba(11, 20, 38, 0.95);
+  background: rgba(28, 17, 11, 0.95);
   backdrop-filter: blur(16px);
   border: 1px solid var(--border-strong);
   color: #FFFFFF;
@@ -1277,7 +1277,7 @@ button, input, select, textarea {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(3, 7, 18, 0.78);
+  background: rgba(11, 7, 5, 0.78);
   backdrop-filter: blur(8px);
   display: none;
   place-items: center;
@@ -1307,7 +1307,7 @@ button, input, select, textarea {
 .tap-ripple {
   position: absolute;
   border-radius: 50%;
-  background: rgba(96, 165, 250, 0.35);
+  background: rgba(245, 196, 81, 0.35);
   transform: scale(0);
   animation: rippleEffect 0.55s ease-out forwards;
   pointer-events: none;
@@ -1355,7 +1355,7 @@ html.low-power-device .device-cluster {
    Footer
    ========================================================================== */
 .footer {
-  background: #030712;
+  background: #0B0705;
   border-top: 1px solid var(--border);
   color: var(--text-muted);
   padding-block: 2.5rem;
@@ -1410,7 +1410,7 @@ html.low-power-device .device-cluster {
     top: 70px;
     right: 0;
     left: 0;
-    background: rgba(7, 13, 25, 0.98);
+    background: rgba(20, 12, 7, 0.98);
     border-bottom: 1px solid var(--border);
     flex-direction: column;
     align-items: stretch;
@@ -1478,3 +1478,7 @@ html.low-power-device .device-cluster {
     flex-wrap: wrap;
   }
 }
+
+/* Elegant Serif Headlines */
+.hero-title, .section-title, .opening-brand { font-family: 'Amiri', 'Playfair Display', 'Cairo', serif; }
+.hero-title { background: linear-gradient(135deg, #F5E6D3 20%, #F5C451 65%, #D97706 100%); -webkit-background-clip: text; background-clip: text; color: transparent; font-style: italic; }
