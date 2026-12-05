@@ -180,22 +180,23 @@
   const SCENE_PREVIEWS = {
     restaurant: {
       image: './assets/images/service-restaurant.webp',
-      label: 'تجربة طلب سريعة للمطاعم والكافيهات عبر واتساب'
+      label: 'أثر للمطاعم — تجربة طلب سريعة عبر واتساب'
     },
     portfolio: {
       image: './assets/images/service-portfolio.webp',
-      label: 'معرض أعمال احترافي يعكس هويتك الشخصية'
+      label: 'أثر للبورتفوليو — معرض أعمال يعكس هويتك'
     },
     teacher: {
       image: './assets/images/service-teacher.webp',
-      label: 'جداول الحصص والمذكرات منظمة لطلابك'
+      label: 'أثر للتعليم — منصة حديثة للحصص والمذكرات'
     }
   };
 
   // --------------------------------------------------------------------------
-  // 4. Dynamic Theme Selection & Live Preview Studio
+  // 4. Dynamic Theme Selection, Single-Package View & Live Preview Studio
   // --------------------------------------------------------------------------
   let selectedType = 'restaurant';
+  let cachedServices = DEFAULT_SERVICES;
   const websiteTypeSelect = document.getElementById('websiteType');
 
   function renderLivePreview(type) {
@@ -223,13 +224,51 @@
         </ul>
         <div class="preview-meta-links">
           <a href="#order" class="btn btn-primary btn-sm" id="livePreviewOrderBtn">اطلب موقع مشابه</a>
-          <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">مصدر الصورة على Unsplash ↗</a>
+          <a href="#contact" class="btn btn-outline btn-sm">تواصل معنا للاستفسار</a>
         </div>
       </div>
     `;
   }
 
-  function applyWebsiteTypeTheme(type) {
+  function renderServices(servicesList) {
+    cachedServices = servicesList;
+    const grid = document.getElementById('servicesGrid');
+    if (!grid) return;
+
+    const srv = servicesList.find((s) => s.slug === selectedType) || servicesList[0];
+    if (!srv) return;
+    const features = Array.isArray(srv.features) ? srv.features : [];
+
+    grid.innerHTML = `
+      <article class="card single-package-card is-selected" data-service-card="${escapeHtml(srv.slug)}">
+        <div class="card-media">
+          <img src="${escapeHtml(srv.image_url)}" alt="${escapeHtml(srv.title)}" loading="lazy" width="600" height="375">
+        </div>
+        <div class="card-body">
+          <span class="section-badge" style="align-self:flex-start;margin-bottom:0.65rem;">الباقة المختارة</span>
+          <h3 class="card-title">${escapeHtml(srv.title)}</h3>
+          <p class="card-text">${escapeHtml(srv.subtitle)}</p>
+          <ul class="feature-list">
+            ${features.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}
+          </ul>
+          <div class="card-footer">
+            <span class="price-tag">${escapeHtml(srv.price_label)}</span>
+            <button type="button" class="btn btn-primary btn-sm" data-choose-service="${escapeHtml(srv.slug)}">
+              اطلب هذه الباقة الآن
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+
+    grid.querySelectorAll('[data-choose-service]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById('order')?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  }
+
+  function applyWebsiteTypeTheme(type, updateHeroImage = true) {
     if (!['restaurant', 'portfolio', 'teacher'].includes(type)) return;
     selectedType = type;
     document.body.setAttribute('data-site-type', type);
@@ -238,26 +277,25 @@
       chip.classList.toggle('active', chip.dataset.type === type);
     });
 
-    document.querySelectorAll('[data-service-card]').forEach((card) => {
-      card.classList.toggle('is-selected', card.dataset.serviceCard === type);
-    });
-
     if (websiteTypeSelect && websiteTypeSelect.value !== type) {
       websiteTypeSelect.value = type;
     }
 
-    const preview = SCENE_PREVIEWS[type];
-    const laptopImg = document.querySelector('.device-laptop-screen img');
-    const laptopOverlay = document.querySelector('.device-screen-overlay');
-    if (preview && laptopImg && laptopOverlay) {
-      if (deviceCluster && !isLowPower) {
-        deviceCluster.classList.add('is-switching');
-        setTimeout(() => deviceCluster.classList.remove('is-switching'), 320);
+    if (updateHeroImage) {
+      const preview = SCENE_PREVIEWS[type];
+      const laptopImg = document.querySelector('.device-laptop-screen img');
+      const laptopOverlay = document.querySelector('.device-screen-overlay');
+      if (preview && laptopImg && laptopOverlay) {
+        if (deviceCluster && !isLowPower) {
+          deviceCluster.classList.add('is-switching');
+          setTimeout(() => deviceCluster.classList.remove('is-switching'), 320);
+        }
+        laptopImg.src = preview.image;
+        laptopOverlay.textContent = preview.label;
       }
-      laptopImg.src = preview.image;
-      laptopOverlay.textContent = preview.label;
     }
 
+    renderServices(cachedServices);
     renderLivePreview(type);
   }
 
@@ -298,44 +336,39 @@
   }
 
   // --------------------------------------------------------------------------
-  // 5. Render Services & Apply Dynamic Site Settings
+  // 5. Scroll Spy (Active Navigation Indicator While Scrolling)
   // --------------------------------------------------------------------------
-  function renderServices(servicesList) {
-    const grid = document.getElementById('servicesGrid');
-    if (!grid) return;
+  function initScrollSpy() {
+    const navAnchors = Array.from(document.querySelectorAll('#navLinks a[href^="#"]'));
+    const sections = navAnchors
+      .map((a) => document.querySelector(a.getAttribute('href')))
+      .filter(Boolean);
 
-    grid.innerHTML = servicesList
-      .map((srv) => {
-        const features = Array.isArray(srv.features) ? srv.features : [];
-        return `
-          <article class="card ${srv.slug === selectedType ? 'is-selected' : ''}" data-service-card="${escapeHtml(srv.slug)}">
-            <div class="card-media">
-              <img src="${escapeHtml(srv.image_url)}" alt="${escapeHtml(srv.title)}" loading="lazy" width="600" height="375">
-            </div>
-            <div class="card-body">
-              <h3 class="card-title">${escapeHtml(srv.title)}</h3>
-              <p class="card-text">${escapeHtml(srv.subtitle)}</p>
-              <ul class="feature-list">
-                ${features.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}
-              </ul>
-              <div class="card-footer">
-                <span class="price-tag">${escapeHtml(srv.price_label)}</span>
-                <button type="button" class="btn btn-primary btn-sm" data-choose-service="${escapeHtml(srv.slug)}">
-                  اختر هذا النوع
-                </button>
-              </div>
-            </div>
-          </article>
-        `;
-      })
-      .join('');
+    if (sections.length === 0) return;
 
-    grid.querySelectorAll('[data-choose-service]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        applyWebsiteTypeTheme(btn.dataset.chooseService);
-        document.getElementById('order')?.scrollIntoView({ behavior: 'smooth' });
+    function updateActiveNav() {
+      const scrollY = window.scrollY + 130;
+      let currentId = sections[0].id;
+
+      for (const sec of sections) {
+        if (sec.offsetTop <= scrollY) {
+          currentId = sec.id;
+        }
+      }
+
+      // Highlight last section when scrolled to bottom
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+        currentId = sections[sections.length - 1].id;
+      }
+
+      navAnchors.forEach((a) => {
+        const isMatch = a.getAttribute('href') === `#${currentId}`;
+        a.classList.toggle('active', isMatch);
       });
-    });
+    }
+
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    updateActiveNav();
   }
 
   function applySiteSettings(settings) {
@@ -405,11 +438,14 @@
         </ul>
         <div style="margin-top:1.25rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
           <a href="#order" class="btn btn-primary" id="modalOrderBtn">اطلب موقع مشابه</a>
-          <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">مصدر الصورة ↗</a>
+          <a href="#contact" class="btn btn-outline btn-sm" id="modalContactBtn">تواصل معنا</a>
         </div>
       `;
       workModal.classList.add('open');
       document.getElementById('modalOrderBtn')?.addEventListener('click', () => {
+        workModal.classList.remove('open');
+      });
+      document.getElementById('modalContactBtn')?.addEventListener('click', () => {
         workModal.classList.remove('open');
       });
     });
@@ -880,7 +916,8 @@
 
   (async function init() {
     initParticles();
-    applyWebsiteTypeTheme('restaurant');
+    initScrollSpy();
+    applyWebsiteTypeTheme('restaurant', false);
     await loadDynamicContent();
     initInteractions();
 

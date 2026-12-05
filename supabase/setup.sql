@@ -292,8 +292,8 @@ values (
     "hero_cta": "اطلب موقعك",
     "primary_color": "#14315C",
     "accent_color": "#D9A566",
-    "contact_whatsapp": "+201000000000",
-    "contact_email": "hello@athar-web.example"
+    "contact_whatsapp": "+2001090208564",
+    "contact_email": "ykh18278@gmail.com"
   }'::jsonb
 )
 on conflict (key) do nothing;

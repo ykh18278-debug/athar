@@ -12,20 +12,20 @@
   <meta property="og:locale" content="ar_EG">
   <meta property="og:title" content="أثر.. موقعك اللي بيسيب علامة">
   <meta property="og:description" content="بنصمم مواقع سريعة وشيك، تشتغل على الموبايل والتابلت والكمبيوتر. اطلب موقعك الآن وتابع التنفيذ بسهولة.">
-  <meta property="og:image" content="./assets/images/og-preview.webp">
+  <meta property="og:image" content="./assets/images/og-preview.jpg">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="أثر.. موقعك اللي بيسيب علامة">
   <meta name="twitter:description" content="بنصمم مواقع سريعة وشيك، تشتغل على الموبايل والتابلت والكمبيوتر.">
-  <meta name="twitter:image" content="./assets/images/og-preview.webp">
+  <meta name="twitter:image" content="./assets/images/og-preview.jpg">
 
   <!-- Fonts: Cairo & Tajawal -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./assets/css/styles.css?v=5">
+  <link rel="stylesheet" href="./assets/css/styles.css?v=6">
 </head>
 <body data-site-type="restaurant">
   <!-- Animated Black & Blue SaaS Background Layers -->
@@ -84,8 +84,8 @@
           <div class="device-cluster" id="deviceCluster">
             <div class="device-laptop">
               <div class="device-laptop-screen">
-                <img src="./assets/images/hero-devices.webp" alt="تصميم موقع إلكتروني احترافي على شاشة اللابتوب" width="900" height="560">
-                <div class="device-screen-overlay">تجربة مستخدم سلسة على الكمبيوتر</div>
+                <img src="./assets/images/brand-showcase.jpg" alt="منصة أثر Athar لتصميم المواقع الإلكترونية" width="900" height="560">
+                <div class="device-screen-overlay">أثر.. تجربة مستخدم سلسة على كل الأجهزة</div>
               </div>
             </div>
             <div class="device-tablet" aria-hidden="true">
@@ -114,8 +114,8 @@
           <button type="button" class="type-chip" data-type="teacher">مواقع المدرسين والسناتر</button>
         </div>
 
-        <div class="cards-grid" id="servicesGrid">
-          <!-- Populated dynamically by app.js -->
+        <div class="single-package-wrap" id="servicesGrid">
+          <!-- Populated dynamically with ONLY the selected package by app.js -->
         </div>
       </div>
     </section>
@@ -168,7 +168,7 @@
               <h3 class="card-title">مطعم وكافيه لقمة هنية</h3>
               <p class="card-text">منيو تفاعلي بالأسعار والصور مع إرسال الطلب مباشرة على واتساب وخريطة الموقع.</p>
               <div class="card-footer">
-                <a href="https://unsplash.com/photos/b5b7c5121f99" target="_blank" rel="noopener noreferrer" class="price-tag" style="font-size:0.85rem;">مصدر الصورة ↗</a>
+                <span class="price-tag" style="font-size:0.86rem;">مطاعم وكافيهات</span>
                 <button type="button" class="btn btn-outline btn-sm" data-preview-work="restaurant">معاينة مكبرة</button>
               </div>
             </div>
@@ -183,7 +183,7 @@
               <h3 class="card-title">بورتفوليو المصور والمصمم كريم</h3>
               <p class="card-text">معرض أعمال منسّق، نبذة تعريفية، وسهولة تواصل مباشرة مع العملاء الجدد.</p>
               <div class="card-footer">
-                <a href="https://unsplash.com/photos/6870744d04b2" target="_blank" rel="noopener noreferrer" class="price-tag" style="font-size:0.85rem;">مصدر الصورة ↗</a>
+                <span class="price-tag" style="font-size:0.86rem;">بورتفوليو شخصي</span>
                 <button type="button" class="btn btn-outline btn-sm" data-preview-work="portfolio">معاينة مكبرة</button>
               </div>
             </div>
@@ -192,13 +192,13 @@
           <article class="card">
             <div class="card-media">
               <span class="demo-badge">نموذج تجريبي</span>
-              <img src="./assets/images/work-teacher.webp" alt="نموذج تجريبي لموقع مدرس وسنتر تعليمي" loading="lazy" width="600" height="375">
+              <img src="./assets/images/work-teacher.webp" alt="نموذج تجريبي لمنصة تعليمية حديثة وتعلم أونلاين" loading="lazy" width="600" height="375">
             </div>
             <div class="card-body">
               <h3 class="card-title">منصة أ. محمود للفيزياء والسنتر</h3>
               <p class="card-text">جداول الحصص، حجز المجموعات، وتحميل مذكرات المراجعة للطلاب بضغطة زر.</p>
               <div class="card-footer">
-                <a href="https://unsplash.com/photos/3755977927d7" target="_blank" rel="noopener noreferrer" class="price-tag" style="font-size:0.85rem;">مصدر الصورة ↗</a>
+                <span class="price-tag" style="font-size:0.86rem;">منصة تعليمية</span>
                 <button type="button" class="btn btn-outline btn-sm" data-preview-work="teacher">معاينة مكبرة</button>
               </div>
             </div>
@@ -417,14 +417,17 @@
 
         <div class="contact-grid">
           <div class="panel">
-            <h3 style="margin-top:0;color:#FFFFFF;">واتساب مباشر</h3>
+            <h3 style="margin-top:0;color:#FFFFFF;">واتساب واتصال مباشر</h3>
             <p style="color:var(--text-muted);">للاستفسارات السريعة ومناقشة تفاصيل موقعك:</p>
-            <a id="contactWhatsapp" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">+201000000000</a>
+            <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+              <a id="contactWhatsapp" href="https://wa.me/201090208564" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" dir="ltr">+2001090208564 (WhatsApp)</a>
+              <a href="tel:+2001090208564" class="btn btn-outline btn-sm" dir="ltr">اتصال هاتفي</a>
+            </div>
           </div>
           <div class="panel">
             <h3 style="margin-top:0;color:#FFFFFF;">البريد الإلكتروني</h3>
             <p style="color:var(--text-muted);">للمراسلات الرسمية وإرسال الملفات:</p>
-            <a id="contactEmail" href="mailto:hello@athar-web.example" class="btn btn-outline btn-sm">hello@athar-web.example</a>
+            <a id="contactEmail" href="mailto:ykh18278@gmail.com" class="btn btn-outline btn-sm" dir="ltr">ykh18278@gmail.com</a>
           </div>
           <div class="panel">
             <h3 style="margin-top:0;color:#FFFFFF;">ساعات العمل</h3>
@@ -485,6 +488,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./assets/js/config.js?v=5"></script>
   <script src="./assets/js/supabase-client.js?v=5"></script>
-  <script src="./assets/js/app.js?v=5"></script>
+  <script src="./assets/js/app.js?v=6"></script>
 </body>
 </html>

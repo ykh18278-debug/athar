@@ -1,15 +1,16 @@
 # مصادر الصور والترخيص (Image Credits)
 
-جميع الصور المستخدمة في موقع **أثر (Athar)** محفوظة محلياً بصيغة `WebP` في مجلد `assets/images/`، وهي مأخوذة من منصة **Unsplash** بموجب [رخصة Unsplash المجانية](https://unsplash.com/license) (تسمح بالاستخدام التجاري والشخصي مجاناً بدون قيود).
+جميع الصور المستخدمة في موقع **أثر (Athar)** محفوظة محلياً في مجلد `assets/images/` وهي إما تصاميم مخصصة للمنصة أو صور مرخصة مجاناً من **Unsplash** بموجب [رخصة Unsplash المجانية](https://unsplash.com/license).
 
-| الملف المحلي | الاستخدام | المصدر المباشر على Unsplash |
+| الملف المحلي | الاستخدام | المصدر |
 | :--- | :--- | :--- |
-| `assets/images/hero-devices.webp` | صورة العرض الرئيسي (لابتوب ومكتب عمل) | `https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89` |
-| `assets/images/service-restaurant.webp` | خدمة مواقع المطاعم والكافيهات | `https://images.unsplash.com/photo-1495144348524-fa761d2b92bf` |
-| `assets/images/service-portfolio.webp` | خدمة مواقع البورتفوليو الشخصية | `https://images.unsplash.com/photo-1628070852047-dc2ea1da3ffd` |
-| `assets/images/service-teacher.webp` | خدمة مواقع المدرسين والسناتر | `https://images.unsplash.com/photo-1524178232363-1fb2b075b655` |
-| `assets/images/work-restaurant.webp` | نموذج تجريبي: مطعم وكافيه | `https://images.unsplash.com/photo-1556742400-b5b7c5121f99` |
-| `assets/images/work-portfolio.webp` | نموذج تجريبي: بورتفوليو شخصي | `https://images.unsplash.com/photo-1497366811353-6870744d04b2` |
-| `assets/images/work-teacher.webp` | نموذج تجريبي: مدرس وسنتر تعليمي | `https://images.unsplash.com/photo-1509062522246-3755977927d7` |
+| `assets/images/brand-showcase.jpg` | العرض الرئيسي (Athar \| أثر) | تصميم مخصص لمنصة أثر |
+| `assets/images/og-preview.jpg` | صورة المعاينة الاجتماعية (Open Graph) | تصميم مخصص لمنصة أثر |
+| `assets/images/hero-devices.webp` | صورة أجهزة العمل | `https://images.unsplash.com/photo-1498050108023-c5249f4df085` |
+| `assets/images/service-restaurant.webp` | خدمة مواقع المطاعم والكافيهات | `https://images.unsplash.com/photo-1517248135467-4c7edcad34c4` |
+| `assets/images/service-portfolio.webp` | خدمة مواقع البورتفوليو الشخصية | `https://images.unsplash.com/photo-1517336714731-489689fd1ca8` |
+| `assets/images/service-teacher.webp` | خدمة المنصات التعليمية الحديثة | `https://images.unsplash.com/photo-1501504905252-473c47e087f8` |
+| `assets/images/work-restaurant.webp` | نموذج تجريبي: مطعم وكافيه | `https://images.unsplash.com/photo-1517248135467-4c7edcad34c4` |
+| `assets/images/work-portfolio.webp` | نموذج تجريبي: بورتفوليو شخصي | `https://images.unsplash.com/photo-1496181133206-80ce9b88a853` |
+| `assets/images/work-teacher.webp` | نموذج تجريبي: منصة تعليمية | `https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b` |
 | `assets/images/about-team.webp` | قسم من نحن (فريق العمل) | `https://images.unsplash.com/photo-1522071820081-009f0129c71c` |
-| `assets/images/og-preview.webp` | صورة المعاينة الاجتماعية (Open Graph) | `https://images.unsplash.com/photo-1556761175-5973dc0f32e7` |
