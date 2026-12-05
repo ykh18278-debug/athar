@@ -35,14 +35,42 @@
 
       <div id="adminDashboard" hidden>
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;">
-          <h1 style="margin:0;color:#FFFFFF;font-size:1.8rem;">إدارة الطلبات والمحتوى</h1>
+          <div>
+            <h1 style="margin:0;color:#FFFFFF;font-size:1.8rem;">إدارة الطلبات والمحتوى</h1>
+            <span id="roleBadge" class="section-badge" style="margin-top:0.4rem;"></span>
+          </div>
           <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
             <button type="button" class="btn btn-outline btn-sm" id="refreshAdminBtn">تحديث البيانات</button>
+            <button type="button" class="btn btn-danger btn-sm" id="revokeAllSessionsBtn">إنهاء جميع الجلسات</button>
           </div>
         </div>
 
+        <!-- 0. Owner-Only Admin Management -->
+        <section id="ownerAdminSection" class="panel" style="margin-bottom:2rem;" hidden>
+          <h2 style="margin-top:0;color:#FFFFFF;font-size:1.3rem;">إدارة المشرفين والصلاحيات (للمالك فقط)</h2>
+          <p style="color:var(--text-muted);font-size:0.9rem;">أنت المالك الوحيد؛ يمكنك إضافة مشرفين بحسابات Gmail وتحديد صلاحيات كل مشرف أو إزالته في أي وقت.</p>
+          <form id="addAdminForm" class="form-grid" style="margin-bottom:1.25rem;">
+            <div class="form-group">
+              <label for="newAdminEmail">بريد المشرف (Gmail)</label>
+              <input type="email" id="newAdminEmail" class="form-control" placeholder="example@gmail.com" required>
+            </div>
+            <div class="form-group" style="justify-content:flex-end;">
+              <div style="display:flex;gap:0.85rem;flex-wrap:wrap;align-items:center;padding-top:0.5rem;">
+                <label style="display:flex;align-items:center;gap:0.35rem;font-weight:600;"><input type="checkbox" id="permOrders" checked> الطلبات</label>
+                <label style="display:flex;align-items:center;gap:0.35rem;font-weight:600;"><input type="checkbox" id="permServices"> الخدمات</label>
+                <label style="display:flex;align-items:center;gap:0.35rem;font-weight:600;"><input type="checkbox" id="permSettings"> الإعدادات</label>
+                <label style="display:flex;align-items:center;gap:0.35rem;font-weight:600;"><input type="checkbox" id="permAudit"> سجل الأمان</label>
+              </div>
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary btn-sm">إضافة / تحديث المشرف</button>
+            </div>
+          </form>
+          <div id="adminsList" class="orders-list"></div>
+        </section>
+
         <!-- 1. Orders Management -->
-        <section class="panel" style="margin-bottom:2rem;">
+        <section id="ordersSection" class="panel" style="margin-bottom:2rem;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1rem;">
             <h2 style="margin:0;color:#FFFFFF;font-size:1.3rem;">جميع الطلبات</h2>
             <select id="statusFilter" class="form-control" style="max-width:220px;">
@@ -56,13 +84,13 @@
         </section>
 
         <!-- 2. Services Management -->
-        <section class="panel" style="margin-bottom:2rem;">
+        <section id="servicesSection" class="panel" style="margin-bottom:2rem;">
           <h2 style="margin-top:0;color:#FFFFFF;font-size:1.3rem;">تعديل الخدمات والأسعار والصور والألوان</h2>
           <div id="adminServicesList" class="cards-grid"></div>
         </section>
 
         <!-- 3. General Content & Colors -->
-        <section class="panel">
+        <section id="settingsSection" class="panel" style="margin-bottom:2rem;">
           <h2 style="margin-top:0;color:#FFFFFF;font-size:1.3rem;">تعديل النصوص الرئيسية والألوان العامة</h2>
           <form id="siteSettingsForm" class="form-grid">
             <div class="form-group">
@@ -99,13 +127,19 @@
           </form>
           <div id="settingsMsg" hidden></div>
         </section>
+
+        <!-- 4. Security Audit Log -->
+        <section id="auditLogSection" class="panel" hidden>
+          <h2 style="margin-top:0;color:#FFFFFF;font-size:1.3rem;">سجل الأمان والمراقبة</h2>
+          <div id="auditLogsList" class="orders-list"></div>
+        </section>
       </div>
     </div>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="../assets/js/config.js?v=8"></script>
-  <script src="../assets/js/supabase-client.js?v=8"></script>
-  <script src="../assets/js/admin.js?v=9"></script>
+  <script src="../assets/js/config.js?v=10"></script>
+  <script src="../assets/js/supabase-client.js?v=10"></script>
+  <script src="../assets/js/admin.js?v=10"></script>
 </body>
 </html>

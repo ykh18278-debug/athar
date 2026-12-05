@@ -10,9 +10,6 @@ window.ATHAR_CONFIG = {
   SUPABASE_URL: 'https://rwmjjbnkulflfprlcnof.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_fNK74qsdGi_ZNVI-0WT9RA_BFmIaShr',
 
-  // Must match the email in supabase/setup.sql -> public.is_admin()
-  ADMIN_EMAIL: 'ykh18278@gmail.com',
-
   // Optional: Google Analytics 4 Measurement ID (e.g. 'G-XXXXXXXXXX')
   GA_MEASUREMENT_ID: '',
 

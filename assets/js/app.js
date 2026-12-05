@@ -702,7 +702,7 @@
     });
   }
 
-  function updateAuthUI(session) {
+  async function updateAuthUI(session) {
     currentUser = session ? session.user : null;
 
     const navAuthArea = document.getElementById('navAuthArea');
@@ -713,7 +713,9 @@
       if (currentUser) {
         const name = currentUser.user_metadata?.full_name || currentUser.email;
         const avatar = currentUser.user_metadata?.avatar_url;
-        const adminLink = isAdminUser(currentUser)
+        const roleInfo = await window.AtharBackend.getMyRole();
+        const isStaff = roleInfo && (roleInfo.role === 'owner' || roleInfo.role === 'admin');
+        const adminLink = isStaff
           ? `<a href="./admin/" class="btn btn-accent btn-sm">لوحة الإدارة</a>`
           : '';
         navAuthArea.innerHTML = `

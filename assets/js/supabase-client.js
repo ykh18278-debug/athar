@@ -64,6 +64,13 @@
     if (error) throw error;
   }
 
+  async function revokeAllSessions() {
+    if (!client) return;
+    await logSecurityEvent('SESSIONS_REVOKED', 'global', {});
+    const { error } = await client.auth.signOut({ scope: 'global' });
+    if (error) throw error;
+  }
+
   async function getSession() {
     if (!client) return null;
     const { data, error } = await client.auth.getSession();
@@ -71,16 +78,33 @@
     return data.session;
   }
 
-  function isAdminUser(user) {
-    if (!user || !user.email) return false;
-    const expected = (cfg.ADMIN_EMAIL || '').trim().toLowerCase();
-    const actual = user.email.trim().toLowerCase();
-    const verified = Boolean(
-      user.email_confirmed_at ||
-      user.confirmed_at ||
-      (user.user_metadata && (user.user_metadata.email_verified === true || user.user_metadata.email_verified === 'true'))
-    );
-    return Boolean(expected && actual === expected && verified);
+  async function getMyRole() {
+    if (!client) return { role: 'anon', permissions: {} };
+    const { data, error } = await client.rpc('get_my_role');
+    if (error || !data) return { role: 'user', permissions: {} };
+    return data;
+  }
+
+  async function logSecurityEvent(action, target = '', details = {}) {
+    if (!client) return;
+    try {
+      const session = await getSession();
+      if (!session?.user) return;
+      await client.from('security_audit_logs').insert({
+        actor_id: session.user.id,
+        actor_email: session.user.email,
+        action,
+        target,
+        details
+      });
+    } catch (_) {
+      // Non-blocking audit log
+    }
+  }
+
+  function isAdminUser() {
+    // Deprecated synchronous check; UI uses getMyRole() backed by DB RLS.
+    return false;
   }
 
   function escapeHtml(str) {
@@ -126,7 +150,10 @@
     isConfigured,
     signInWithGoogle,
     signOut,
+    revokeAllSessions,
     getSession,
+    getMyRole,
+    logSecurityEvent,
     isAdminUser,
     escapeHtml,
     getUrlAuthError

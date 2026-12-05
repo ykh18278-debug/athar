@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  const { client, isConfigured, signInWithGoogle, signOut, getSession, isAdminUser, escapeHtml } =
+  const { client, isConfigured, signInWithGoogle, signOut, revokeAllSessions, getSession, getMyRole, logSecurityEvent, escapeHtml } =
     window.AtharBackend;
 
   const adminGate = document.getElementById('adminGate');
@@ -232,7 +232,81 @@
     }
   }
 
-  function handleSession(session) {
+  async function loadAdmins() {
+    const list = document.getElementById('adminsList');
+    if (!list || !client) return;
+    const { data, error } = await client.from('admin_roles').select('*').order('created_at', { ascending: false });
+    if (error) {
+      list.innerHTML = `<div class="alert alert-error">${escapeHtml(error.message)}</div>`;
+      return;
+    }
+    if (!data || data.length === 0) {
+      list.innerHTML = `<p style="color:var(--text-muted);margin:0;">لا يوجد مشرفون مضافون حالياً.</p>`;
+      return;
+    }
+    list.innerHTML = data
+      .map((a) => `
+        <article class="order-item">
+          <div>
+            <strong style="color:#FFFFFF;">${escapeHtml(a.email)}</strong>
+            <div style="font-size:0.84rem;color:var(--text-muted);margin-top:0.25rem;">
+              الصلاحيات:
+              ${a.can_manage_orders ? 'الطلبات ✓ ' : ''}
+              ${a.can_manage_services ? 'الخدمات ✓ ' : ''}
+              ${a.can_manage_settings ? 'الإعدادات ✓ ' : ''}
+              ${a.can_view_audit ? 'سجل الأمان ✓' : ''}
+            </div>
+          </div>
+          <button type="button" class="btn btn-danger btn-sm" data-remove-admin="${escapeHtml(a.email)}">إزالة الصلاحية</button>
+        </article>
+      `)
+      .join('');
+
+    list.querySelectorAll('[data-remove-admin]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const email = btn.dataset.removeAdmin;
+        if (!confirm(`هل تريد إزالة صلاحيات المشرف ${email}؟`)) return;
+        const { error: delErr } = await client.from('admin_roles').delete().eq('email', email);
+        if (delErr) alert(delErr.message);
+        else {
+          await loadAdmins();
+          await loadAuditLogs();
+        }
+      });
+    });
+  }
+
+  async function loadAuditLogs() {
+    const list = document.getElementById('auditLogsList');
+    if (!list || !client) return;
+    const { data, error } = await client
+      .from('security_audit_logs')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(25);
+    if (error) {
+      list.innerHTML = `<div class="alert alert-error">${escapeHtml(error.message)}</div>`;
+      return;
+    }
+    if (!data || data.length === 0) {
+      list.innerHTML = `<p style="color:var(--text-muted);margin:0;">لا توجد سجلات أمنية بعد.</p>`;
+      return;
+    }
+    list.innerHTML = data
+      .map((l) => `
+        <article class="order-item" style="padding:0.85rem 1rem;">
+          <div>
+            <strong style="color:var(--blue-bright);">${escapeHtml(l.action)}</strong>
+            <span style="color:var(--text-muted);font-size:0.85rem;margin-inline:0.5rem;">${escapeHtml(l.actor_email || '')}</span>
+            ${l.target ? `<span style="color:#FFFFFF;font-size:0.85rem;">→ ${escapeHtml(l.target)}</span>` : ''}
+          </div>
+          <span style="font-size:0.8rem;color:var(--text-muted);">${escapeHtml(new Date(l.created_at).toLocaleString('ar-EG'))}</span>
+        </article>
+      `)
+      .join('');
+  }
+
+  async function handleSession(session) {
     const user = session ? session.user : null;
 
     if (!isConfigured()) {
@@ -254,17 +328,63 @@
     `;
     document.getElementById('adminSignOutBtn')?.addEventListener('click', () => signOut());
 
-    if (!isAdminUser(user)) {
+    const roleInfo = await getMyRole();
+    const role = roleInfo?.role || 'user';
+    const perms = roleInfo?.permissions || {};
+
+    if (role !== 'owner' && role !== 'admin') {
       adminGate.hidden = false;
       adminDashboard.hidden = true;
+      await logSecurityEvent('SUSPICIOUS_ACCESS', '/admin/', { email: user.email });
       showMsg(adminGateMessage, 'هذا الحساب غير مصرح له بالدخول إلى لوحة الإدارة.', 'error');
       return;
     }
 
     adminGate.hidden = true;
     adminDashboard.hidden = false;
+
+    const roleBadge = document.getElementById('roleBadge');
+    if (roleBadge) {
+      roleBadge.textContent = role === 'owner' ? 'الدور: المالك (Owner)' : 'الدور: مشرف (Admin)';
+    }
+
+    document.getElementById('ownerAdminSection').hidden = role !== 'owner';
+    document.getElementById('ordersSection').hidden = !perms.orders;
+    document.getElementById('servicesSection').hidden = !perms.services;
+    document.getElementById('settingsSection').hidden = !perms.settings;
+    document.getElementById('auditLogSection').hidden = !perms.audit;
+
+    await logSecurityEvent('LOGIN_SUCCESS', '/admin/', { role });
     loadAdminData();
+    if (role === 'owner') loadAdmins();
+    if (perms.audit) loadAuditLogs();
   }
+
+  document.getElementById('addAdminForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('newAdminEmail').value.trim().toLowerCase();
+    if (!email) return;
+    const { error } = await client.from('admin_roles').upsert({
+      email,
+      role: 'admin',
+      can_manage_orders: document.getElementById('permOrders').checked,
+      can_manage_services: document.getElementById('permServices').checked,
+      can_manage_settings: document.getElementById('permSettings').checked,
+      can_view_audit: document.getElementById('permAudit').checked
+    });
+    if (error) {
+      alert('خطأ: ' + error.message);
+    } else {
+      document.getElementById('addAdminForm').reset();
+      await loadAdmins();
+      await loadAuditLogs();
+    }
+  });
+
+  document.getElementById('revokeAllSessionsBtn')?.addEventListener('click', async () => {
+    if (!confirm('هل تريد إنهاء جميع الجلسات النشطة على كل الأجهزة؟')) return;
+    await revokeAllSessions();
+  });
 
   document.getElementById('adminLoginBtn')?.addEventListener('click', async () => {
     try {
