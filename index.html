@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Cairo:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./assets/css/styles.css?v=19">
+  <link rel="stylesheet" href="./assets/css/styles.css?v=20">
 </head>
 <body data-site-type="restaurant">
   <!-- Luxury Opening Screen -->
@@ -94,7 +94,9 @@
           <div class="device-cluster" id="deviceCluster">
             <div class="device-laptop">
               <div class="device-laptop-screen">
-                <img src="./assets/images/hero-devices.webp" alt="تصميم موقع إلكتروني احترافي على شاشة اللابتوب" width="900" height="560">
+                <video id="heroVideo" autoplay loop muted playsinline poster="./assets/images/hero-devices.webp">
+                  <source src="./assets/videos/hero.mp4" type="video/mp4">
+                </video>
                 <div class="device-screen-overlay">أثر.. تجربة مستخدم سلسة على كل الأجهزة</div>
               </div>
             </div>
@@ -172,7 +174,9 @@
           <article class="card">
             <div class="card-media">
               <span class="demo-badge">نموذج تجريبي</span>
-              <img src="./assets/images/work-restaurant.webp" alt="نموذج تجريبي لموقع مطعم وكافيه" loading="lazy" width="600" height="375">
+              <video autoplay loop muted playsinline poster="./assets/images/work-restaurant.webp">
+                <source src="./assets/videos/restaurant.mp4" type="video/mp4">
+              </video>
             </div>
             <div class="card-body">
               <h3 class="card-title">مطعم وكافيه لقمة هنية</h3>
@@ -187,7 +191,9 @@
           <article class="card">
             <div class="card-media">
               <span class="demo-badge">نموذج تجريبي</span>
-              <img src="./assets/images/work-portfolio.webp" alt="نموذج تجريبي لموقع بورتفوليو شخصي" loading="lazy" width="600" height="375">
+              <video autoplay loop muted playsinline poster="./assets/images/work-portfolio.webp">
+                <source src="./assets/videos/portfolio.mp4" type="video/mp4">
+              </video>
             </div>
             <div class="card-body">
               <h3 class="card-title">بورتفوليو المصور والمصمم كريم</h3>
@@ -202,7 +208,9 @@
           <article class="card">
             <div class="card-media">
               <span class="demo-badge">نموذج تجريبي</span>
-              <img src="./assets/images/work-teacher.webp" alt="نموذج تجريبي لمنصة تعليمية حديثة وتعلم أونلاين" loading="lazy" width="600" height="375">
+              <video autoplay loop muted playsinline poster="./assets/images/work-teacher.webp">
+                <source src="./assets/videos/teacher.mp4" type="video/mp4">
+              </video>
             </div>
             <div class="card-body">
               <h3 class="card-title">منصة أ. محمود للفيزياء والسنتر</h3>
@@ -375,7 +383,9 @@
     <section id="about" class="section">
       <div class="container about-grid">
         <div class="about-image">
-          <img src="./assets/images/about-team.webp" alt="فريق أثر لتصميم وتطوير المواقع الإلكترونية" loading="lazy" width="800" height="533">
+          <video autoplay loop muted playsinline poster="./assets/images/about-team.webp">
+            <source src="./assets/videos/about.mp4" type="video/mp4">
+          </video>
         </div>
         <div>
           <span class="section-badge">من نحن</span>
@@ -538,6 +548,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./assets/js/config.js?v=12"></script>
   <script src="./assets/js/supabase-client.js?v=12"></script>
-  <script src="./assets/js/app.js?v=19"></script>
+  <script src="./assets/js/app.js?v=20"></script>
 </body>
 </html>

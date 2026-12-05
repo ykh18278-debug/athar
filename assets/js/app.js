@@ -138,14 +138,17 @@
 
   const SCENE_PREVIEWS = {
     restaurant: {
+      video: './assets/videos/restaurant.mp4',
       image: './assets/images/service-restaurant.webp',
       label: 'أثر للمطاعم — تجربة طلب سريعة عبر واتساب'
     },
     portfolio: {
+      video: './assets/videos/portfolio.mp4',
       image: './assets/images/service-portfolio.webp',
       label: 'أثر للبورتفوليو — معرض أعمال يعكس هويتك'
     },
     teacher: {
+      video: './assets/videos/teacher.mp4',
       image: './assets/images/service-teacher.webp',
       label: 'أثر للتعليم — منصة حديثة للحصص والمذكرات'
     }
@@ -215,9 +218,17 @@
         </div>`;
     }
 
+    const videoMap = {
+      restaurant: './assets/videos/restaurant.mp4',
+      portfolio: './assets/videos/portfolio.mp4',
+      teacher: './assets/videos/teacher.mp4'
+    };
+
     body.innerHTML = `
       <div class="preview-image-box">
-        <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.alt)}">
+        <video autoplay loop muted playsinline poster="${escapeHtml(item.image)}">
+          <source src="${escapeHtml(videoMap[type] || './assets/videos/hero.mp4')}" type="video/mp4">
+        </video>
         <span class="demo-badge">${escapeHtml(item.badge)}</span>
       </div>
       <div>
@@ -241,10 +252,18 @@
     if (!srv) return;
     const features = Array.isArray(srv.features) ? srv.features : [];
 
+    const srvVideoMap = {
+      restaurant: './assets/videos/restaurant.mp4',
+      portfolio: './assets/videos/portfolio.mp4',
+      teacher: './assets/videos/teacher.mp4'
+    };
+
     grid.innerHTML = `
       <article class="card single-package-card is-selected" data-service-card="${escapeHtml(srv.slug)}">
         <div class="card-media">
-          <img src="${escapeHtml(srv.image_url)}" alt="${escapeHtml(srv.title)}" loading="lazy" width="600" height="375">
+          <video autoplay loop muted playsinline poster="${escapeHtml(srv.image_url)}">
+            <source src="${escapeHtml(srvVideoMap[srv.slug] || './assets/videos/hero.mp4')}" type="video/mp4">
+          </video>
         </div>
         <div class="card-body">
           <span class="section-badge" style="align-self:flex-start;margin-bottom:0.65rem;">الباقة المختارة</span>
@@ -288,14 +307,16 @@
 
     if (updateHeroImage) {
       const preview = SCENE_PREVIEWS[type];
-      const laptopImg = document.querySelector('.device-laptop-screen img');
+      const heroVid = document.getElementById('heroVideo');
       const laptopOverlay = document.querySelector('.device-screen-overlay');
-      if (preview && laptopImg && laptopOverlay) {
+      if (preview && heroVid && laptopOverlay) {
         if (deviceCluster && !isLowPower) {
           deviceCluster.classList.add('is-switching');
           setTimeout(() => deviceCluster.classList.remove('is-switching'), 320);
         }
-        laptopImg.src = preview.image;
+        heroVid.poster = preview.image;
+        heroVid.src = preview.video;
+        heroVid.play().catch(() => {});
         laptopOverlay.textContent = preview.label;
       }
     }
