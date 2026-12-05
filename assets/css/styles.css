@@ -285,10 +285,29 @@ button, input, select, textarea {
    Hero & 3D Device Showcase
    ========================================================================== */
 .hero {
-  padding-block: 4rem 4.5rem;
+  padding-block: 3.5rem 4rem;
   background:
-    radial-gradient(circle at 15% 20%, rgba(217, 165, 102, 0.14), transparent 45%),
-    radial-gradient(circle at 85% 80%, rgba(20, 49, 92, 0.08), transparent 45%);
+    radial-gradient(circle at 15% 20%, rgba(217, 165, 102, 0.16), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(20, 49, 92, 0.10), transparent 45%);
+  transition: background 0.45s ease;
+}
+
+body[data-site-type="restaurant"] .hero {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(217, 165, 102, 0.18), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(30, 58, 95, 0.14), transparent 50%);
+}
+
+body[data-site-type="portfolio"] .hero {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(217, 165, 102, 0.18), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(43, 47, 107, 0.16), transparent 50%);
+}
+
+body[data-site-type="teacher"] .hero {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(217, 165, 102, 0.18), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(31, 78, 121, 0.16), transparent 50%);
 }
 
 .hero-grid {
@@ -300,7 +319,7 @@ button, input, select, textarea {
 
 .hero-title {
   margin: 0 0 1rem;
-  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  font-size: clamp(1.9rem, 4.2vw, 3.1rem);
   font-weight: 900;
   line-height: 1.25;
   color: var(--active-theme);
@@ -309,7 +328,7 @@ button, input, select, textarea {
 
 .hero-subtitle {
   margin: 0 0 1.75rem;
-  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  font-size: clamp(1.02rem, 1.8vw, 1.25rem);
   color: var(--text-muted);
   max-width: 540px;
 }
@@ -318,13 +337,13 @@ button, input, select, textarea {
   display: flex;
   flex-wrap: wrap;
   gap: 0.85rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
 }
 
 .hero-trust {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.25rem;
+  gap: 1rem 1.25rem;
   font-size: 0.92rem;
   font-weight: 600;
   color: var(--text-muted);
@@ -340,23 +359,29 @@ button, input, select, textarea {
 .device-stage {
   position: relative;
   perspective: 1200px;
-  padding: 1.5rem 0.5rem;
+  padding: 1rem 0.5rem 2.25rem;
+  isolation: isolate;
 }
 
 .device-cluster {
   position: relative;
   transform-style: preserve-3d;
-  transition: transform 0.35s ease-out;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
+}
+
+.device-cluster.is-switching {
+  transform: scale(0.97) rotateY(4deg);
 }
 
 .device-laptop {
   background: #111827;
   border-radius: 18px;
-  padding: 12px 12px 18px;
+  padding: 10px 10px 16px;
   box-shadow: var(--shadow-lg);
   border: 2px solid #2A3548;
   position: relative;
+  z-index: 1;
 }
 
 .device-laptop-screen {
@@ -371,33 +396,39 @@ button, input, select, textarea {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: opacity 0.3s ease, transform 0.45s ease;
 }
 
 .device-screen-overlay {
   position: absolute;
   inset: auto 0 0 0;
-  padding: 0.9rem 1rem;
+  padding: 0.85rem 1rem;
   background: linear-gradient(to top, rgba(20, 49, 92, 0.92), transparent);
   color: #FFFFFF;
   font-size: 0.9rem;
   font-weight: 700;
+  transition: background 0.35s ease;
 }
 
 .device-tablet {
   position: absolute;
-  bottom: -16px;
-  left: -12px;
-  width: 42%;
+  bottom: -18px;
+  left: -8px;
+  width: 38%;
+  max-width: 190px;
   background: #1F2937;
-  border-radius: 14px;
-  padding: 8px;
+  border-radius: 12px;
+  padding: 6px;
   border: 2px solid #374151;
   box-shadow: var(--shadow-md);
-  transform: translateZ(36px);
+  transform: translateZ(30px);
+  z-index: 2;
+  transition: transform 0.35s ease, border-color 0.35s ease;
 }
 
 .device-tablet img {
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: 8px;
@@ -407,27 +438,47 @@ button, input, select, textarea {
   position: absolute;
   bottom: -22px;
   right: 12px;
-  width: 24%;
+  width: 23%;
+  max-width: 115px;
   background: #111827;
-  border-radius: 18px;
-  padding: 6px;
+  border-radius: 16px;
+  padding: 5px;
   border: 2px solid var(--accent);
   box-shadow: var(--shadow-md);
-  transform: translateZ(56px);
+  transform: translateZ(48px);
+  z-index: 3;
+  transition: transform 0.35s ease, border-color 0.35s ease;
 }
 
 .device-phone img {
   width: 100%;
-  aspect-ratio: 9 / 16;
+  height: auto;
+  aspect-ratio: 9 / 15;
   object-fit: cover;
-  border-radius: 12px;
+  border-radius: 11px;
+}
+
+/* Interactive tap & hover motion */
+.btn:active:not(:disabled),
+.type-chip:active {
+  transform: scale(0.96);
+}
+
+.card {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.card:active {
+  transform: scale(0.985);
 }
 
 /* Static fallback on weak devices or reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .device-cluster,
   .device-tablet,
-  .device-phone {
+  .device-phone,
+  .card,
+  .btn {
     transform: none !important;
     transition: none !important;
   }
@@ -931,13 +982,39 @@ html.low-power-device .device-phone {
     grid-template-columns: 1fr;
   }
 
+  .hero {
+    padding-block: 2.25rem 3rem;
+  }
+
+  .device-stage {
+    padding: 0.5rem 0 2rem;
+    margin-top: 0.5rem;
+  }
+
   .device-tablet {
-    width: 45%;
-    left: 0;
+    width: 34%;
+    max-width: 125px;
+    bottom: -14px;
+    left: 4px;
+    transform: none;
   }
 
   .device-phone {
-    width: 28%;
-    right: 4px;
+    width: 22%;
+    max-width: 82px;
+    bottom: -16px;
+    right: 8px;
+    transform: none;
+  }
+
+  .brand small {
+    display: none;
+  }
+
+  .user-pill span {
+    max-width: 90px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }

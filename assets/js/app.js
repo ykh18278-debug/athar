@@ -113,6 +113,21 @@
   // --------------------------------------------------------------------------
   // 3. Dynamic Theme Selection (Restaurants / Portfolio / Teachers)
   // --------------------------------------------------------------------------
+  const SCENE_PREVIEWS = {
+    restaurant: {
+      image: './assets/images/service-restaurant.webp',
+      label: 'تجربة طلب سريعة للمطاعم والكافيهات عبر واتساب'
+    },
+    portfolio: {
+      image: './assets/images/service-portfolio.webp',
+      label: 'معرض أعمال احترافي يعكس هويتك الشخصية'
+    },
+    teacher: {
+      image: './assets/images/service-teacher.webp',
+      label: 'جداول الحصص والمذكرات منظمة لطلابك'
+    }
+  };
+
   let selectedType = 'restaurant';
   const websiteTypeSelect = document.getElementById('websiteType');
 
@@ -131,6 +146,19 @@
 
     if (websiteTypeSelect && websiteTypeSelect.value !== type) {
       websiteTypeSelect.value = type;
+    }
+
+    // Animate device showcase & match scene preview
+    const preview = SCENE_PREVIEWS[type];
+    const laptopImg = document.querySelector('.device-laptop-screen img');
+    const laptopOverlay = document.querySelector('.device-screen-overlay');
+    if (preview && laptopImg && laptopOverlay) {
+      if (deviceCluster && !document.documentElement.classList.contains('low-power-device')) {
+        deviceCluster.classList.add('is-switching');
+        setTimeout(() => deviceCluster.classList.remove('is-switching'), 320);
+      }
+      laptopImg.src = preview.image;
+      laptopOverlay.textContent = preview.label;
     }
   }
 
