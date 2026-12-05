@@ -949,26 +949,19 @@
     if (!list || !client) return;
     const { data, error } = await client
       .from('testimonials')
-      .select('*')
-      .order('created_at', { ascending: false })
-      .limit(9);
+      .select('rating');
     if (error || !data || data.length === 0) {
-      list.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);">لا توجد تقييمات منشورة بعد — كن أول من يشارك رأيه!</p>`;
+      list.innerHTML = `<p style="margin:0;color:var(--text-muted);">لا توجد تقييمات بعد — قيّمنا بالنجوم بالأسفل!</p>`;
       return;
     }
-    list.innerHTML = data
-      .map((t) => {
-        const stars = '★'.repeat(t.rating) + '☆'.repeat(5 - t.rating);
-        return `
-          <article class="card">
-            <div class="card-body" style="text-align:center;">
-              <div style="color:var(--accent);font-size:1.35rem;margin-bottom:0.4rem;">${stars}</div>
-              <strong style="color:#FFFFFF;font-size:0.95rem;">${escapeHtml(t.author_name)}</strong>
-            </div>
-          </article>
-        `;
-      })
-      .join('');
+    const avg = (data.reduce((sum, r) => sum + Number(r.rating || 0), 0) / data.length).toFixed(1);
+    const fullStars = Math.round(Number(avg));
+    const stars = '★'.repeat(fullStars) + '☆'.repeat(5 - fullStars);
+    list.innerHTML = `
+      <div style="color:var(--accent);font-size:1.6rem;margin-bottom:0.3rem;">${stars}</div>
+      <strong style="color:#FFFFFF;font-size:1.05rem;">${escapeHtml(avg)} / 5</strong>
+      <div style="color:var(--text-muted);font-size:0.85rem;margin-top:0.2rem;">بناءً على ${data.length} تقييم</div>
+    `;
   }
 
   document.getElementById('testimonialForm')?.addEventListener('submit', async (e) => {
@@ -977,7 +970,7 @@
       showToast('يجب تسجيل الدخول بحساب Google أولاً لإرسال تقييمك.', 'error');
       return;
     }
-    const author_name = document.getElementById('reviewAuthor').value.trim();
+    const author_name = 'مجهول';
     const rating = parseInt(document.getElementById('reviewRating').value, 10);
     const comment = 'تقييم بالنجوم';
     const btn = document.getElementById('submitReviewBtn');
