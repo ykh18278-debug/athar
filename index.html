@@ -390,19 +390,44 @@
       </div>
     </section>
 
-    <!-- 7b. Testimonials (Real Client Reviews Only) -->
+    <!-- 7b. Testimonials (Real Client Reviews with Stars on Website) -->
     <section id="testimonials" class="section">
       <div class="container">
         <div class="section-header">
           <span class="section-badge">آراء العملاء</span>
-          <h2 class="section-title">تجارب حقيقية لعملاء أثر</h2>
-          <p class="section-subtitle">ننشر هنا فقط التقييمات الحقيقية لعملائنا بعد استلام مشاريعهم</p>
+          <h2 class="section-title">تقييمات عملائنا</h2>
+          <p class="section-subtitle">شارك تقييمك بالنجوم ليظهر مباشرة على الموقع</p>
         </div>
-        <div class="panel" style="max-width:720px;margin-inline:auto;text-align:center;">
-          <p style="color:var(--text-muted);margin:0 0 1rem;">
-            نحرص على المصداقية التامة ولا نعرض أي تقييمات وهمية. إذا كنت من عملائنا السابقين، يسعدنا مشاركة رأيك لنشره هنا.
-          </p>
-          <a href="https://wa.me/201090208564?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AB%D8%B1%D8%8C%20%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B4%D8%A7%D8%B1%D9%83%20%D8%B1%D8%A3%D9%8A%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9:" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">أرسل تقييمك عبر واتساب</a>
+
+        <div id="testimonialsList" class="cards-grid" style="margin-bottom:2rem;">
+          <!-- Populated dynamically from Supabase -->
+        </div>
+
+        <div class="panel" style="max-width:640px;margin-inline:auto;">
+          <h3 style="margin-top:0;color:#FFFFFF;font-size:1.15rem;">أضف تقييمك</h3>
+          <form id="testimonialForm" class="form-grid">
+            <div class="form-group">
+              <label for="reviewAuthor">الاسم *</label>
+              <input type="text" id="reviewAuthor" class="form-control" required minlength="2" maxlength="80" placeholder="اسمك">
+            </div>
+            <div class="form-group">
+              <label for="reviewRating">التقييم بالنجوم *</label>
+              <select id="reviewRating" class="form-control" required>
+                <option value="5">★★★★★ (5 نجوم)</option>
+                <option value="4">★★★★☆ (4 نجوم)</option>
+                <option value="3">★★★☆☆ (3 نجوم)</option>
+                <option value="2">★★☆☆☆ (نجمتان)</option>
+                <option value="1">★☆☆☆☆ (نجمة واحدة)</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="reviewComment">تعليقك *</label>
+              <textarea id="reviewComment" class="form-control" rows="3" required minlength="5" maxlength="600" placeholder="اكتب رأيك في الخدمة..."></textarea>
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary btn-sm" id="submitReviewBtn">نشر التقييم على الموقع</button>
+            </div>
+          </form>
         </div>
       </div>
     </section>
@@ -521,6 +546,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./assets/js/config.js?v=12"></script>
   <script src="./assets/js/supabase-client.js?v=12"></script>
-  <script src="./assets/js/app.js?v=15"></script>
+  <script src="./assets/js/app.js?v=16"></script>
 </body>
 </html>

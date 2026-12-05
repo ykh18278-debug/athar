@@ -387,12 +387,12 @@
     if (settings.hero_headline && heroHeadline) heroHeadline.textContent = settings.hero_headline;
     if (settings.hero_subtitle && heroSubtitle) heroSubtitle.textContent = settings.hero_subtitle;
     if (settings.hero_cta && heroCta) heroCta.textContent = settings.hero_cta;
-    if (settings.contact_whatsapp && contactWhatsapp) {
+    if (settings.contact_whatsapp && contactWhatsapp && !settings.contact_whatsapp.includes('000000')) {
       const cleanWa = String(settings.contact_whatsapp).replace(/[^\d]/g, '');
       contactWhatsapp.href = `https://wa.me/${cleanWa}`;
       contactWhatsapp.textContent = settings.contact_whatsapp;
     }
-    if (settings.contact_email && contactEmail) {
+    if (settings.contact_email && contactEmail && !settings.contact_email.includes('example')) {
       contactEmail.href = `mailto:${settings.contact_email}`;
       contactEmail.textContent = settings.contact_email;
     }
@@ -944,6 +944,56 @@
     }
   }
 
+  async function loadTestimonials() {
+    const list = document.getElementById('testimonialsList');
+    if (!list || !client) return;
+    const { data, error } = await client
+      .from('testimonials')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(9);
+    if (error || !data || data.length === 0) {
+      list.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);">لا توجد تقييمات منشورة بعد — كن أول من يشارك رأيه!</p>`;
+      return;
+    }
+    list.innerHTML = data
+      .map((t) => {
+        const stars = '★'.repeat(t.rating) + '☆'.repeat(5 - t.rating);
+        return `
+          <article class="card">
+            <div class="card-body">
+              <div style="color:var(--accent);font-size:1.1rem;margin-bottom:0.4rem;">${stars}</div>
+              <p class="card-text" style="margin-bottom:0.75rem;">"${escapeHtml(t.comment)}"</p>
+              <strong style="color:#FFFFFF;font-size:0.92rem;">— ${escapeHtml(t.author_name)}</strong>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+  }
+
+  document.getElementById('testimonialForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!currentUser || !client) {
+      showToast('يجب تسجيل الدخول بحساب Google أولاً لنشر تقييمك.', 'error');
+      return;
+    }
+    const author_name = document.getElementById('reviewAuthor').value.trim();
+    const rating = parseInt(document.getElementById('reviewRating').value, 10);
+    const comment = document.getElementById('reviewComment').value.trim();
+    const btn = document.getElementById('submitReviewBtn');
+    btn.disabled = true;
+    const { error } = await client.from('testimonials').insert({ author_name, rating, comment });
+    btn.disabled = false;
+    if (error) {
+      showToast('تعذر نشر التقييم: ' + error.message, 'error');
+    } else {
+      document.getElementById('testimonialForm').reset();
+      showToast('تم نشر تقييمك بنجاح!', 'success');
+      await loadTestimonials();
+    }
+  });
+
   (async function init() {
     const openingScreen = document.getElementById('openingScreen');
     const getStartedBtn = document.getElementById('getStartedBtn');
@@ -957,6 +1007,7 @@
     initScrollSpy();
     applyWebsiteTypeTheme('restaurant', false);
     await loadDynamicContent();
+    await loadTestimonials();
     initInteractions();
 
     if (!isConfigured()) {
