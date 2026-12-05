@@ -3,37 +3,41 @@
    ========================================================================== */
 
 :root {
-  --bg: #F5F7FA;
-  --surface: #FFFFFF;
-  --surface-alt: #EEF2F7;
-  --text: #1F2A37;
-  --text-muted: #4B5563;
+  --bg: #0B192C;
+  --surface: rgba(17, 37, 68, 0.84);
+  --surface-solid: #112544;
+  --surface-alt: rgba(20, 49, 92, 0.55);
+  --text: #F8FAFC;
+  --text-muted: #CBD5E1;
   --primary: #14315C;
   --accent: #D9A566;
-  --accent-dark: #B98544;
-  --active-theme: var(--primary);
-  --border: #DCE3EC;
-  --success: #0F766E;
-  --warning: #B45309;
-  --danger: #B91C1C;
+  --accent-dark: #E8B87D;
+  --active-theme: #1E3A5F;
+  --border: rgba(217, 165, 102, 0.22);
+  --success: #14B8A6;
+  --warning: #F59E0B;
+  --danger: #EF4444;
   --radius: 16px;
   --radius-sm: 10px;
-  --shadow-sm: 0 4px 14px rgba(20, 49, 92, 0.06);
-  --shadow-md: 0 12px 32px rgba(20, 49, 92, 0.10);
-  --shadow-lg: 0 22px 50px rgba(20, 49, 92, 0.14);
-  --transition-theme: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 24px 54px rgba(0, 0, 0, 0.48);
+  --transition-theme: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
 body[data-site-type="restaurant"] {
   --active-theme: #1E3A5F;
+  --bg: #0A182B;
 }
 
 body[data-site-type="portfolio"] {
   --active-theme: #2B2F6B;
+  --bg: #101433;
 }
 
 body[data-site-type="teacher"] {
   --active-theme: #1F4E79;
+  --bg: #0A1D33;
 }
 
 *, *::before, *::after {
@@ -54,6 +58,61 @@ body {
   direction: rtl;
   text-align: right;
   overflow-x: hidden;
+  position: relative;
+  transition: background-color 0.5s ease;
+}
+
+/* Global Interactive Animated Dark Blue Background */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(85px);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: -1;
+  animation: globalFloat 14s ease-in-out infinite alternate;
+  transition: background 0.55s ease;
+}
+
+body::before {
+  width: 46vw;
+  height: 46vw;
+  min-width: 280px;
+  min-height: 280px;
+  top: -10vh;
+  right: -10vw;
+  background: radial-gradient(circle, rgba(30, 58, 95, 0.85), rgba(20, 49, 92, 0.2));
+}
+
+body::after {
+  width: 50vw;
+  height: 50vw;
+  min-width: 300px;
+  min-height: 300px;
+  bottom: -12vh;
+  left: -10vw;
+  background: radial-gradient(circle, rgba(217, 165, 102, 0.28), rgba(20, 49, 92, 0.25));
+  animation-delay: -7s;
+}
+
+body[data-site-type="restaurant"]::before {
+  background: radial-gradient(circle, rgba(30, 58, 95, 0.9), rgba(217, 165, 102, 0.25));
+}
+
+body[data-site-type="portfolio"]::before {
+  background: radial-gradient(circle, rgba(43, 47, 107, 0.95), rgba(167, 139, 250, 0.25));
+}
+
+body[data-site-type="teacher"]::before {
+  background: radial-gradient(circle, rgba(31, 78, 121, 0.95), rgba(56, 189, 248, 0.25));
+}
+
+@keyframes globalFloat {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(-4vw, 4vh) scale(1.1); }
+  100% { transform: translate(3vw, -3vh) scale(0.95); }
 }
 
 img {
@@ -80,7 +139,7 @@ button, input, select, textarea {
 }
 
 .section-alt {
-  background-color: var(--surface);
+  background-color: rgba(13, 30, 56, 0.55);
   border-block: 1px solid var(--border);
 }
 
@@ -97,8 +156,9 @@ button, input, select, textarea {
   gap: 0.4rem;
   padding: 0.3rem 0.9rem;
   border-radius: 999px;
-  background: rgba(217, 165, 102, 0.18);
-  color: var(--primary);
+  background: rgba(217, 165, 102, 0.16);
+  border: 1px solid rgba(217, 165, 102, 0.35);
+  color: var(--accent);
   font-weight: 700;
   font-size: 0.85rem;
   margin-bottom: 0.75rem;
@@ -108,7 +168,7 @@ button, input, select, textarea {
   margin: 0 0 0.65rem;
   font-size: clamp(1.65rem, 3vw, 2.35rem);
   font-weight: 800;
-  color: var(--active-theme);
+  color: #FFFFFF;
   transition: var(--transition-theme);
 }
 
@@ -186,8 +246,8 @@ button, input, select, textarea {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(245, 247, 250, 0.92);
-  backdrop-filter: blur(12px);
+  background: rgba(11, 25, 44, 0.88);
+  backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
 }
 
@@ -205,7 +265,7 @@ button, input, select, textarea {
   gap: 0.65rem;
   font-weight: 800;
   font-size: 1.35rem;
-  color: var(--primary);
+  color: #FFFFFF;
 }
 
 .brand-mark {
@@ -356,8 +416,40 @@ body[data-site-type="teacher"] .hero::after     { background: rgba(31, 78, 121, 
   font-size: clamp(1.9rem, 4.2vw, 3.1rem);
   font-weight: 900;
   line-height: 1.25;
-  color: var(--active-theme);
+  color: #FFFFFF;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
   transition: var(--transition-theme);
+}
+
+.btn-outline {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--accent);
+  color: #0B192C;
+}
+
+.card-title,
+.step-card h3,
+.faq-item summary {
+  color: #FFFFFF;
+}
+
+.price-tag {
+  color: var(--accent);
+}
+
+.form-control {
+  background: rgba(11, 25, 44, 0.78);
+  color: #FFFFFF;
+  border-color: var(--border);
+}
+
+.form-control::placeholder {
+  color: #94A3B8;
 }
 
 .hero-subtitle {
