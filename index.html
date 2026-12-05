@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>أثر | تصميم مواقع سريعة وشيك للمطاعم، البورتفوليو، والمدرسين</title>
-  <meta name="description" content="أثر (Athar) خدمة متخصصة في تصميم مواقع سريعة واحترافية للمطاعم والكافيهات، البورتفوليو الشخصي، والمدرسين والسناتر التعليمية، متوافقة مع الموبايل والتابلت والكمبيوتر.">
+  <meta name="description" content="أثر (Athar) منصة متخصصة في تصميم مواقع سريعة واحترافية للمطاعم والكافيهات، البورتفوليو الشخصي، والمدرسين والسناتر التعليمية، متوافقة مع الموبايل والتابلت والكمبيوتر.">
   <meta name="robots" content="index, follow">
 
   <!-- Open Graph / Social Preview -->
@@ -25,16 +25,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./assets/css/styles.css?v=4">
+  <link rel="stylesheet" href="./assets/css/styles.css?v=5">
 </head>
 <body data-site-type="restaurant">
+  <!-- Animated Black & Blue SaaS Background Layers -->
+  <div class="bg-grid-overlay" aria-hidden="true"></div>
+  <canvas class="bg-canvas-layer" id="bgParticles" aria-hidden="true"></canvas>
 
   <!-- Navbar -->
   <header class="navbar">
     <div class="container navbar-inner">
       <a href="#home" class="brand" aria-label="الرئيسية - أثر">
         <span class="brand-mark" aria-hidden="true">أ</span>
-        <span>أثر <small style="font-weight:600;color:var(--text-muted);font-size:0.8rem;">Athar</small></span>
+        <span>أثر <small style="font-weight:600;color:var(--text-muted);font-size:0.78rem;">Athar</small></span>
       </a>
 
       <button type="button" class="nav-toggle" id="navToggle" aria-label="فتح القائمة" aria-expanded="false">☰</button>
@@ -42,12 +45,12 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="#home">الرئيسية</a></li>
         <li><a href="#services">الخدمات</a></li>
-        <li><a href="#work">أعمالنا</a></li>
+        <li><a href="#work">المعاينة الحية</a></li>
         <li><a href="#how-it-works">كيف نعمل</a></li>
         <li><a href="#order">اطلب موقعك</a></li>
         <li><a href="#my-orders">طلباتي</a></li>
         <li><a href="#about">من نحن</a></li>
-        <li><a href="#faq">الأسئلة الشائعة</a></li>
+        <li><a href="#faq">الأسئلة</a></li>
         <li><a href="#contact">تواصل معنا</a></li>
       </ul>
 
@@ -62,22 +65,22 @@
     <section id="home" class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="section-badge">تصميم مواقع احترافية</span>
+          <span class="section-badge">منصة أثر لتصميم المواقع</span>
           <h1 class="hero-title" id="heroHeadline">أثر.. موقعك اللي بيسيب علامة</h1>
           <p class="hero-subtitle" id="heroSubtitle">بنصمم مواقع سريعة وشيك، تشتغل على الموبايل والتابلت والكمبيوتر</p>
           <div class="hero-cta-group">
             <a href="#order" class="btn btn-primary" id="heroCta">اطلب موقعك</a>
-            <a href="#work" class="btn btn-outline">شاهد النماذج التجريبية</a>
+            <a href="#work" class="btn btn-outline">جرّب المعاينة الحية</a>
           </div>
           <div class="hero-trust">
-            <span>✓ متجاوب مع كل الشاشات</span>
-            <span>✓ سرعة تحميل عالية</span>
-            <span>✓ متابعة طلبك لحظة بلحظة</span>
+            <span>متجاوب مع كل الشاشات</span>
+            <span>سرعة تحميل فائقة</span>
+            <span>متابعة طلبك لحظة بلحظة</span>
           </div>
         </div>
 
-        <!-- 3D Device Showcase (static fallback on low-power devices) -->
-        <div class="device-stage" id="deviceStage" aria-label="عرض ثلاثي الأبعاد للمواقع على اللابتوب والتابلت والموبايل">
+        <!-- 3D Device Showcase -->
+        <div class="device-stage" id="deviceStage" title="اضغط للتبديل بين النماذج" aria-label="عرض ثلاثي الأبعاد للمواقع على اللابتوب والتابلت والموبايل">
           <div class="device-cluster" id="deviceCluster">
             <div class="device-laptop">
               <div class="device-laptop-screen">
@@ -100,9 +103,9 @@
     <section id="services" class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <span class="section-badge">خدماتنا</span>
+          <span class="section-badge">الباقات والخدمات</span>
           <h2 class="section-title">اختَر نوع الموقع المناسب لمشروعك</h2>
-          <p class="section-subtitle">اضغط على أي نوع وشاهد تفاعل ألوان الموقع وتفاصيل الباقة</p>
+          <p class="section-subtitle">اضغط على أي تخصص لتتفاعل الألوان والمعاينة الحية مع مشروعك</p>
         </div>
 
         <div class="type-switcher" role="group" aria-label="تبديل نوع الموقع">
@@ -117,16 +120,45 @@
       </div>
     </section>
 
-    <!-- 3. Our Work -->
+    <!-- 3. Interactive Live Preview & Real-World Examples -->
     <section id="work" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-badge">أعمالنا</span>
-          <h2 class="section-title">نماذج تجريبية لكل تخصص</h2>
-          <p class="section-subtitle">أمثلة توضيحية لشكل الموقع وسرعته وتجربة المستخدم قبل ما تبدأ طلبك</p>
+          <span class="section-badge">أعمالنا والمعاينة الحية</span>
+          <h2 class="section-title">شاهد شكل موقعك النهائي قبل ما تبدأ</h2>
+          <p class="section-subtitle">بدّل بين النماذج التجريبية وحجم الشاشة (كمبيوتر، تابلت، موبايل) لتجربة النتيجة النهائية</p>
         </div>
 
-        <div class="cards-grid">
+        <div class="preview-studio" id="previewStudio">
+          <div class="preview-toolbar">
+            <div class="preview-tabs" role="tablist" aria-label="اختيار النموذج التجريبي">
+              <button type="button" class="preview-tab active" data-preview-tab="restaurant">مطعم وكافيه (نموذج تجريبي)</button>
+              <button type="button" class="preview-tab" data-preview-tab="portfolio">بورتفوليو شخصي (نموذج تجريبي)</button>
+              <button type="button" class="preview-tab" data-preview-tab="teacher">مدرس وسنتر (نموذج تجريبي)</button>
+            </div>
+
+            <div class="viewport-switcher" role="group" aria-label="حجم الشاشة في المعاينة">
+              <button type="button" class="viewport-btn active" data-viewport-btn="desktop">كمبيوتر</button>
+              <button type="button" class="viewport-btn" data-viewport-btn="tablet">تابلت</button>
+              <button type="button" class="viewport-btn" data-viewport-btn="mobile">موبايل</button>
+            </div>
+          </div>
+
+          <div class="preview-frame-wrap">
+            <div class="preview-browser" id="previewBrowser" data-viewport="desktop">
+              <div class="preview-browser-bar">
+                <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span id="previewUrlBar" dir="ltr">https://athar-demo.example/restaurant</span>
+                <span class="demo-badge" style="position:static;">نموذج تجريبي</span>
+              </div>
+              <div class="preview-content-grid" id="livePreviewBody">
+                <!-- Populated dynamically by app.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cards-grid" style="margin-top:2rem;">
           <article class="card">
             <div class="card-media">
               <span class="demo-badge">نموذج تجريبي</span>
@@ -136,8 +168,8 @@
               <h3 class="card-title">مطعم وكافيه لقمة هنية</h3>
               <p class="card-text">منيو تفاعلي بالأسعار والصور مع إرسال الطلب مباشرة على واتساب وخريطة الموقع.</p>
               <div class="card-footer">
-                <span class="price-tag">مطاعم</span>
-                <button type="button" class="btn btn-outline btn-sm" data-preview-work="restaurant">معاينة النموذج</button>
+                <a href="https://unsplash.com/photos/b5b7c5121f99" target="_blank" rel="noopener noreferrer" class="price-tag" style="font-size:0.85rem;">مصدر الصورة ↗</a>
+                <button type="button" class="btn btn-outline btn-sm" data-preview-work="restaurant">معاينة مكبرة</button>
               </div>
             </div>
           </article>
@@ -151,8 +183,8 @@
               <h3 class="card-title">بورتفوليو المصور والمصمم كريم</h3>
               <p class="card-text">معرض أعمال منسّق، نبذة تعريفية، وسهولة تواصل مباشرة مع العملاء الجدد.</p>
               <div class="card-footer">
-                <span class="price-tag">بورتفوليو</span>
-                <button type="button" class="btn btn-outline btn-sm" data-preview-work="portfolio">معاينة النموذج</button>
+                <a href="https://unsplash.com/photos/6870744d04b2" target="_blank" rel="noopener noreferrer" class="price-tag" style="font-size:0.85rem;">مصدر الصورة ↗</a>
+                <button type="button" class="btn btn-outline btn-sm" data-preview-work="portfolio">معاينة مكبرة</button>
               </div>
             </div>
           </article>
@@ -166,8 +198,8 @@
               <h3 class="card-title">منصة أ. محمود للفيزياء والسنتر</h3>
               <p class="card-text">جداول الحصص، حجز المجموعات، وتحميل مذكرات المراجعة للطلاب بضغطة زر.</p>
               <div class="card-footer">
-                <span class="price-tag">مدرسين وسناتر</span>
-                <button type="button" class="btn btn-outline btn-sm" data-preview-work="teacher">معاينة النموذج</button>
+                <a href="https://unsplash.com/photos/3755977927d7" target="_blank" rel="noopener noreferrer" class="price-tag" style="font-size:0.85rem;">مصدر الصورة ↗</a>
+                <button type="button" class="btn btn-outline btn-sm" data-preview-work="teacher">معاينة مكبرة</button>
               </div>
             </div>
           </article>
@@ -215,7 +247,7 @@
         <div class="section-header">
           <span class="section-badge">ابدأ الآن</span>
           <h2 class="section-title">اطلب موقعك</h2>
-          <p class="section-subtitle">املأ البيانات التالية وسنتواصل معك لتأكيد التفاصيل وبدء التنفيذ</p>
+          <p class="section-subtitle">املأ البيانات التالية وارفع لوجو أو صورة مع معاينة فورية قبل الإرسال</p>
         </div>
 
         <div class="order-wrapper">
@@ -248,17 +280,38 @@
 
                 <div class="form-group">
                   <label for="preferredColors">الألوان المفضلة</label>
-                  <input type="text" id="preferredColors" class="form-control" maxlength="120" placeholder="مثال: كحلي وذهبي، أو ألوان هادئة">
+                  <input type="text" id="preferredColors" class="form-control" maxlength="120" placeholder="مثال: أسود وأزرق، أو كحلي وذهبي">
                 </div>
 
-                <div class="form-group">
+                <div class="form-group full">
                   <label for="deadline">الموعد النهائي المطلوب</label>
                   <input type="date" id="deadline" class="form-control">
                 </div>
 
-                <div class="form-group">
-                  <label for="logoFile">رفع اللوجو أو صورة (اختياري - بحد أقصى 2MB)</label>
-                  <input type="file" id="logoFile" class="form-control" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+                <!-- Enhanced File Upload Dropzone + Preview -->
+                <div class="form-group full">
+                  <label for="logoFile">رفع اللوجو أو صورة للموقع (اختياري - PNG, JPG, WebP, SVG بحد أقصى 2MB)</label>
+                  <label class="upload-dropzone" id="uploadDropzone" for="logoFile">
+                    <input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+                    <div style="font-weight:700;color:#FFFFFF;margin-bottom:0.25rem;">اضغط لاختيار ملف أو اسحبه وأفلته هنا</div>
+                    <div style="font-size:0.82rem;color:var(--text-muted);">سيتم عرض معاينة واسم وحجم وصيغة الملف قبل الإرسال</div>
+                  </label>
+
+                  <div class="file-preview-card" id="filePreviewCard" hidden>
+                    <img id="filePreviewThumb" class="file-preview-thumb" src="" alt="معاينة الملف المختار">
+                    <div class="file-preview-info">
+                      <div class="file-preview-name" id="filePreviewName"></div>
+                      <div class="file-preview-meta">
+                        <span id="filePreviewSize"></span>
+                        <span id="filePreviewFormat"></span>
+                        <span id="filePreviewStatus" style="font-weight:700;"></span>
+                      </div>
+                    </div>
+                    <div class="file-preview-actions">
+                      <button type="button" class="btn btn-outline btn-sm" id="changeFileBtn">تغيير</button>
+                      <button type="button" class="btn btn-danger btn-sm" id="removeFileBtn">حذف</button>
+                    </div>
+                  </div>
                 </div>
 
                 <div class="form-group full">
@@ -267,7 +320,7 @@
                 </div>
 
                 <div class="form-group full">
-                  <button type="submit" id="submitOrderBtn" class="btn btn-primary">إرسال الطلب</button>
+                  <button type="submit" id="submitOrderBtn" class="btn btn-primary">تأكيد وإرسال الطلب</button>
                 </div>
               </div>
               <div id="orderFormMessage" hidden></div>
@@ -275,15 +328,15 @@
           </div>
 
           <aside class="panel">
-            <h3 style="margin-top:0;color:var(--active-theme);">لماذا تطلب موقعك من أثر؟</h3>
+            <h3 style="margin-top:0;color:#FFFFFF;">لماذا تطلب موقعك من أثر؟</h3>
             <ul class="feature-list">
-              <li>تصميم مخصص يناسب مجال عملك بالضبط</li>
+              <li>تصميم حديث بمستوى منصات SaaS العالمية</li>
               <li>سرعة تحميل فائقة وصور خفيفة بصيغة WebP</li>
               <li>توافق كامل مع الموبايل والآيباد والكمبيوتر</li>
               <li>حماية وخصوصية تامة لبياناتك وملفاتك</li>
-              <li>متابعة حالة الطلب مباشرة من صفحة طلباتي</li>
+              <li>معاينة وتحميل ملفاتك ومتابعة الطلب من "طلباتي"</li>
             </ul>
-            <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0;">
+            <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:0;">
               ملحوظة: لضمان جودة الخدمة ومنع الإرسال العشوائي، الحد الأقصى هو 3 طلبات في الساعة لكل حساب.
             </p>
           </aside>
@@ -297,7 +350,7 @@
         <div class="section-header">
           <span class="section-badge">متابعة التنفيذ</span>
           <h2 class="section-title">طلباتي</h2>
-          <p class="section-subtitle">تابع حالة كل طلب أرسلته (جديد، قيد التنفيذ، تم التسليم)</p>
+          <p class="section-subtitle">تابع حالة كل طلب أرسلته وعاين أو حمّل ملفاتك المرفقة</p>
         </div>
 
         <div id="myOrdersList" class="orders-list">
@@ -316,7 +369,7 @@
           <span class="section-badge">من نحن</span>
           <h2 class="section-title">أثر.. شريكك لبناء حضور رقمي قوي</h2>
           <p style="color:var(--text-muted);">
-            نحن في <strong>أثر (Athar)</strong> نؤمن إن الموقع الإلكتروني مش مجرد صفحة على الإنترنت، لكنه واجهتك قدام عملائك وطلابك. علشان كده بنركز على السرعة، البساطة، والوضوح على كل الأجهزة.
+            نحن في <strong style="color:#FFFFFF;">أثر (Athar)</strong> نؤمن إن الموقع الإلكتروني مش مجرد صفحة على الإنترنت، لكنه واجهتك قدام عملائك وطلابك. علشان كده بنركز على السرعة، البساطة، والوضوح على كل الأجهزة.
           </p>
           <p style="color:var(--text-muted);">
             سواء عندك مطعم وعايز منيو سريع بالواتساب، أو مبدع وعايز تعرض أعمالك، أو مدرس محتاج تنظم جدولك ومذكراتك؛ بنجهزلك موقع عملي جاهز للانطلاق بدون تعقيد.
@@ -364,17 +417,17 @@
 
         <div class="contact-grid">
           <div class="panel">
-            <h3 style="margin-top:0;color:var(--active-theme);">واتساب مباشر</h3>
+            <h3 style="margin-top:0;color:#FFFFFF;">واتساب مباشر</h3>
             <p style="color:var(--text-muted);">للاستفسارات السريعة ومناقشة تفاصيل موقعك:</p>
             <a id="contactWhatsapp" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">+201000000000</a>
           </div>
           <div class="panel">
-            <h3 style="margin-top:0;color:var(--active-theme);">البريد الإلكتروني</h3>
+            <h3 style="margin-top:0;color:#FFFFFF;">البريد الإلكتروني</h3>
             <p style="color:var(--text-muted);">للمراسلات الرسمية وإرسال الملفات:</p>
             <a id="contactEmail" href="mailto:hello@athar-web.example" class="btn btn-outline btn-sm">hello@athar-web.example</a>
           </div>
           <div class="panel">
-            <h3 style="margin-top:0;color:var(--active-theme);">ساعات العمل</h3>
+            <h3 style="margin-top:0;color:#FFFFFF;">ساعات العمل</h3>
             <p style="color:var(--text-muted);margin-bottom:0;">يومياً من الساعة 10 صباحاً حتى 10 مساءً (بتوقيت القاهرة).</p>
           </div>
         </div>
@@ -387,7 +440,7 @@
         <div class="privacy-box">
           <h2 class="section-title" style="font-size:1.6rem;">سياسة الخصوصية وحماية البيانات</h2>
           <p style="color:var(--text-muted);">
-            نحن في <strong>أثر</strong> نحترم خصوصيتك ونلتزم بحماية بياناتك الشخصية:
+            نحن في <strong style="color:#FFFFFF;">أثر</strong> نحترم خصوصيتك ونلتزم بحماية بياناتك الشخصية:
           </p>
           <ul class="feature-list">
             <li>نستخدم تسجيل الدخول عبر Google (Supabase Auth) للتحقق من هويتك فقط دون الوصول إلى كلمات مرورك.</li>
@@ -410,14 +463,18 @@
     </div>
   </div>
 
+  <!-- Global Toast Notifications -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer-inner">
       <div>
-        <strong>أثر (Athar)</strong> — موقعك اللي بيسيب علامة
+        <strong style="color:#FFFFFF;">أثر (Athar)</strong> — موقعك اللي بيسيب علامة
       </div>
       <div style="display:flex;gap:1.25rem;flex-wrap:wrap;">
         <a href="#services">الخدمات</a>
+        <a href="#work">المعاينة الحية</a>
         <a href="#order">اطلب موقعك</a>
         <a href="#privacy">سياسة الخصوصية</a>
         <a href="./admin/">لوحة الإدارة</a>
@@ -426,8 +483,8 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./assets/js/config.js"></script>
-  <script src="./assets/js/supabase-client.js"></script>
-  <script src="./assets/js/app.js?v=4"></script>
+  <script src="./assets/js/config.js?v=5"></script>
+  <script src="./assets/js/supabase-client.js?v=5"></script>
+  <script src="./assets/js/app.js?v=5"></script>
 </body>
 </html>

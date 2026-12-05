@@ -1,5 +1,5 @@
 /**
- * Athar (أثر) - Main Frontend Application Logic
+ * Athar (أثر) - Main Frontend Application Logic (SaaS Redesign)
  */
 (function () {
   'use strict';
@@ -8,27 +8,88 @@
     window.AtharBackend;
 
   // --------------------------------------------------------------------------
-  // 1. Weak-device / reduced-motion detection for 3D fallback
+  // 1. Weak-device / reduced-motion detection & Toast Helper
   // --------------------------------------------------------------------------
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lowCores = navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2;
   const lowMemory = navigator.deviceMemory && navigator.deviceMemory <= 2;
-  if (prefersReducedMotion || lowCores || lowMemory) {
+  const isLowPower = Boolean(prefersReducedMotion || lowCores || lowMemory);
+  if (isLowPower) {
     document.documentElement.classList.add('low-power-device');
+  }
+
+  function showToast(text, type = 'info') {
+    const container = document.getElementById('toastContainer');
+    if (!container) return;
+    const toast = document.createElement('div');
+    toast.className = `toast toast-${type}`;
+    toast.textContent = text;
+    container.appendChild(toast);
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      toast.style.transition = 'opacity 0.25s ease';
+      setTimeout(() => toast.remove(), 260);
+    }, 3600);
+  }
+
+  // --------------------------------------------------------------------------
+  // 2. Subtle Floating Particles Background (Canvas, skipped on low-power)
+  // --------------------------------------------------------------------------
+  function initParticles() {
+    if (isLowPower) return;
+    const canvas = document.getElementById('bgParticles');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+    const count = width < 768 ? 22 : 42;
+
+    const particles = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 1.8 + 0.7,
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: (Math.random() - 0.5) * 0.25,
+      alpha: Math.random() * 0.45 + 0.18
+    }));
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    function tick() {
+      ctx.clearRect(0, 0, width, height);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0) p.x = width;
+        if (p.x > width) p.x = 0;
+        if (p.y < 0) p.y = height;
+        if (p.y > height) p.y = 0;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(96, 165, 250, ${p.alpha})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
   }
 
   // Subtle 3D tilt on capable desktop devices
   const deviceStage = document.getElementById('deviceStage');
   const deviceCluster = document.getElementById('deviceCluster');
-  if (deviceStage && deviceCluster && !document.documentElement.classList.contains('low-power-device')) {
+  if (deviceStage && deviceCluster && !isLowPower) {
     deviceStage.addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse') return;
       const rect = deviceStage.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width - 0.5;
       const y = (e.clientY - rect.top) / rect.height - 0.5;
-      const rotateY = (x * 10).toFixed(2);
-      const rotateX = (-y * 8).toFixed(2);
-      deviceCluster.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      deviceCluster.style.transform = `rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 10).toFixed(2)}deg)`;
     });
     deviceStage.addEventListener('pointerleave', function () {
       deviceCluster.style.transform = 'rotateX(0deg) rotateY(0deg)';
@@ -36,7 +97,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // 2. Default Data (used immediately and overridden by Supabase if configured)
+  // 3. Default Data & Real-World Preview Templates
   // --------------------------------------------------------------------------
   const DEFAULT_SERVICES = [
     {
@@ -87,14 +148,18 @@
     restaurant: {
       title: 'مطعم وكافيه لقمة هنية',
       badge: 'نموذج تجريبي',
+      demoUrl: 'https://athar-demo.example/lokma-hanyia',
+      sourceUrl: 'https://unsplash.com/photos/b5b7c5121f99',
       image: './assets/images/work-restaurant.webp',
       alt: 'نموذج تجريبي لموقع مطعم يعرض المنيو والطلب عبر واتساب',
-      summary: 'منيو رقمي مقسم حسب الأصناف مع صور عالية الجودة وزر طلب فوري على واتساب وموقع المطعم على الخريطة.',
+      summary: 'منيو رقمي مقسم حسب الأصناف مع صور عالية الجودة، حساب إجمالي الطلب، وإرسال فوري عبر واتساب.',
       highlights: ['قائمة طعام مصنفة بالأسعار', 'سلة طلبات ترسل تلقائياً إلى واتساب', 'خريطة تفاعلية وساعات العمل']
     },
     portfolio: {
       title: 'بورتفوليو المصور والمصمم كريم',
       badge: 'نموذج تجريبي',
+      demoUrl: 'https://athar-demo.example/kareem-studio',
+      sourceUrl: 'https://unsplash.com/photos/6870744d04b2',
       image: './assets/images/work-portfolio.webp',
       alt: 'نموذج تجريبي لموقع بورتفوليو شخصي يعرض الأعمال والنبذة الشخصية',
       summary: 'معرض أعمال أنيق سريع التصفح مع نبذة تعريفية، آراء العملاء، ووسائل تواصل مباشرة.',
@@ -103,6 +168,8 @@
     teacher: {
       title: 'منصة أ. محمود للفيزياء والسنتر',
       badge: 'نموذج تجريبي',
+      demoUrl: 'https://athar-demo.example/mr-mahmoud-physics',
+      sourceUrl: 'https://unsplash.com/photos/3755977927d7',
       image: './assets/images/work-teacher.webp',
       alt: 'نموذج تجريبي لموقع مدرس وسنتر تعليمي يعرض الجداول والمذكرات',
       summary: 'جدول المجموعات الأسبوعي، حجز مقعد للطلاب الجدد، ومكتبة مذكرات PDF منظمة حسب الصف الدراسي.',
@@ -110,9 +177,6 @@
     }
   };
 
-  // --------------------------------------------------------------------------
-  // 3. Dynamic Theme Selection (Restaurants / Portfolio / Teachers)
-  // --------------------------------------------------------------------------
   const SCENE_PREVIEWS = {
     restaurant: {
       image: './assets/images/service-restaurant.webp',
@@ -128,8 +192,42 @@
     }
   };
 
+  // --------------------------------------------------------------------------
+  // 4. Dynamic Theme Selection & Live Preview Studio
+  // --------------------------------------------------------------------------
   let selectedType = 'restaurant';
   const websiteTypeSelect = document.getElementById('websiteType');
+
+  function renderLivePreview(type) {
+    const item = WORK_EXAMPLES[type];
+    const body = document.getElementById('livePreviewBody');
+    const urlBar = document.getElementById('previewUrlBar');
+    if (!item || !body) return;
+
+    if (urlBar) urlBar.textContent = item.demoUrl;
+
+    document.querySelectorAll('[data-preview-tab]').forEach((tab) => {
+      tab.classList.toggle('active', tab.dataset.previewTab === type);
+    });
+
+    body.innerHTML = `
+      <div class="preview-image-box">
+        <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.alt)}">
+        <span class="demo-badge">${escapeHtml(item.badge)}</span>
+      </div>
+      <div>
+        <h3 style="margin:0 0 0.5rem;color:#FFFFFF;font-size:1.35rem;">${escapeHtml(item.title)}</h3>
+        <p style="margin:0 0 1rem;color:var(--text-muted);font-size:0.94rem;">${escapeHtml(item.summary)}</p>
+        <ul class="feature-list">
+          ${item.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
+        </ul>
+        <div class="preview-meta-links">
+          <a href="#order" class="btn btn-primary btn-sm" id="livePreviewOrderBtn">اطلب موقع مشابه</a>
+          <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">مصدر الصورة على Unsplash ↗</a>
+        </div>
+      </div>
+    `;
+  }
 
   function applyWebsiteTypeTheme(type) {
     if (!['restaurant', 'portfolio', 'teacher'].includes(type)) return;
@@ -148,22 +246,38 @@
       websiteTypeSelect.value = type;
     }
 
-    // Animate device showcase & match scene preview
     const preview = SCENE_PREVIEWS[type];
     const laptopImg = document.querySelector('.device-laptop-screen img');
     const laptopOverlay = document.querySelector('.device-screen-overlay');
     if (preview && laptopImg && laptopOverlay) {
-      if (deviceCluster && !document.documentElement.classList.contains('low-power-device')) {
+      if (deviceCluster && !isLowPower) {
         deviceCluster.classList.add('is-switching');
         setTimeout(() => deviceCluster.classList.remove('is-switching'), 320);
       }
       laptopImg.src = preview.image;
       laptopOverlay.textContent = preview.label;
     }
+
+    renderLivePreview(type);
   }
 
   document.querySelectorAll('.type-chip').forEach((chip) => {
     chip.addEventListener('click', () => applyWebsiteTypeTheme(chip.dataset.type));
+  });
+
+  document.querySelectorAll('[data-preview-tab]').forEach((tab) => {
+    tab.addEventListener('click', () => applyWebsiteTypeTheme(tab.dataset.previewTab));
+  });
+
+  document.querySelectorAll('[data-viewport-btn]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const vp = btn.dataset.viewportBtn;
+      const browser = document.getElementById('previewBrowser');
+      if (browser) browser.setAttribute('data-viewport', vp);
+      document.querySelectorAll('[data-viewport-btn]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.viewportBtn === vp);
+      });
+    });
   });
 
   if (websiteTypeSelect) {
@@ -184,7 +298,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // 4. Render Services & Apply Dynamic Site Settings
+  // 5. Render Services & Apply Dynamic Site Settings
   // --------------------------------------------------------------------------
   function renderServices(servicesList) {
     const grid = document.getElementById('servicesGrid');
@@ -235,12 +349,6 @@
     if (settings.hero_headline && heroHeadline) heroHeadline.textContent = settings.hero_headline;
     if (settings.hero_subtitle && heroSubtitle) heroSubtitle.textContent = settings.hero_subtitle;
     if (settings.hero_cta && heroCta) heroCta.textContent = settings.hero_cta;
-    if (settings.primary_color) {
-      document.documentElement.style.setProperty('--primary', settings.primary_color);
-    }
-    if (settings.accent_color) {
-      document.documentElement.style.setProperty('--accent', settings.accent_color);
-    }
     if (settings.contact_whatsapp && contactWhatsapp) {
       const cleanWa = String(settings.contact_whatsapp).replace(/[^\d]/g, '');
       contactWhatsapp.href = `https://wa.me/${cleanWa}`;
@@ -267,12 +375,12 @@
         applySiteSettings(setData.value);
       }
     } catch (_) {
-      // Keep defaults gracefully if tables aren't initialized yet
+      // Keep defaults gracefully
     }
   }
 
   // --------------------------------------------------------------------------
-  // 5. Work Preview Modal
+  // 6. Work Preview Modal
   // --------------------------------------------------------------------------
   const workModal = document.getElementById('workModal');
   const workModalBody = document.getElementById('workModalBody');
@@ -287,7 +395,7 @@
       applyWebsiteTypeTheme(type);
       workModalBody.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem;">
-          <h3 style="margin:0;color:var(--active-theme);">${escapeHtml(item.title)}</h3>
+          <h3 style="margin:0;color:#FFFFFF;">${escapeHtml(item.title)}</h3>
           <span class="section-badge" style="margin:0;">${escapeHtml(item.badge)}</span>
         </div>
         <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.alt)}" style="width:100%;border-radius:12px;aspect-ratio:16/9;object-fit:cover;margin-bottom:1rem;">
@@ -297,6 +405,7 @@
         </ul>
         <div style="margin-top:1.25rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
           <a href="#order" class="btn btn-primary" id="modalOrderBtn">اطلب موقع مشابه</a>
+          <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">مصدر الصورة ↗</a>
         </div>
       `;
       workModal.classList.add('open');
@@ -314,7 +423,124 @@
   }
 
   // --------------------------------------------------------------------------
-  // 6. Authentication State & My Orders
+  // 7. File Upload Preview, Change, Remove & Validation
+  // --------------------------------------------------------------------------
+  const ALLOWED_MIME_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml'];
+  const MAX_FILE_BYTES = 2 * 1024 * 1024; // 2 MB
+
+  const logoInput = document.getElementById('logoFile');
+  const uploadDropzone = document.getElementById('uploadDropzone');
+  const filePreviewCard = document.getElementById('filePreviewCard');
+  const filePreviewThumb = document.getElementById('filePreviewThumb');
+  const filePreviewName = document.getElementById('filePreviewName');
+  const filePreviewSize = document.getElementById('filePreviewSize');
+  const filePreviewFormat = document.getElementById('filePreviewFormat');
+  const filePreviewStatus = document.getElementById('filePreviewStatus');
+  const changeFileBtn = document.getElementById('changeFileBtn');
+  const removeFileBtn = document.getElementById('removeFileBtn');
+
+  let selectedFile = null;
+  let previewObjectUrl = null;
+
+  function formatBytes(bytes) {
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+  }
+
+  function clearSelectedFile(notify = false) {
+    selectedFile = null;
+    if (logoInput) logoInput.value = '';
+    if (previewObjectUrl) {
+      URL.revokeObjectURL(previewObjectUrl);
+      previewObjectUrl = null;
+    }
+    if (filePreviewCard) filePreviewCard.hidden = true;
+    if (notify) showToast('تمت إزالة الملف المرفق.', 'info');
+  }
+
+  function handleFileSelection(file) {
+    if (!file) {
+      clearSelectedFile(false);
+      return;
+    }
+
+    if (previewObjectUrl) {
+      URL.revokeObjectURL(previewObjectUrl);
+      previewObjectUrl = null;
+    }
+
+    const validType = ALLOWED_MIME_TYPES.includes(file.type);
+    const validSize = file.size <= MAX_FILE_BYTES;
+
+    if (filePreviewCard) filePreviewCard.hidden = false;
+    if (filePreviewName) filePreviewName.textContent = file.name;
+    if (filePreviewSize) filePreviewSize.textContent = `الحجم: ${formatBytes(file.size)}`;
+    if (filePreviewFormat) filePreviewFormat.textContent = `الصيغة: ${file.type || 'غير معروفة'}`;
+
+    if (validType) {
+      previewObjectUrl = URL.createObjectURL(file);
+      if (filePreviewThumb) filePreviewThumb.src = previewObjectUrl;
+    } else if (filePreviewThumb) {
+      filePreviewThumb.removeAttribute('src');
+    }
+
+    if (!validType) {
+      selectedFile = null;
+      if (filePreviewStatus) {
+        filePreviewStatus.textContent = 'صيغة غير مدعومة ✕';
+        filePreviewStatus.style.color = '#FCA5A5';
+      }
+      showToast('نوع الملف غير مدعوم. المسموح: PNG, JPG, WebP, SVG.', 'error');
+      return;
+    }
+
+    if (!validSize) {
+      selectedFile = null;
+      if (filePreviewStatus) {
+        filePreviewStatus.textContent = 'الحجم يتجاوز 2MB ✕';
+        filePreviewStatus.style.color = '#FCA5A5';
+      }
+      showToast('حجم الملف يتجاوز الحد الأقصى (2MB).', 'error');
+      return;
+    }
+
+    selectedFile = file;
+    if (filePreviewStatus) {
+      filePreviewStatus.textContent = 'جاهز للرفع ✓';
+      filePreviewStatus.style.color = '#6EE7B7';
+    }
+    showToast(`تم اختيار الملف: ${file.name}`, 'success');
+  }
+
+  if (logoInput) {
+    logoInput.addEventListener('change', () => {
+      handleFileSelection(logoInput.files && logoInput.files[0] ? logoInput.files[0] : null);
+    });
+  }
+
+  if (uploadDropzone) {
+    uploadDropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadDropzone.classList.add('is-dragover');
+    });
+    uploadDropzone.addEventListener('dragleave', () => {
+      uploadDropzone.classList.remove('is-dragover');
+    });
+    uploadDropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadDropzone.classList.remove('is-dragover');
+      if (logoInput?.disabled) return;
+      const file = e.dataTransfer?.files?.[0];
+      if (file) handleFileSelection(file);
+    });
+  }
+
+  changeFileBtn?.addEventListener('click', () => logoInput?.click());
+  removeFileBtn?.addEventListener('click', () => clearSelectedFile(true));
+
+  // --------------------------------------------------------------------------
+  // 8. Authentication State & My Orders (with File Download/Preview)
   // --------------------------------------------------------------------------
   let currentUser = null;
 
@@ -388,25 +614,56 @@
           month: 'short',
           day: 'numeric'
         });
+        const fileName = order.logo_path ? order.logo_path.split('/').pop() : '';
         return `
           <article class="order-item">
             <div style="flex:1;min-width:240px;">
               <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;margin-bottom:0.4rem;">
-                <strong style="font-size:1.05rem;color:var(--primary);">${escapeHtml(typeLabel(order.website_type))}</strong>
+                <strong style="font-size:1.05rem;color:#FFFFFF;">${escapeHtml(typeLabel(order.website_type))}</strong>
                 <span class="status-badge ${statusBadgeClass(order.status)}">${escapeHtml(order.status)}</span>
               </div>
               <p style="margin:0 0 0.35rem;color:var(--text-muted);font-size:0.93rem;">${escapeHtml(order.description)}</p>
-              <div style="font-size:0.85rem;color:var(--text-muted);display:flex;gap:1rem;flex-wrap:wrap;">
+              <div style="font-size:0.84rem;color:var(--text-muted);display:flex;gap:1rem;flex-wrap:wrap;">
                 <span>تاريخ الطلب: ${escapeHtml(created)}</span>
                 ${order.deadline ? `<span>الموعد المطلوب: ${escapeHtml(order.deadline)}</span>` : ''}
                 ${order.preferred_colors ? `<span>الألوان: ${escapeHtml(order.preferred_colors)}</span>` : ''}
               </div>
+              ${order.logo_path ? `
+                <div style="margin-top:0.65rem;display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-outline btn-sm" data-download-order-file="${escapeHtml(order.logo_path)}">
+                    عرض / تحميل المرفق (${escapeHtml(fileName)})
+                  </button>
+                </div>` : ''}
               ${order.admin_notes ? `<div class="alert alert-info" style="margin-top:0.65rem;">ملاحظة الإدارة: ${escapeHtml(order.admin_notes)}</div>` : ''}
             </div>
           </article>
         `;
       })
       .join('');
+
+    container.querySelectorAll('[data-download-order-file]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const path = btn.dataset.downloadOrderFile;
+        const originalText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'جاري تجهيز الملف...';
+        try {
+          const { data: signed, error: signErr } = await client.storage
+            .from('order-files')
+            .createSignedUrl(path, 120);
+          if (signErr || !signed?.signedUrl) {
+            throw new Error(signErr?.message || 'تعذر فتح الملف');
+          }
+          showToast('تم تجهيز الملف للعرض والتحميل.', 'success');
+          window.open(signed.signedUrl, '_blank', 'noopener,noreferrer');
+        } catch (err) {
+          showToast(err.message || 'فشل تحميل الملف.', 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = originalText;
+        }
+      });
+    });
   }
 
   function updateAuthUI(session) {
@@ -429,10 +686,11 @@
             ${avatar ? `<img src="${escapeHtml(avatar)}" alt="صورة الحساب">` : ''}
             <span>${escapeHtml(name)}</span>
           </span>
-          <button type="button" class="btn btn-outline btn-sm" id="signOutBtn">تسجيل الخروج</button>
+          <button type="button" class="btn btn-outline btn-sm" id="signOutBtn">خروج</button>
         `;
         document.getElementById('signOutBtn')?.addEventListener('click', async () => {
           await signOut();
+          showToast('تم تسجيل الخروج بنجاح.', 'info');
         });
       } else {
         navAuthArea.innerHTML = `
@@ -469,20 +727,17 @@
         } catch (err) {
           const msgEl = document.getElementById('orderFormMessage');
           showMessage(msgEl, err.message || 'تعذر بدء تسجيل الدخول.', 'error');
+          showToast(err.message || 'تعذر بدء تسجيل الدخول.', 'error');
         }
       });
     });
   }
 
   // --------------------------------------------------------------------------
-  // 7. Order Form Submission & Upload Security
+  // 9. Order Form Submission
   // --------------------------------------------------------------------------
-  const ALLOWED_MIME_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml'];
-  const MAX_FILE_BYTES = 2 * 1024 * 1024; // 2 MB
-
   const orderForm = document.getElementById('orderForm');
   if (orderForm) {
-    // Prevent selecting past dates
     const deadlineInput = document.getElementById('deadline');
     if (deadlineInput) {
       deadlineInput.min = new Date().toISOString().split('T')[0];
@@ -494,7 +749,8 @@
       const submitBtn = document.getElementById('submitOrderBtn');
 
       if (!currentUser || !client) {
-        showMessage(msgEl, 'يجب تسجيل الدخول بحساب Google وإعداد Supabase أولاً.', 'error');
+        showMessage(msgEl, 'يجب تسجيل الدخول بحساب Google أولاً.', 'error');
+        showToast('يجب تسجيل الدخول بحساب Google أولاً.', 'error');
         return;
       }
 
@@ -504,46 +760,38 @@
       const preferredColors = document.getElementById('preferredColors').value.trim();
       const description = document.getElementById('description').value.trim();
       const deadline = document.getElementById('deadline').value || null;
-      const fileInput = document.getElementById('logoFile');
-      const file = fileInput && fileInput.files ? fileInput.files[0] : null;
 
       if (clientName.length < 2) {
         showMessage(msgEl, 'من فضلك أدخل اسمك بشكل صحيح.', 'error');
         return;
       }
       if (!/^\+?[0-9]{8,16}$/.test(whatsapp)) {
-        showMessage(msgEl, 'رقم الواتساب غير صالح (أدخل أرقام فقط، مثال: 201012345678).', 'error');
+        showMessage(msgEl, 'رقم الواتساب غير صالح (أدخل أرقام فقط، مثال: +201012345678).', 'error');
         return;
       }
       if (description.length < 10) {
         showMessage(msgEl, 'من فضلك اكتب وصفاً أوضح للموقع (10 أحرف على الأقل).', 'error');
         return;
       }
-      if (file) {
-        if (!ALLOWED_MIME_TYPES.includes(file.type)) {
-          showMessage(msgEl, 'نوع الملف غير مدعوم. المسموح: PNG, JPG, WebP, SVG فقط.', 'error');
-          return;
-        }
-        if (file.size > MAX_FILE_BYTES) {
-          showMessage(msgEl, 'حجم الملف كبير جداً. الحد الأقصى 2 ميجابايت.', 'error');
-          return;
-        }
-      }
 
       submitBtn.disabled = true;
-      submitBtn.textContent = 'جاري إرسال الطلب...';
+      submitBtn.textContent = 'جاري رفع البيانات وإرسال الطلب...';
 
       try {
         let logoPath = null;
-        if (file) {
-          const ext = file.name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '') || 'png';
+        if (selectedFile) {
+          if (filePreviewStatus) {
+            filePreviewStatus.textContent = 'جاري الرفع...';
+            filePreviewStatus.style.color = '#93C5FD';
+          }
+          const ext = selectedFile.name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '') || 'png';
           const safeName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
           logoPath = `${currentUser.id}/${safeName}`;
 
           const { error: uploadErr } = await client.storage
             .from('order-files')
-            .upload(logoPath, file, {
-              contentType: file.type,
+            .upload(logoPath, selectedFile, {
+              contentType: selectedFile.type,
               upsert: false
             });
           if (uploadErr) throw uploadErr;
@@ -567,25 +815,27 @@
         }
 
         orderForm.reset();
+        clearSelectedFile(false);
         applyWebsiteTypeTheme(websiteType);
         showMessage(msgEl, 'تم إرسال طلبك بنجاح! يمكنك متابعة حالته في قسم "طلباتي" بالأسفل.', 'success');
+        showToast('تم إرسال طلبك بنجاح!', 'success');
         await loadMyOrders();
       } catch (err) {
         showMessage(msgEl, err.message || 'حدث خطأ أثناء إرسال الطلب.', 'error');
+        showToast(err.message || 'فشل إرسال الطلب.', 'error');
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'إرسال الطلب';
+        submitBtn.textContent = 'تأكيد وإرسال الطلب';
       }
     });
   }
 
   // --------------------------------------------------------------------------
-  // 8. Tap Ripple, Scroll Reveal & Initialize App
+  // 10. Tap Ripple, Scroll Reveal & Initialize App
   // --------------------------------------------------------------------------
   function initInteractions() {
-    if (document.documentElement.classList.contains('low-power-device')) return;
+    if (isLowPower) return;
 
-    // Ripple effect on every button, chip, or card tap/click
     document.addEventListener('pointerdown', (e) => {
       const target = e.target.closest('.btn, .type-chip, .step-card, .card');
       if (!target) return;
@@ -600,7 +850,6 @@
       setTimeout(() => ripple.remove(), 600);
     });
 
-    // Tapping the device showcase cycles through the 3 website scenes
     if (deviceStage) {
       const types = ['restaurant', 'portfolio', 'teacher'];
       deviceStage.addEventListener('click', () => {
@@ -609,8 +858,7 @@
       });
     }
 
-    // Smooth scroll-reveal for cards and steps
-    const revealEls = document.querySelectorAll('.card, .step-card, .faq-item, .panel');
+    const revealEls = document.querySelectorAll('.card, .step-card, .faq-item, .panel, .preview-studio');
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(
         (entries) => {
@@ -621,7 +869,7 @@
             }
           });
         },
-        { threshold: 0.12 }
+        { threshold: 0.1 }
       );
       revealEls.forEach((el) => {
         el.classList.add('reveal-item');
@@ -631,6 +879,7 @@
   }
 
   (async function init() {
+    initParticles();
     applyWebsiteTypeTheme('restaurant');
     await loadDynamicContent();
     initInteractions();
@@ -640,7 +889,7 @@
       if (msgEl) {
         showMessage(
           msgEl,
-          'ملاحظة للمطور: لم يتم وضع مفاتيح Supabase في assets/js/config.js بعد. راجع README.md لتفعيل تسجيل الدخول والطلبات.',
+          'ملاحظة للمطور: لم يتم وضع مفاتيح Supabase في assets/js/config.js بعد.',
           'info'
         );
       }

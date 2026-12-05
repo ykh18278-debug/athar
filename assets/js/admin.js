@@ -106,7 +106,7 @@
     container.innerHTML = services
       .map((s) => `
         <form class="panel" data-service-form="${escapeHtml(s.slug)}">
-          <h3 style="margin-top:0;color:var(--primary);">${escapeHtml(s.slug)}</h3>
+          <h3 style="margin-top:0;color:#FFFFFF;">${escapeHtml(s.slug)}</h3>
           <div class="form-group" style="margin-bottom:0.75rem;">
             <label>العنوان</label>
             <input type="text" name="title" class="form-control" value="${escapeHtml(s.title)}" required>
