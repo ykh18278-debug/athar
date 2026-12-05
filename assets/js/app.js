@@ -170,20 +170,63 @@
       tab.classList.toggle('active', tab.dataset.previewTab === type);
     });
 
+    let interactiveMockup = '';
+    if (type === 'restaurant') {
+      interactiveMockup = `
+        <div style="background:#1A110B;border:1px solid var(--border);border-radius:8px;padding:1rem;margin-top:0.75rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;">
+            <strong style="color:var(--accent);font-size:0.95rem;">منيو اليوم (نموذج تجريبي)</strong>
+            <span style="font-size:0.8rem;color:var(--text-muted);">التوصيل خلال 30 دقيقة</span>
+          </div>
+          <div style="display:grid;gap:0.5rem;font-size:0.86rem;">
+            <div style="display:flex;justify-content:space-between;padding:0.4rem 0;border-bottom:1px solid var(--border);">
+              <span>وجبة مشويات مشكلة</span><strong style="color:var(--accent);">240 ج.م</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:0.4rem 0;border-bottom:1px solid var(--border);">
+              <span>باستا ألفريدو بالدجاج</span><strong style="color:var(--accent);">165 ج.م</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:0.4rem 0;">
+              <span>لاتيه كراميل مثلج</span><strong style="color:var(--accent);">75 ج.م</strong>
+            </div>
+          </div>
+        </div>`;
+    } else if (type === 'portfolio') {
+      interactiveMockup = `
+        <div style="background:#1A110B;border:1px solid var(--border);border-radius:8px;padding:1rem;margin-top:0.75rem;">
+          <strong style="color:var(--accent);font-size:0.95rem;display:block;margin-bottom:0.5rem;">معرض الأعمال المختارة (نموذج تجريبي)</strong>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;font-size:0.8rem;text-align:center;">
+            <div style="padding:0.55rem;background:#241810;border-radius:6px;border:1px solid var(--border);">هوية بصرية</div>
+            <div style="padding:0.55rem;background:#241810;border-radius:6px;border:1px solid var(--border);">تصوير منتجات</div>
+            <div style="padding:0.55rem;background:#241810;border-radius:6px;border:1px solid var(--border);">تصميم واجهات</div>
+          </div>
+        </div>`;
+    } else {
+      interactiveMockup = `
+        <div style="background:#1A110B;border:1px solid var(--border);border-radius:8px;padding:1rem;margin-top:0.75rem;">
+          <strong style="color:var(--accent);font-size:0.95rem;display:block;margin-bottom:0.5rem;">جدول الحصص والمذكرات (نموذج تجريبي)</strong>
+          <div style="display:grid;gap:0.45rem;font-size:0.84rem;">
+            <div style="display:flex;justify-content:space-between;padding:0.35rem 0;border-bottom:1px solid var(--border);">
+              <span>السبت والثلاثاء — 4:00 عصراً</span><span style="color:var(--accent);">3 ثانوي</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:0.35rem 0;">
+              <span>مذكرة المراجعة النهائية (PDF)</span><span style="color:var(--accent);">متاحة للتحميل</span>
+            </div>
+          </div>
+        </div>`;
+    }
+
     body.innerHTML = `
       <div class="preview-image-box">
         <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.alt)}">
         <span class="demo-badge">${escapeHtml(item.badge)}</span>
       </div>
       <div>
-        <h3 style="margin:0 0 0.5rem;color:#FFFFFF;font-size:1.35rem;">${escapeHtml(item.title)}</h3>
-        <p style="margin:0 0 1rem;color:var(--text-muted);font-size:0.94rem;">${escapeHtml(item.summary)}</p>
-        <ul class="feature-list">
-          ${item.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
-        </ul>
+        <h3 style="margin:0 0 0.45rem;color:#FFFFFF;font-size:1.3rem;">${escapeHtml(item.title)}</h3>
+        <p style="margin:0 0 0.75rem;color:var(--text-muted);font-size:0.92rem;">${escapeHtml(item.summary)}</p>
+        ${interactiveMockup}
         <div class="preview-meta-links">
           <a href="#order" class="btn btn-primary btn-sm" id="livePreviewOrderBtn">اطلب موقع مشابه</a>
-          <a href="#contact" class="btn btn-outline btn-sm">تواصل معنا للاستفسار</a>
+          <a href="#contact" class="btn btn-outline btn-sm">تواصل معنا</a>
         </div>
       </div>
     `;
