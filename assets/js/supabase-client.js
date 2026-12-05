@@ -108,6 +108,18 @@
 
   initAnalytics();
 
+  function getUrlAuthError() {
+    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    const searchParams = new URLSearchParams(window.location.search);
+    return (
+      searchParams.get('error_description') ||
+      hashParams.get('error_description') ||
+      searchParams.get('error') ||
+      hashParams.get('error') ||
+      null
+    );
+  }
+
   window.AtharBackend = {
     client,
     isConfigured,
@@ -115,6 +127,7 @@
     signOut,
     getSession,
     isAdminUser,
-    escapeHtml
+    escapeHtml,
+    getUrlAuthError
   };
 })();

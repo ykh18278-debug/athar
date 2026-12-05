@@ -269,6 +269,10 @@
   });
 
   (async function init() {
+    const urlErr = window.AtharBackend.getUrlAuthError && window.AtharBackend.getUrlAuthError();
+    if (urlErr) {
+      showMsg(adminGateMessage, 'خطأ من تسجيل الدخول: ' + urlErr, 'error');
+    }
     const session = await getSession();
     handleSession(session);
     if (client) {
