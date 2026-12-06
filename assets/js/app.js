@@ -1010,6 +1010,15 @@
     }
   });
 
+  document.getElementById('copyVodafoneBtn')?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('01090208564');
+      showToast('تم نسخ رقم فودافون كاش: 01090208564 ✓', 'success');
+    } catch (_) {
+      showToast('رقم فودافون كاش: 01090208564', 'info');
+    }
+  });
+
   document.getElementById('shareSiteBtn')?.addEventListener('click', async () => {
     const shareData = {
       title: 'أثر (Athar) | موقعك اللي بيسيب علامة',
