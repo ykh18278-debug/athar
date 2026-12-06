@@ -1514,3 +1514,40 @@ html.low-power-device .device-cluster {
 /* Elegant Serif Headlines */
 .hero-title, .section-title, .opening-brand { font-family: 'Amiri', 'Playfair Display', 'Cairo', serif; }
 .hero-title { background: linear-gradient(135deg, #F5E6D3 20%, #F5C451 65%, #D97706 100%); -webkit-background-clip: text; background-clip: text; color: transparent; font-style: italic; }
+
+/* Vodafone Cash Payment Card */
+.vodafone-card {
+  max-width: 720px;
+  margin-inline: auto;
+  background: linear-gradient(135deg, rgba(42, 16, 14, 0.92), rgba(28, 17, 11, 0.95));
+  border: 1px solid rgba(230, 0, 0, 0.35);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.vodafone-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(230, 0, 0, 0.16);
+  border: 1px solid rgba(230, 0, 0, 0.45);
+  color: #FCA5A5;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.vodafone-number {
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: #FFFFFF;
+  letter-spacing: 0.04em;
+  direction: ltr;
+}
