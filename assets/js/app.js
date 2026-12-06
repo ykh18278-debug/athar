@@ -756,7 +756,15 @@
 
     if (navAuthArea) {
       if (currentUser) {
-        const name = currentUser.user_metadata?.full_name || currentUser.email;
+        let displayName = currentUser.user_metadata?.username || currentUser.user_metadata?.full_name || currentUser.email || currentUser.phone;
+        if (client) {
+          const { data: prof } = await client
+            .from('profiles')
+            .select('username')
+            .eq('id', currentUser.id)
+            .maybeSingle();
+          if (prof?.username) displayName = prof.username;
+        }
         const avatar = currentUser.user_metadata?.avatar_url;
         const roleInfo = await window.AtharBackend.getMyRole();
         const isStaff = roleInfo && (roleInfo.role === 'owner' || roleInfo.role === 'admin');
@@ -765,10 +773,10 @@
           : '';
         navAuthArea.innerHTML = `
           ${adminLink}
-          <span class="user-pill">
+          <a href="./profile/" class="user-pill" title="حسابي الشخصي">
             ${avatar ? `<img src="${escapeHtml(avatar)}" alt="صورة الحساب">` : ''}
-            <span>${escapeHtml(name)}</span>
-          </span>
+            <span>${escapeHtml(displayName)}</span>
+          </a>
           <button type="button" class="btn btn-outline btn-sm" id="signOutBtn">خروج</button>
         `;
         document.getElementById('signOutBtn')?.addEventListener('click', async () => {
@@ -777,7 +785,8 @@
         });
       } else {
         navAuthArea.innerHTML = `
-          <button type="button" class="btn btn-primary btn-sm" data-google-login>دخول بـ Google</button>
+          <a href="./auth/" class="btn btn-primary btn-sm">دخول / تسجيل</a>
+          <button type="button" class="btn btn-outline btn-sm" data-google-login>Google</button>
         `;
       }
     }
@@ -798,6 +807,7 @@
 
     bindLoginButtons();
     loadMyOrders();
+    checkUserRated();
   }
 
   function bindLoginButtons() {
@@ -1005,25 +1015,61 @@
     `;
   }
 
+  async function checkUserRated() {
+    const btn = document.getElementById('submitReviewBtn');
+    const select = document.getElementById('reviewRating');
+    if (!btn || !client) return;
+    if (!currentUser) {
+      btn.disabled = false;
+      btn.textContent = 'سجّل الدخول للتقييم';
+      if (select) select.disabled = false;
+      return;
+    }
+    const { data } = await client
+      .from('testimonials')
+      .select('id')
+      .eq('user_id', currentUser.id)
+      .eq('item_key', 'athar-service')
+      .maybeSingle();
+
+    if (data) {
+      btn.disabled = true;
+      btn.textContent = 'لقد قمت بتقييم هذه الخدمة مسبقاً ✓';
+      if (select) select.disabled = true;
+    } else {
+      btn.disabled = false;
+      btn.textContent = 'إرسال التقييم';
+      if (select) select.disabled = false;
+    }
+  }
+
   document.getElementById('testimonialForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!currentUser || !client) {
-      showToast('يجب تسجيل الدخول بحساب Google أولاً لإرسال تقييمك.', 'error');
+      showToast('يجب تسجيل الدخول أولاً لإرسال تقييمك.', 'error');
+      window.location.href = './auth/';
       return;
     }
-    const author_name = 'مجهول';
+    const author_name = 'مستخدم';
     const rating = parseInt(document.getElementById('reviewRating').value, 10);
     const comment = 'تقييم بالنجوم';
     const btn = document.getElementById('submitReviewBtn');
     btn.disabled = true;
-    const { error } = await client.from('testimonials').insert({ author_name, rating, comment });
-    btn.disabled = false;
+    const { error } = await client
+      .from('testimonials')
+      .insert({ author_name, rating, comment, item_key: 'athar-service' });
     if (error) {
-      showToast('تعذر نشر التقييم: ' + error.message, 'error');
+      if (error.code === '23505' || (error.message && error.message.includes('duplicate'))) {
+        showToast('لقد قمت بتقييم هذه الخدمة مسبقاً (مسموح بتقييم واحد لكل حساب).', 'error');
+        btn.textContent = 'لقد قمت بتقييم هذه الخدمة مسبقاً ✓';
+      } else {
+        btn.disabled = false;
+        showToast('تعذر نشر التقييم: ' + error.message, 'error');
+      }
     } else {
-      document.getElementById('testimonialForm').reset();
-      showToast('تم نشر تقييمك بنجاح!', 'success');
+      showToast('تم إرسال تقييمك بنجاح!', 'success');
       await loadTestimonials();
+      await checkUserRated();
     }
   });
 
