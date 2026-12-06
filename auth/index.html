@@ -104,7 +104,7 @@
     <section class="auth-pane active" id="pane-login">
       <form id="loginForm" class="form-grid" style="grid-template-columns:1fr;">
         <div class="form-group">
-          <label for="loginIdentifier">اسم المستخدم أو رقم الموبايل (مع رمز الدولة)</label>
+          <label for="loginIdentifier">اسم المستخدم أو رقم الموبايل أو البريد الإلكتروني</label>
           <input type="text" id="loginIdentifier" class="form-control" required placeholder="مثال: ahmed_99 أو +201012345678" dir="ltr" style="text-align:right;">
         </div>
         <div class="form-group">
@@ -129,6 +129,10 @@
           <input type="tel" id="regPhone" class="form-control" required placeholder="+201012345678" dir="ltr" style="text-align:right;">
         </div>
         <div class="form-group">
+          <label for="regEmail">البريد الإلكتروني (لتأكيد الحساب واستعادة كلمة المرور)</label>
+          <input type="email" id="regEmail" class="form-control" required placeholder="name@gmail.com" dir="ltr" style="text-align:right;">
+        </div>
+        <div class="form-group">
           <label for="regPassword">كلمة المرور (8 أحرف على الأقل)</label>
           <input type="password" id="regPassword" class="form-control" required minlength="8" placeholder="••••••••">
         </div>
@@ -136,15 +140,7 @@
           <label for="regPasswordConfirm">تأكيد كلمة المرور</label>
           <input type="password" id="regPasswordConfirm" class="form-control" required minlength="8" placeholder="••••••••">
         </div>
-        <button type="submit" class="btn btn-primary" id="regSubmitBtn">إرسال كود التحقق SMS</button>
-      </form>
-
-      <form id="otpVerifyForm" class="form-grid" style="grid-template-columns:1fr;margin-top:1rem;" hidden>
-        <div class="form-group">
-          <label for="regOtpCode">أدخل كود التحقق المرسل عبر SMS</label>
-          <input type="text" id="regOtpCode" class="form-control" required maxlength="8" placeholder="123456" dir="ltr" style="text-align:center;letter-spacing:0.25em;font-weight:800;">
-        </div>
-        <button type="submit" class="btn btn-accent" id="otpVerifyBtn">تأكيد وتفعيل الحساب</button>
+        <button type="submit" class="btn btn-primary" id="regSubmitBtn">إنشاء الحساب</button>
       </form>
     </section>
 
@@ -152,26 +148,10 @@
     <section class="auth-pane" id="pane-recover">
       <form id="recoverRequestForm" class="form-grid" style="grid-template-columns:1fr;">
         <div class="form-group">
-          <label for="recPhone">رقم الموبايل المسجل (مع رمز الدولة)</label>
-          <input type="tel" id="recPhone" class="form-control" required placeholder="+201012345678" dir="ltr" style="text-align:right;">
+          <label for="recEmail">البريد الإلكتروني المسجل</label>
+          <input type="email" id="recEmail" class="form-control" required placeholder="name@gmail.com" dir="ltr" style="text-align:right;">
         </div>
-        <button type="submit" class="btn btn-primary" id="recSendBtn">إرسال كود الاستعادة SMS</button>
-      </form>
-
-      <form id="recoverResetForm" class="form-grid" style="grid-template-columns:1fr;margin-top:1rem;" hidden>
-        <div class="form-group">
-          <label for="recOtp">كود التحقق SMS</label>
-          <input type="text" id="recOtp" class="form-control" required maxlength="8" placeholder="123456" dir="ltr">
-        </div>
-        <div class="form-group">
-          <label for="recNewPass">كلمة المرور الجديدة</label>
-          <input type="password" id="recNewPass" class="form-control" required minlength="8">
-        </div>
-        <div class="form-group">
-          <label for="recNewPassConfirm">تأكيد كلمة المرور الجديدة</label>
-          <input type="password" id="recNewPassConfirm" class="form-control" required minlength="8">
-        </div>
-        <button type="submit" class="btn btn-accent" id="recResetBtn">تحديث كلمة المرور</button>
+        <button type="submit" class="btn btn-primary" id="recSendBtn">إرسال رابط استعادة كلمة المرور</button>
       </form>
     </section>
 
@@ -179,8 +159,8 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="../assets/js/config.js?v=26"></script>
-  <script src="../assets/js/supabase-client.js?v=26"></script>
-  <script src="../assets/js/auth.js?v=26"></script>
+  <script src="../assets/js/config.js?v=28"></script>
+  <script src="../assets/js/supabase-client.js?v=28"></script>
+  <script src="../assets/js/auth.js?v=28"></script>
 </body>
 </html>

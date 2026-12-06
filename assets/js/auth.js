@@ -1,5 +1,5 @@
 /**
- * Athar (أثر) - User Authentication (Phone + Password + SMS OTP + Recovery)
+ * Athar (أثر) - User Authentication (Username / Phone / Email + Password)
  */
 (function () {
   'use strict';
@@ -39,7 +39,7 @@
     }
   });
 
-  // 1. Login with Username or Phone + Password
+  // 1. Login with Username, Phone, or Email + Password
   document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!client) return showMsg('لم يتم إعداد Supabase.', 'error');
@@ -50,18 +50,19 @@
     btn.disabled = true;
 
     try {
-      let phone = normalizePhone(rawId);
-      if (!phone.startsWith('+')) {
-        const { data: resolvedPhone, error: rpcErr } = await client.rpc('get_login_phone_by_username', {
-          p_username: rawId
+      let email = rawId;
+      if (!rawId.includes('@')) {
+        const lookup = rawId.startsWith('01') || rawId.startsWith('+') ? normalizePhone(rawId) : rawId;
+        const { data: resolvedEmail, error: rpcErr } = await client.rpc('get_login_email_by_identifier', {
+          p_identifier: lookup
         });
-        if (rpcErr || !resolvedPhone) {
-          throw new Error('اسم المستخدم غير موجود أو لم يتم تفعيل رقم الهاتف بعد.');
+        if (rpcErr || !resolvedEmail) {
+          throw new Error('اسم المستخدم أو رقم الموبايل غير مسجل.');
         }
-        phone = resolvedPhone;
+        email = resolvedEmail;
       }
 
-      const { error } = await client.auth.signInWithPassword({ phone, password });
+      const { error } = await client.auth.signInWithPassword({ email, password });
       if (error) throw error;
 
       showMsg('تم تسجيل الدخول بنجاح! جاري تحويلك...', 'success');
@@ -73,23 +74,25 @@
     }
   });
 
-  // 2. Register (Username + Phone + Password + SMS OTP)
-  let pendingReg = null;
-
+  // 2. Register (Unique Username + Unique Phone + Email + Password)
   document.getElementById('registerForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!client) return showMsg('لم يتم إعداد Supabase.', 'error');
 
     const username = document.getElementById('regUsername').value.trim();
     const phone = normalizePhone(document.getElementById('regPhone').value);
+    const email = document.getElementById('regEmail').value.trim().toLowerCase();
     const password = document.getElementById('regPassword').value;
     const confirm = document.getElementById('regPasswordConfirm').value;
 
     if (!/^[a-zA-Z0-9_]{3,24}$/.test(username)) {
       return showMsg('اسم المستخدم يجب أن يكون 3-24 حرفاً إنجليزياً أو أرقام أو _.', 'error');
     }
-    if (!/^\+[0-9]{8,16}$/.test(phone)) {
-      return showMsg('أدخل رقم موبايل صحيح مع رمز الدولة (مثال: +201012345678).', 'error');
+    if (!/^\+?[0-9]{8,16}$/.test(phone)) {
+      return showMsg('أدخل رقم موبايل صحيح (مثال: +201012345678).', 'error');
+    }
+    if (!email.includes('@')) {
+      return showMsg('أدخل بريداً إلكترونياً صحيحاً.', 'error');
     }
     if (password.length < 8) {
       return showMsg('كلمة المرور يجب أن تكون 8 أحرف على الأقل.', 'error');
@@ -110,111 +113,56 @@
       if (avail?.username_taken) throw new Error('اسم المستخدم مسجل بالفعل. اختر اسماً آخر.');
       if (avail?.phone_taken) throw new Error('رقم الموبايل مسجل بالفعل لحساب آخر.');
 
-      const { error: signUpErr } = await client.auth.signUp({
-        phone,
+      const { data, error: signUpErr } = await client.auth.signUp({
+        email,
         password,
-        options: { data: { username } }
+        options: {
+          data: { username, phone },
+          emailRedirectTo: window.location.origin + window.location.pathname.replace(/\/auth\/.*$/, '/profile/')
+        }
       });
       if (signUpErr) throw signUpErr;
-
-      pendingReg = { username, phone };
-      document.getElementById('otpVerifyForm').hidden = false;
-      showMsg('تم إرسال كود التحقق عبر SMS إلى رقمك. أدخله بالأسفل لتفعيل الحساب.', 'success');
-    } catch (err) {
-      showMsg(
-        err.message || 'تعذر إرسال كود SMS. تأكد من تفعيل مزود SMS (مثل Twilio) في Supabase.',
-        'error'
-      );
-    } finally {
-      btn.disabled = false;
-    }
-  });
-
-  document.getElementById('otpVerifyForm')?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!pendingReg || !client) return;
-    const token = document.getElementById('regOtpCode').value.trim();
-    const btn = document.getElementById('otpVerifyBtn');
-    btn.disabled = true;
-
-    try {
-      const { data, error } = await client.auth.verifyOtp({
-        phone: pendingReg.phone,
-        token,
-        type: 'sms'
-      });
-      if (error) throw error;
 
       if (data?.user) {
         const { error: profErr } = await client.from('profiles').upsert({
           id: data.user.id,
-          username: pendingReg.username,
-          phone: pendingReg.phone,
-          phone_verified: true
+          username,
+          phone,
+          email,
+          phone_verified: false
         });
         if (profErr) throw profErr;
       }
 
-      showMsg('تم تفعيل حسابك بنجاح! جاري تحويلك لملفك الشخصي...', 'success');
-      window.location.href = '../profile/';
+      if (data?.session) {
+        showMsg('تم إنشاء حسابك بنجاح! جاري تحويلك...', 'success');
+        window.location.href = '../profile/';
+      } else {
+        showMsg('تم إنشاء الحساب! افحص بريدك الإلكتروني لتأكيد الحساب ثم سجّل الدخول.', 'success');
+      }
     } catch (err) {
-      showMsg(err.message || 'كود التحقق غير صحيح أو منتهي الصلاحية.', 'error');
+      showMsg(err.message || 'تعذر إنشاء الحساب. تأكد من تشغيل supabase/auth_ratings.sql.', 'error');
     } finally {
       btn.disabled = false;
     }
   });
 
-  // 3. Password Recovery via SMS OTP
-  let recoverPhone = '';
-
+  // 3. Password Recovery via Email
   document.getElementById('recoverRequestForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!client) return;
-    recoverPhone = normalizePhone(document.getElementById('recPhone').value);
+    const email = document.getElementById('recEmail').value.trim().toLowerCase();
     const btn = document.getElementById('recSendBtn');
     btn.disabled = true;
 
     try {
-      const { error } = await client.auth.signInWithOtp({ phone: recoverPhone });
-      if (error) throw error;
-      document.getElementById('recoverResetForm').hidden = false;
-      showMsg('تم إرسال كود الاستعادة عبر SMS.', 'success');
-    } catch (err) {
-      showMsg(err.message || 'تعذر إرسال كود الاستعادة.', 'error');
-    } finally {
-      btn.disabled = false;
-    }
-  });
-
-  document.getElementById('recoverResetForm')?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!client || !recoverPhone) return;
-    const token = document.getElementById('recOtp').value.trim();
-    const newPass = document.getElementById('recNewPass').value;
-    const confirmPass = document.getElementById('recNewPassConfirm').value;
-
-    if (newPass.length < 8 || newPass !== confirmPass) {
-      return showMsg('تأكد من تطابق كلمة المرور الجديدة (8 أحرف على الأقل).', 'error');
-    }
-
-    const btn = document.getElementById('recResetBtn');
-    btn.disabled = true;
-
-    try {
-      const { error: vErr } = await client.auth.verifyOtp({
-        phone: recoverPhone,
-        token,
-        type: 'sms'
+      const { error } = await client.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + window.location.pathname
       });
-      if (vErr) throw vErr;
-
-      const { error: uErr } = await client.auth.updateUser({ password: newPass });
-      if (uErr) throw uErr;
-
-      showMsg('تم تحديث كلمة المرور بنجاح!', 'success');
-      window.location.href = '../profile/';
+      if (error) throw error;
+      showMsg('تم إرسال رابط استعادة كلمة المرور إلى بريدك الإلكتروني.', 'success');
     } catch (err) {
-      showMsg(err.message || 'تعذر تحديث كلمة المرور.', 'error');
+      showMsg(err.message || 'تعذر إرسال رابط الاستعادة.', 'error');
     } finally {
       btn.disabled = false;
     }

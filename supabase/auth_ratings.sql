@@ -1,12 +1,13 @@
 -- ============================================================================
--- Athar (أثر) - User Profiles (Unique Username & Phone) + One-Time Ratings
+-- Athar (أثر) - User Profiles (Unique Username, Phone & Email) + 1-Time Rating
 -- ============================================================================
 
 -- 1. User Profiles Table
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   username text not null unique check (username ~ '^[a-zA-Z0-9_]{3,24}$'),
-  phone text unique check (phone is null or phone ~ '^\+[0-9]{8,16}$'),
+  phone text not null unique check (phone ~ '^\+?[0-9]{8,16}$'),
+  email text unique,
   phone_verified boolean not null default false,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
@@ -32,7 +33,7 @@ create policy "Users update own profile"
 
 grant select, insert, update on public.profiles to authenticated;
 
--- 2. Safe Availability Check RPC (prevents duplicate usernames & phones without leaking data)
+-- 2. Safe Availability Check RPC (prevents duplicate usernames & phones)
 create or replace function public.check_registration_availability(p_username text, p_phone text)
 returns jsonb
 language plpgsql
@@ -52,22 +53,22 @@ $$;
 
 grant execute on function public.check_registration_availability(text, text) to anon, authenticated;
 
--- 3. Safe Username-to-Phone Lookup for Password Login
-create or replace function public.get_login_phone_by_username(p_username text)
+-- 3. Safe Username/Phone -> Email Lookup for Password Login
+create or replace function public.get_login_email_by_identifier(p_identifier text)
 returns text
 language sql
 stable
 security definer
 set search_path = public
 as $$
-  select phone
+  select email
     from public.profiles
-   where lower(username) = lower(trim(p_username))
-     and phone_verified = true
+   where lower(username) = lower(trim(p_identifier))
+      or phone = trim(p_identifier)
    limit 1;
 $$;
 
-grant execute on function public.get_login_phone_by_username(text) to anon, authenticated;
+grant execute on function public.get_login_email_by_identifier(text) to anon, authenticated;
 
 -- 4. One-Time Rating Enforcement in Database (1 account = 1 rating per item)
 alter table public.testimonials
@@ -83,8 +84,8 @@ begin
   end if;
 end $$;
 
--- Prevent users from deleting & re-rating to bypass the 1-time rule
 drop policy if exists "Owner or user deletes testimonial" on public.testimonials;
+drop policy if exists "Only owner deletes testimonial" on public.testimonials;
 create policy "Only owner deletes testimonial"
   on public.testimonials for delete to authenticated
   using (public.is_admin());
