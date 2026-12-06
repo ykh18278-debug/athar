@@ -1576,3 +1576,108 @@ html.low-power-device .device-cluster {
   letter-spacing: 0.04em;
   direction: ltr;
 }
+
+/* Editorial Showcase Rows (Distinct from Service Cards) */
+.editorial-showcase-list {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.editorial-row {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 1.75rem;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.15rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.editorial-row.is-reversed .editorial-media {
+  order: 2;
+}
+
+.editorial-media {
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--border);
+}
+
+.editorial-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.editorial-content {
+  padding-inline: 0.5rem;
+}
+
+.editorial-kicker {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+/* Editorial Horizontal Timeline for Steps */
+.steps-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  position: relative;
+}
+
+.step-editorial {
+  border-top: 2px solid var(--accent);
+  padding-top: 1.15rem;
+}
+
+.step-editorial-num {
+  font-family: 'Playfair Display', 'Amiri', serif;
+  font-style: italic;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 0.65rem;
+}
+
+.step-editorial h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.08rem;
+  color: #FFFFFF;
+}
+
+.step-editorial p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .editorial-row {
+    grid-template-columns: 1fr;
+  }
+  .editorial-row.is-reversed .editorial-media {
+    order: 0;
+  }
+  .steps-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .steps-timeline {
+    grid-template-columns: 1fr;
+  }
+}

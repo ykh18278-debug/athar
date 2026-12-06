@@ -964,7 +964,7 @@
       });
     }
 
-    const revealEls = document.querySelectorAll('.section-header, .card, .step-card, .faq-item, .panel, .preview-studio, .vodafone-card, .about-image');
+    const revealEls = document.querySelectorAll('.section-header, .card, .editorial-row, .step-editorial, .faq-item, .panel, .preview-studio, .vodafone-card, .about-image');
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(
         (entries) => {
