@@ -323,6 +323,14 @@
 
     renderServices(cachedServices);
     renderLivePreview(type);
+
+    const activeSrv = cachedServices.find((s) => s.slug === type) || cachedServices[0];
+    const sumTitle = document.getElementById('orderSummaryTitle');
+    const sumPrice = document.getElementById('orderSummaryPrice');
+    if (activeSrv && sumTitle && sumPrice) {
+      sumTitle.textContent = activeSrv.title;
+      sumPrice.textContent = activeSrv.price_label;
+    }
   }
 
   document.querySelectorAll('.type-chip').forEach((chip) => {
@@ -396,7 +404,15 @@
       });
     }
 
-    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    window.addEventListener('scroll', () => {
+      updateActiveNav();
+      const bar = document.getElementById('scrollProgressBar');
+      if (bar) {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        bar.style.width = `${pct.toFixed(1)}%`;
+      }
+    }, { passive: true });
     updateActiveNav();
   }
 
@@ -948,7 +964,7 @@
       });
     }
 
-    const revealEls = document.querySelectorAll('.card, .step-card, .faq-item, .panel, .preview-studio');
+    const revealEls = document.querySelectorAll('.section-header, .card, .step-card, .faq-item, .panel, .preview-studio, .vodafone-card, .about-image');
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(
         (entries) => {
@@ -959,10 +975,11 @@
             }
           });
         },
-        { threshold: 0.1 }
+        { threshold: 0.08 }
       );
-      revealEls.forEach((el) => {
+      revealEls.forEach((el, idx) => {
         el.classList.add('reveal-item');
+        el.style.transitionDelay = `${(idx % 4) * 60}ms`;
         io.observe(el);
       });
     }
