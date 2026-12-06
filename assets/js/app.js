@@ -785,8 +785,7 @@
         });
       } else {
         navAuthArea.innerHTML = `
-          <a href="./auth/" class="btn btn-primary btn-sm">دخول / تسجيل</a>
-          <button type="button" class="btn btn-outline btn-sm" data-google-login>Google</button>
+          <a href="./auth/" class="btn btn-outline btn-sm">دخول</a>
         `;
       }
     }
