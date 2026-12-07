@@ -213,6 +213,14 @@
         `<div class="alert alert-error">رفضت قاعدة البيانات الوصول (RLS): ${escapeHtml(oErr.message)}</div>`;
     } else {
       allOrders = orders || [];
+      const countBadge = document.getElementById('ordersCountBadge');
+      const statTotal = document.getElementById('statTotalOrders');
+      const statNew = document.getElementById('statNewOrders');
+      const statProg = document.getElementById('statProgressOrders');
+      if (countBadge) countBadge.textContent = String(allOrders.length);
+      if (statTotal) statTotal.textContent = String(allOrders.length);
+      if (statNew) statNew.textContent = String(allOrders.filter((x) => x.status === 'جديد').length);
+      if (statProg) statProg.textContent = String(allOrders.filter((x) => x.status === 'قيد التنفيذ').length);
       renderOrders();
     }
 
@@ -321,11 +329,11 @@
       return;
     }
 
-    adminAuthArea.innerHTML = `
-      <span class="user-pill"><span>${escapeHtml(user.email)}</span></span>
-      <button type="button" class="btn btn-outline btn-sm" id="adminSignOutBtn">تسجيل الخروج</button>
-      <a href="../" class="btn btn-outline btn-sm">الموقع</a>
-    `;
+    const emailLabel = document.getElementById('adminEmailLabel');
+    const avatarLetter = document.getElementById('adminAvatarLetter');
+    if (emailLabel) emailLabel.textContent = user.email || '';
+    if (avatarLetter && user.email) avatarLetter.textContent = user.email[0].toUpperCase();
+
     document.getElementById('adminSignOutBtn')?.addEventListener('click', () => signOut());
 
     const roleInfo = await getMyRole();
@@ -345,14 +353,22 @@
 
     const roleBadge = document.getElementById('roleBadge');
     if (roleBadge) {
-      roleBadge.textContent = role === 'owner' ? 'الدور: المالك (Owner)' : 'الدور: مشرف (Admin)';
+      roleBadge.textContent = role === 'owner' ? 'المالك (Owner)' : 'مشرف (Admin)';
     }
 
-    document.getElementById('ownerAdminSection').hidden = role !== 'owner';
-    document.getElementById('ordersSection').hidden = !perms.orders;
-    document.getElementById('servicesSection').hidden = !perms.services;
-    document.getElementById('settingsSection').hidden = !perms.settings;
-    document.getElementById('auditLogSection').hidden = !perms.audit;
+    document.getElementById('navAdminsTab').hidden = role !== 'owner';
+    document.getElementById('navOrdersTab').hidden = !perms.orders;
+    document.getElementById('navServicesTab').hidden = !perms.services;
+    document.getElementById('navSettingsTab').hidden = !perms.settings;
+    document.getElementById('navAuditTab').hidden = !perms.audit;
+
+    document.querySelectorAll('[data-admin-tab]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.adminTab;
+        document.querySelectorAll('[data-admin-tab]').forEach((t) => t.classList.toggle('active', t === tab));
+        document.querySelectorAll('.admin-tab-panel').forEach((p) => p.classList.toggle('active', p.id === `tab-${target}`));
+      });
+    });
 
     await logSecurityEvent('LOGIN_SUCCESS', '/admin/', { role });
     loadAdminData();
