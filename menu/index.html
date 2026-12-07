@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المنيو الرقمي | أثر (Athar)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=32">
+  <style>
+    .menu-item-card.is-soldout {
+      opacity: 0.52;
+      filter: grayscale(0.45);
+    }
+    .soldout-tag {
+      background: rgba(239, 68, 68, 0.22);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #FCA5A5;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../" class="brand">
+        <span class="brand-mark">أ</span>
+        <span>منيو أثر الرقمي</span>
+      </a>
+      <div class="nav-actions">
+        <a href="../" class="btn btn-outline btn-sm">العودة لأثر</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:1.75rem;">
+        <span class="section-badge">نموذج حي للمطاعم • بدون تسجيل دخول</span>
+        <h1 class="section-title">قائمة الطعام</h1>
+        <p class="section-subtitle">تصفح الأصناف بسرعة — أي تعديل من الإدارة يظهر هنا لحظياً</p>
+      </div>
+
+      <!-- Featured Section (FR-15) -->
+      <div id="featuredMenuWrap" style="margin-bottom:2rem;" hidden>
+        <h2 style="color:var(--accent);font-size:1.2rem;margin-bottom:0.85rem;">★ الأكثر طلباً اليوم</h2>
+        <div id="featuredMenuGrid" class="cards-grid"></div>
+      </div>
+
+      <!-- Categories (FR-02) & Filters (FR-06) -->
+      <div class="type-switcher" id="menuCategoryTabs" style="margin-bottom:1rem;">
+        <button type="button" class="type-chip active" data-cat="الكل">الكل</button>
+        <button type="button" class="type-chip" data-cat="مقبلات">مقبلات</button>
+        <button type="button" class="type-chip" data-cat="أطباق رئيسية">أطباق رئيسية</button>
+        <button type="button" class="type-chip" data-cat="حلويات">حلويات</button>
+        <button type="button" class="type-chip" data-cat="مشروبات">مشروبات</button>
+      </div>
+
+      <div class="type-switcher" id="menuFilterChips" style="margin-bottom:2rem;">
+        <button type="button" class="viewport-btn active" data-tag="الكل">كل الأصناف</button>
+        <button type="button" class="viewport-btn" data-tag="الأكثر طلباً">الأكثر طلباً</button>
+        <button type="button" class="viewport-btn" data-tag="نباتي">نباتي</button>
+        <button type="button" class="viewport-btn" data-tag="حار">حار</button>
+      </div>
+
+      <div id="menuItemsGrid" class="cards-grid"></div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/config.js?v=32"></script>
+  <script src="../assets/js/supabase-client.js?v=32"></script>
+  <script>
+    (function () {
+      const { client, escapeHtml } = window.AtharBackend;
+      let items = [];
+      let activeCat = 'الكل';
+      let activeTag = 'الكل';
+
+      function renderCard(item) {
+        return `
+          <article class="card menu-item-card ${item.is_available ? '' : 'is-soldout'}">
+            ${item.image_url ? `
+              <div class="card-media">
+                <img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.name)}" loading="lazy">
+                ${!item.is_available ? '<span class="demo-badge" style="color:#FCA5A5;border-color:#EF4444;">نفذ من المخزون</span>' : ''}
+              </div>` : ''}
+            <div class="card-body">
+              <div style="display:flex;justify-content:space-between;align-items:start;gap:0.5rem;">
+                <h3 class="card-title" style="font-size:1.1rem;">${escapeHtml(item.name)}</h3>
+                ${!item.is_available ? '<span class="soldout-tag">نفذ</span>' : ''}
+              </div>
+              ${item.description ? `<p class="card-text">${escapeHtml(item.description)}</p>` : ''}
+              <div class="card-footer">
+                <span class="price-tag">${escapeHtml(item.price)} ج.م</span>
+                <span style="font-size:0.8rem;color:var(--text-muted);">${escapeHtml(item.category)}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderMenu() {
+        const featured = items.filter((i) => i.is_featured && i.is_available);
+        const fWrap = document.getElementById('featuredMenuWrap');
+        const fGrid = document.getElementById('featuredMenuGrid');
+        if (featured.length > 0 && fWrap && fGrid) {
+          fWrap.hidden = false;
+          fGrid.innerHTML = featured.map(renderCard).join('');
+        } else if (fWrap) {
+          fWrap.hidden = true;
+        }
+
+        const filtered = items.filter((i) => {
+          const catOk = activeCat === 'الكل' || i.category === activeCat;
+          const tagOk = activeTag === 'الكل' || (Array.isArray(i.tags) && i.tags.includes(activeTag));
+          return catOk && tagOk;
+        });
+
+        const grid = document.getElementById('menuItemsGrid');
+        grid.innerHTML = filtered.length
+          ? filtered.map(renderCard).join('')
+          : '<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);">لا توجد أصناف مطابقة.</p>';
+      }
+
+      async function loadMenu() {
+        if (!client) return;
+        const { data } = await client
+          .from('menu_items')
+          .select('*')
+          .order('sort_order', { ascending: true });
+        items = data || [];
+        renderMenu();
+      }
+
+      document.querySelectorAll('[data-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat;
+          document.querySelectorAll('[data-cat]').forEach((b) => b.classList.toggle('active', b === btn));
+          renderMenu();
+        });
+      });
+
+      document.querySelectorAll('[data-tag]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTag = btn.dataset.tag;
+          document.querySelectorAll('[data-tag]').forEach((b) => b.classList.toggle('active', b === btn));
+          renderMenu();
+        });
+      });
+
+      loadMenu();
+      if (client) {
+        client
+          .channel('menu_realtime')
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'menu_items' }, () => loadMenu())
+          .subscribe();
+      }
+    })();
+  </script>
+</body>
+</html>

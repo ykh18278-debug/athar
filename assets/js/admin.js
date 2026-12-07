@@ -372,9 +372,81 @@
 
     await logSecurityEvent('LOGIN_SUCCESS', '/admin/', { role });
     loadAdminData();
+    loadAdminMenu();
     if (role === 'owner') loadAdmins();
     if (perms.audit) loadAuditLogs();
   }
+
+  async function loadAdminMenu() {
+    const list = document.getElementById('adminMenuList');
+    if (!list || !client) return;
+    const { data, error } = await client
+      .from('menu_items')
+      .select('*')
+      .order('sort_order', { ascending: true });
+    if (error) {
+      list.innerHTML = `<div class="alert alert-info">لتفعيل إدارة المنيو، شغّل ملف <code>supabase/menu.sql</code> في Supabase SQL Editor.</div>`;
+      return;
+    }
+    list.innerHTML = (data || [])
+      .map((m) => `
+        <article class="order-item">
+          <div style="flex:1;min-width:220px;">
+            <strong style="color:#FFFFFF;">${escapeHtml(m.name)}</strong>
+            <span class="section-badge" style="margin-inline:0.4rem;">${escapeHtml(m.category)}</span>
+            <div style="font-size:0.84rem;color:var(--text-muted);">${escapeHtml(m.description || '')}</div>
+          </div>
+          <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+            <input type="number" class="form-control" style="width:100px;" value="${escapeHtml(m.price)}" data-inline-price="${escapeHtml(m.id)}">
+            <button type="button" class="btn btn-primary btn-sm" data-save-price="${escapeHtml(m.id)}">حفظ السعر</button>
+            <button type="button" class="btn btn-outline btn-sm" data-toggle-avail="${escapeHtml(m.id)}" data-avail="${m.is_available}">${m.is_available ? 'متوفر ✓' : 'نفذ ✕'}</button>
+            <button type="button" class="btn btn-danger btn-sm" data-del-menu="${escapeHtml(m.id)}">حذف</button>
+          </div>
+        </article>
+      `)
+      .join('');
+
+    list.querySelectorAll('[data-save-price]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.dataset.savePrice;
+        const price = parseFloat(list.querySelector(`[data-inline-price="${id}"]`).value);
+        await client.from('menu_items').update({ price }).eq('id', id);
+        btn.textContent = 'تم ✓';
+        setTimeout(() => { btn.textContent = 'حفظ السعر'; }, 1500);
+      });
+    });
+
+    list.querySelectorAll('[data-toggle-avail]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.dataset.toggleAvail;
+        const next = btn.dataset.avail !== 'true';
+        await client.from('menu_items').update({ is_available: next }).eq('id', id);
+        await loadAdminMenu();
+      });
+    });
+
+    list.querySelectorAll('[data-del-menu]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        await client.from('menu_items').delete().eq('id', btn.dataset.delMenu);
+        await loadAdminMenu();
+      });
+    });
+  }
+
+  document.getElementById('addMenuItemForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!client) return;
+    const name = document.getElementById('menuName').value.trim();
+    const category = document.getElementById('menuCategory').value;
+    const price = parseFloat(document.getElementById('menuPrice').value);
+    const description = document.getElementById('menuDesc').value.trim();
+    const { error } = await client.from('menu_items').insert({ name, category, price, description, is_available: true });
+    if (error) alert(error.message);
+    else {
+      document.getElementById('addMenuItemForm').reset();
+      await loadAdminMenu();
+    }
+  });
 
   document.getElementById('addAdminForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
