@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المنصة التعليمية والسنتر | أثر (Athar)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=33">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../" class="brand">
+        <span class="brand-mark">أ</span>
+        <span>منصة أثر التعليمية</span>
+      </a>
+      <div class="nav-actions">
+        <a href="../" class="btn btn-outline btn-sm">العودة لأثر</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:1.75rem;">
+        <span class="section-badge">نموذج حي للمدرسين والسناتر • بدون تسجيل دخول</span>
+        <h1 class="section-title">جداول الحصص والمذكرات</h1>
+        <p class="section-subtitle">تصفح المجموعات الدراسية، مواعيد السنتر والأونلاين، وحمّل مذكرات المراجعة</p>
+      </div>
+
+      <!-- Grade / Category Tabs -->
+      <div class="type-switcher" id="gradeTabs" style="margin-bottom:1rem;">
+        <button type="button" class="type-chip active" data-grade="الكل">كل الصفوف</button>
+        <button type="button" class="type-chip" data-grade="الصف الثالث الثانوي">3 ثانوي</button>
+        <button type="button" class="type-chip" data-grade="الصف الثاني الثانوي">2 ثانوي</button>
+        <button type="button" class="type-chip" data-grade="الصف الأول الثانوي">1 ثانوي</button>
+      </div>
+
+      <!-- Mode Filters -->
+      <div class="type-switcher" id="modeFilters" style="margin-bottom:2rem;">
+        <button type="button" class="viewport-btn active" data-mode="الكل">الكل</button>
+        <button type="button" class="viewport-btn" data-mode="حضوري بالسنتر">حضوري بالسنتر</button>
+        <button type="button" class="viewport-btn" data-mode="أونلاين">أونلاين</button>
+      </div>
+
+      <div id="classesGrid" class="cards-grid" style="margin-bottom:2.5rem;"></div>
+
+      <!-- Study Notes Section -->
+      <section class="panel" style="max-width:860px;margin-inline:auto;">
+        <h2 style="margin-top:0;color:var(--accent);font-size:1.25rem;">مذكرات المراجعة والملخصات</h2>
+        <div style="display:grid;gap:0.75rem;">
+          <div class="order-item" style="padding:0.9rem 1.1rem;">
+            <div>
+              <strong style="color:#FFFFFF;">مذكرة الفيزياء — الفصل الأول (التيار الكهربي)</strong>
+              <div style="font-size:0.84rem;color:var(--text-muted);">الصف الثالث الثانوي • نسخة مجانية للطلاب (نموذج تجريبي)</div>
+            </div>
+            <a href="https://wa.me/201090208564?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AD%D9%85%D9%8A%D9%84%20%D9%85%D8%B0%D9%83%D8%B1%D8%A9%20%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%A3%D9%88%D9%84" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">طلب المذكرة</a>
+          </div>
+          <div class="order-item" style="padding:0.9rem 1.1rem;">
+            <div>
+              <strong style="color:#FFFFFF;">بنك أسئلة المراجعة النهائية — الترم الأول</strong>
+              <div style="font-size:0.84rem;color:var(--text-muted);">الصف الثاني الثانوي • شامل الإجابات النموذجية (نموذج تجريبي)</div>
+            </div>
+            <a href="https://wa.me/201090208564?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A8%D9%86%D9%83%20%D8%A3%D8%B3%D8%A6%D9%84%D8%A9%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">طلب المذكرة</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const CLASSES = [
+        {
+          title: 'فيزياء — مجموعة التميز',
+          grade: 'الصف الثالث الثانوي',
+          mode: 'حضوري بالسنتر',
+          schedule: 'السبت والثلاثاء • 4:00 عصراً',
+          price: '200 ج.م / شهر',
+          available: true,
+          image: '../assets/images/service-teacher.webp'
+        },
+        {
+          title: 'فيزياء — البث المباشر التفاعلي',
+          grade: 'الصف الثالث الثانوي',
+          mode: 'أونلاين',
+          schedule: 'الأحد والأربعاء • 7:00 مساءً',
+          price: '150 ج.م / شهر',
+          available: true,
+          image: '../assets/images/work-teacher.webp'
+        },
+        {
+          title: 'الرياضيات البحتة والتطبيقية',
+          grade: 'الصف الثاني الثانوي',
+          mode: 'حضوري بالسنتر',
+          schedule: 'الإثنين والخميس • 5:00 مساءً',
+          price: '180 ج.م / شهر',
+          available: true,
+          image: '../assets/images/service-teacher.webp'
+        },
+        {
+          title: 'مراجعة تأسيسية شاملة',
+          grade: 'الصف الأول الثانوي',
+          mode: 'أونلاين',
+          schedule: 'الجمعة • 6:00 مساءً',
+          price: '120 ج.م / شهر',
+          available: false,
+          image: '../assets/images/work-teacher.webp'
+        }
+      ];
+
+      let activeGrade = 'الكل';
+      let activeMode = 'الكل';
+
+      function render() {
+        const filtered = CLASSES.filter((c) => {
+          const gOk = activeGrade === 'الكل' || c.grade === activeGrade;
+          const mOk = activeMode === 'الكل' || c.mode === activeMode;
+          return gOk && mOk;
+        });
+
+        const grid = document.getElementById('classesGrid');
+        grid.innerHTML = filtered.map((c) => `
+          <article class="card" style="${c.available ? '' : 'opacity:0.55;'}">
+            <div class="card-media">
+              <img src="${c.image}" alt="${c.title}" loading="lazy">
+              <span class="demo-badge">${c.available ? c.mode : 'المجموعة مكتملة'}</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title" style="font-size:1.1rem;">${c.title}</h3>
+              <p class="card-text" style="margin-bottom:0.4rem;">${c.grade}</p>
+              <p class="card-text" style="color:var(--accent);font-weight:700;">${c.schedule}</p>
+              <div class="card-footer">
+                <span class="price-tag">${c.price}</span>
+                ${c.available
+                  ? `<a href="https://wa.me/201090208564?text=${encodeURIComponent('أرغب في حجز مقعد في: ' + c.title)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">احجز مقعدك</a>`
+                  : `<span style="font-size:0.82rem;color:#FCA5A5;font-weight:700;">مكتمل</span>`}
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      document.querySelectorAll('[data-grade]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeGrade = btn.dataset.grade;
+          document.querySelectorAll('[data-grade]').forEach((b) => b.classList.toggle('active', b === btn));
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeMode = btn.dataset.mode;
+          document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('active', b === btn));
+          render();
+        });
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
