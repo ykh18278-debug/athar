@@ -1681,3 +1681,18 @@ html.low-power-device .device-cluster {
     grid-template-columns: 1fr;
   }
 }
+
+/* Independent Section Routing (Show ONLY the selected category) */
+main > section.app-section {
+  display: none;
+  animation: sectionFadeIn 0.32s var(--ease) both;
+}
+
+main > section.app-section.is-active-section {
+  display: block;
+}
+
+@keyframes sectionFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

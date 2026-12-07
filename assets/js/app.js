@@ -370,50 +370,39 @@
   }
 
   // --------------------------------------------------------------------------
-  // 5. Scroll Spy (Active Navigation Indicator While Scrolling)
+  // 5. Independent Section Router (Show ONLY Selected Category + Back Button)
   // --------------------------------------------------------------------------
   function initScrollSpy() {
+    const sections = Array.from(document.querySelectorAll('main > section[id]'));
     const navAnchors = Array.from(document.querySelectorAll('#navLinks a[href^="#"]'));
-    const sections = navAnchors
-      .map((a) => document.querySelector(a.getAttribute('href')))
-      .filter(Boolean);
-
     if (sections.length === 0) return;
 
-    function updateActiveNav() {
-      const scrollY = window.scrollY + 130;
-      let currentId = sections[0].id;
+    sections.forEach((sec) => sec.classList.add('app-section'));
 
-      for (const sec of sections) {
-        if (sec.offsetTop <= scrollY) {
-          currentId = sec.id;
-        }
-      }
+    function activateSection(hashId) {
+      const targetId = (hashId || '#home').replace(/^#/, '');
+      const matched = sections.find((s) => s.id === targetId) || sections[0];
 
-      // Highlight last section when scrolled to bottom
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
-        currentId = sections[sections.length - 1].id;
-      }
+      sections.forEach((sec) => {
+        sec.classList.toggle('is-active-section', sec === matched);
+      });
 
       navAnchors.forEach((a) => {
-        const isMatch = a.getAttribute('href') === `#${currentId}`;
+        const isMatch = a.getAttribute('href') === `#${matched.id}`;
         a.classList.toggle('active', isMatch);
         if (isMatch && window.innerWidth <= 768) {
           a.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
         }
       });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    window.addEventListener('scroll', () => {
-      updateActiveNav();
-      const bar = document.getElementById('scrollProgressBar');
-      if (bar) {
-        const docH = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
-        bar.style.width = `${pct.toFixed(1)}%`;
-      }
-    }, { passive: true });
-    updateActiveNav();
+    window.addEventListener('hashchange', () => {
+      activateSection(window.location.hash);
+    });
+
+    activateSection(window.location.hash || '#home');
   }
 
   function applySiteSettings(settings) {
