@@ -64,9 +64,7 @@
         <li><a href="#contact">تواصل معنا</a></li>
       </ul>
 
-      <div class="nav-actions" id="navAuthArea">
-        <a href="./auth/" class="btn btn-outline btn-sm">دخول</a>
-      </div>
+      <div class="nav-actions" id="navAuthArea"></div>
     </div>
   </header>
 
@@ -277,11 +275,8 @@
             </div>
 
             <div id="orderAuthGate" class="auth-gate">
-              <p style="margin:0 0 0.75rem;font-weight:700;">لأمان بياناتك ومتابعة طلبك، يجب تسجيل الدخول أولاً.</p>
-              <div style="display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap;">
-                <a href="./auth/" class="btn btn-primary btn-sm">دخول / حساب جديد</a>
-                <button type="button" class="btn btn-outline btn-sm" data-google-login>دخول سريع بـ Google</button>
-              </div>
+              <p style="margin:0 0 0.75rem;font-weight:700;">لأمان بياناتك ومتابعة طلبك، يجب تسجيل الدخول بحساب Google أولاً.</p>
+              <button type="button" class="btn btn-primary btn-sm" data-google-login>تسجيل الدخول بـ Google</button>
             </div>
 
             <form id="orderForm" novalidate>
@@ -594,6 +589,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./assets/js/config.js?v=27"></script>
   <script src="./assets/js/supabase-client.js?v=27"></script>
-  <script src="./assets/js/app.js?v=27"></script>
+  <script src="./assets/js/app.js?v=29"></script>
 </body>
 </html>

@@ -784,9 +784,7 @@
           showToast('تم تسجيل الخروج بنجاح.', 'info');
         });
       } else {
-        navAuthArea.innerHTML = `
-          <a href="./auth/" class="btn btn-outline btn-sm">دخول</a>
-        `;
+        navAuthArea.innerHTML = '';
       }
     }
 
