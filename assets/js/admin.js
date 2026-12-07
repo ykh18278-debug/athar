@@ -397,8 +397,9 @@
             <div style="font-size:0.84rem;color:var(--text-muted);">${escapeHtml(m.description || '')}</div>
           </div>
           <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
-            <input type="number" class="form-control" style="width:100px;" value="${escapeHtml(m.price)}" data-inline-price="${escapeHtml(m.id)}">
-            <button type="button" class="btn btn-primary btn-sm" data-save-price="${escapeHtml(m.id)}">حفظ السعر</button>
+            <input type="text" class="form-control" style="width:200px;" placeholder="رابط الصورة..." value="${escapeHtml(m.image_url || '')}" data-inline-img="${escapeHtml(m.id)}" dir="ltr">
+            <input type="number" class="form-control" style="width:95px;" value="${escapeHtml(m.price)}" data-inline-price="${escapeHtml(m.id)}">
+            <button type="button" class="btn btn-primary btn-sm" data-save-price="${escapeHtml(m.id)}">حفظ</button>
             <button type="button" class="btn btn-outline btn-sm" data-toggle-avail="${escapeHtml(m.id)}" data-avail="${m.is_available}">${m.is_available ? 'متوفر ✓' : 'نفذ ✕'}</button>
             <button type="button" class="btn btn-danger btn-sm" data-del-menu="${escapeHtml(m.id)}">حذف</button>
           </div>
@@ -410,9 +411,10 @@
       btn.addEventListener('click', async () => {
         const id = btn.dataset.savePrice;
         const price = parseFloat(list.querySelector(`[data-inline-price="${id}"]`).value);
-        await client.from('menu_items').update({ price }).eq('id', id);
+        const image_url = list.querySelector(`[data-inline-img="${id}"]`).value.trim();
+        await client.from('menu_items').update({ price, image_url }).eq('id', id);
         btn.textContent = 'تم ✓';
-        setTimeout(() => { btn.textContent = 'حفظ السعر'; }, 1500);
+        setTimeout(() => { btn.textContent = 'حفظ'; }, 1500);
       });
     });
 
@@ -440,7 +442,8 @@
     const category = document.getElementById('menuCategory').value;
     const price = parseFloat(document.getElementById('menuPrice').value);
     const description = document.getElementById('menuDesc').value.trim();
-    const { error } = await client.from('menu_items').insert({ name, category, price, description, is_available: true });
+    const image_url = document.getElementById('menuImage').value.trim();
+    const { error } = await client.from('menu_items').insert({ name, category, price, description, image_url, is_available: true });
     if (error) alert(error.message);
     else {
       document.getElementById('addMenuItemForm').reset();
