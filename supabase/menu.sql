@@ -34,10 +34,10 @@ grant insert, update, delete on public.menu_items to authenticated;
 -- Seed initial sample menu items
 insert into public.menu_items (name, category, price, description, image_url, is_available, is_featured, tags, sort_order)
 values
-  ('مشويات مشكلة على الفحم', 'أطباق رئيسية', 240, 'كباب وكفتة وشيش طاووق مع أرز بسمتي وسلطة طحينة', '../assets/images/service-restaurant.webp', true, true, array['الأكثر طلباً'], 1),
-  ('باستا ألفريدو بالدجاج', 'أطباق رئيسية', 165, 'مكرونة فيتوتشيني بصوص الكريمة والبارميزان', '../assets/images/work-restaurant.webp', true, false, array[]::text[], 2),
-  ('بطاطس مقرمشة بالجبن والهالبينو', 'مقبلات', 75, 'بطاطس ذهبية مع صوص شيدر حار', '../assets/images/service-restaurant.webp', true, false, array['حار', 'نباتي'], 3),
-  ('سلطة فتوش لبنانية', 'مقبلات', 60, 'خضروات طازجة مع دبس الرمان وخبز محمص', '../assets/images/work-restaurant.webp', true, false, array['نباتي'], 4),
-  ('مولتن كيك شوكولاتة', 'حلويات', 95, 'كيك شوكولاتة دافئ مع آيس كريم فانيليا', '../assets/images/service-restaurant.webp', true, true, array['الأكثر طلباً'], 5),
-  ('لاتيه كراميل مثلج', 'مشروبات', 70, 'إسبريسو غني مع حليب بارد وصوص كراميل', '../assets/images/work-restaurant.webp', true, false, array['الأكثر طلباً'], 6)
+  ('مشويات مشكلة على الفحم', 'أطباق رئيسية', 240, 'كباب وكفتة وشيش طاووق مع أرز بسمتي وسلطة طحينة', '../assets/images/menu/grill.webp', true, true, array['الأكثر طلباً'], 1),
+  ('باستا ألفريدو بالدجاج', 'أطباق رئيسية', 165, 'مكرونة فيتوتشيني بصوص الكريمة والبارميزان', '../assets/images/menu/pasta.webp', true, false, array[]::text[], 2),
+  ('بطاطس مقرمشة بالجبن والهالبينو', 'مقبلات', 75, 'بطاطس ذهبية مع صوص شيدر حار', '../assets/images/menu/fries.webp', true, false, array['حار', 'نباتي'], 3),
+  ('سلطة فتوش لبنانية', 'مقبلات', 60, 'خضروات طازجة مع دبس الرمان وخبز محمص', '../assets/images/menu/salad.webp', true, false, array['نباتي'], 4),
+  ('مولتن كيك شوكولاتة', 'حلويات', 95, 'كيك شوكولاتة دافئ مع آيس كريم فانيليا', '../assets/images/menu/cake.webp', true, true, array['الأكثر طلباً'], 5),
+  ('لاتيه كراميل مثلج', 'مشروبات', 70, 'إسبريسو غني مع حليب بارد وصوص كراميل', '../assets/images/menu/latte.webp', true, false, array['الأكثر طلباً'], 6)
 on conflict do nothing;

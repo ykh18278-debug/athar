@@ -81,14 +81,26 @@
       let activeCat = 'الكل';
       let activeTag = 'الكل';
 
+      function getFoodImage(item) {
+        if (item.image_url && !item.image_url.includes('restaurant.webp')) return item.image_url;
+        const n = item.name || '';
+        if (n.includes('مشويات')) return '../assets/images/menu/grill.webp';
+        if (n.includes('باستا')) return '../assets/images/menu/pasta.webp';
+        if (n.includes('بطاطس')) return '../assets/images/menu/fries.webp';
+        if (n.includes('سلطة')) return '../assets/images/menu/salad.webp';
+        if (n.includes('كيك') || n.includes('مولتن')) return '../assets/images/menu/cake.webp';
+        if (n.includes('لاتيه') || n.includes('كراميل')) return '../assets/images/menu/latte.webp';
+        return '../assets/images/menu/grill.webp';
+      }
+
       function renderCard(item) {
+        const imgUrl = getFoodImage(item);
         return `
           <article class="card menu-item-card ${item.is_available ? '' : 'is-soldout'}">
-            ${item.image_url ? `
-              <div class="card-media">
-                <img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.name)}" loading="lazy">
-                ${!item.is_available ? '<span class="demo-badge" style="color:#FCA5A5;border-color:#EF4444;">نفذ من المخزون</span>' : ''}
-              </div>` : ''}
+            <div class="card-media">
+              <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(item.name)}" loading="lazy">
+              ${!item.is_available ? '<span class="demo-badge" style="color:#FCA5A5;border-color:#EF4444;">نفذ من المخزون</span>' : ''}
+            </div>
             <div class="card-body">
               <div style="display:flex;justify-content:space-between;align-items:start;gap:0.5rem;">
                 <h3 class="card-title" style="font-size:1.1rem;">${escapeHtml(item.name)}</h3>
