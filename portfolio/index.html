@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بورتفوليو كريم | أثر (Athar)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=34">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../" class="brand">
+        <span class="brand-mark">ك</span>
+        <span>كريم • مصمم ومصور</span>
+      </a>
+      <div class="nav-actions">
+        <a href="../" class="btn btn-outline btn-sm">العودة لأثر</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:1.75rem;">
+        <span class="section-badge">نموذج حي للبورتفوليو الشخصي</span>
+        <h1 class="section-title">معرض الأعمال</h1>
+        <p class="section-subtitle">أعمال مختارة في تصميم الهوية البصرية، تصوير المنتجات، وتجربة المستخدم</p>
+      </div>
+
+      <!-- Category Filters -->
+      <div class="type-switcher" style="margin-bottom:2rem;">
+        <button type="button" class="type-chip active" data-pcat="الكل">كل الأعمال</button>
+        <button type="button" class="type-chip" data-pcat="هوية بصرية">هوية بصرية</button>
+        <button type="button" class="type-chip" data-pcat="تصوير منتجات">تصوير منتجات</button>
+        <button type="button" class="type-chip" data-pcat="تصميم واجهات">تصميم واجهات</button>
+      </div>
+
+      <div id="portfolioGrid" class="cards-grid" style="margin-bottom:2.5rem;"></div>
+
+      <!-- Bio & Direct Contact -->
+      <section class="panel" style="max-width:780px;margin-inline:auto;text-align:center;">
+        <h2 style="margin-top:0;color:var(--accent);font-size:1.3rem;">نبذة عني والتواصل المباشر</h2>
+        <p style="color:var(--text-muted);margin-bottom:1.25rem;">
+          مصمم ومصور مستقل متخصص في بناء الهويات البصرية وتصوير المنتجات للعلامات التجارية الناشئة. (نموذج تجريبي)
+        </p>
+        <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+          <a href="https://wa.me/201090208564" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">تواصل واتساب</a>
+          <a href="mailto:ykh18278@gmail.com" class="btn btn-outline btn-sm">إرسال بريد إلكتروني</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const WORKS = [
+        { title: 'هوية بصرية لكافيه مختص', cat: 'هوية بصرية', year: '2026', image: '../assets/images/service-portfolio.webp' },
+        { title: 'جلسة تصوير منتجات عطور', cat: 'تصوير منتجات', year: '2026', image: '../assets/images/work-portfolio.webp' },
+        { title: 'تصميم واجهة تطبيق حجوزات', cat: 'تصميم واجهات', year: '2025', image: '../assets/images/hero-devices.webp' }
+      ];
+      let activeCat = 'الكل';
+
+      function render() {
+        const filtered = WORKS.filter((w) => activeCat === 'الكل' || w.cat === activeCat);
+        document.getElementById('portfolioGrid').innerHTML = filtered.map((w) => `
+          <article class="card">
+            <div class="card-media">
+              <img src="${w.image}" alt="${w.title}" loading="lazy">
+              <span class="demo-badge">${w.cat}</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title" style="font-size:1.1rem;">${w.title}</h3>
+              <div class="card-footer">
+                <span class="price-tag">${w.year}</span>
+                <span style="font-size:0.82rem;color:var(--text-muted);">نموذج تجريبي</span>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      document.querySelectorAll('[data-pcat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.pcat;
+          document.querySelectorAll('[data-pcat]').forEach((b) => b.classList.toggle('active', b === btn));
+          render();
+        });
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
